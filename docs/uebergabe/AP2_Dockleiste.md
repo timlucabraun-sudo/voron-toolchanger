@@ -22,6 +22,12 @@ Einteilige Dockleiste für 5 Werkzeuge vorn am Top-Hat-Rahmen, fertig zur Bestel
 - **Bestellunterlagen** in 02_Dockleiste/Bestellung_RevC: Biegeteil-STEP (echte Biegezylinder), DXF Abwicklung mit/ohne Biegelinien, Zeichnung PDF, Klemmplatte DXF.
 - **Druckteile:** 02_Dockleiste/Druckteile/Dock_Pad_Druckteil.stl/.step.
 
+## Stand Rev D (06.12.2026, Repo)
+- Quelle: parts/dockleiste/build.py + abwicklung.py (vtc, schnittstellen.yaml), Ausgabe out/ (Montage Welt, Biegeteil-STEP, DXF, Zeichnung PDF, Pad STEP/STL). Port deckungsgleich mit Rev C.
+- Pad Rev D: 2× Magnet Ø8x3 SH je Platz, X Platz ±11, Z 391,5, Tasche Ø8,1 × 3,2, Spalt 0,4. Biegeteil unverändert Rev C.
+- Haltekraft rechnerisch 21,4 N je Werkzeug (vorher 35,2 N) – im Prototyp prüfen (Offene Aufgabe 3).
+- released/ und src_legacy/ noch vorhanden (Löschen nach Freigabe Tim). Kein Tag bis Testdruck.
+
 ## Offene Aufgaben
 1. Angebote für das Biegeteil einholen und Fertigbarkeit klären: Kantfolge S3 → S2 → S1, schmale Matrize, Funktionsmaß 23,95 ±0,2.
 2. Shuttle-Trennung in Z (7 mm angesetzt) mit dem echten LDO-Shuttle prüfen.
