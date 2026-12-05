@@ -1,4 +1,4 @@
-# Prüfbericht Montage (2026-12-05 22:15)
+# Prüfbericht Montage (2026-12-05 22:16)
 
 - Referenz: `Voron_2.4r2_350_Referenz_2026-12-05.step` (385 Körper nach Ausblendung)
 - Geprüfte Bauteilkörper: 6 (werkzeug_a4t), Paare mit Hüllquader-Überlapp: 35

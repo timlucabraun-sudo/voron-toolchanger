@@ -19,4 +19,9 @@ erlaubte_beruehrung:
   # Rechenrauschen der deckungsgleichen Flächen. Echte Überdeckung am Auslass ist im Dummy entfernt (build.py, ANPASS_ZONEN).
   - ["4010 Radialluefter*", "A4T Cowling Remix*"]
 offen:
-  - "StealthChanger Backplate A4T (3)/(4) reichen 5,95 mm unter die Düse – falsche Beinvariante im Referenzmodell"
+  - >-
+    Backplate A4T: Quell-STEP (Toolchanger_T0_A4T_v2.step, Körper "StealthChanger Backplate A4T") enthält 6 Volumenkörper, davon zwei
+    überlappende Beinpaare: kurz (455,27 mm³, Unterkante Welt Z 341,28 = 2,47 über Düsenspitze 338,81, bündig mit Cowling-Unterkante
+    341,07) und lang (924,14 mm³, Unterkante Z 332,85 = 5,96 unter Düse). Für Revo gilt das kurze Paar = Hauptmodell (2)/(5);
+    (3)/(4) im Hauptmodell löschen und Referenz-STEP neu exportieren (Hauptmodell, Freigabe Tim). Im Referenz-STEP heißen die Beine
+    "COMPOUND" (Volumen 3102,39 mm³ mit Kopflasche), daher nicht per referenz_ersetzt ausblendbar.

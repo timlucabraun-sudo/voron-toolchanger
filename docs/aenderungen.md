@@ -18,3 +18,4 @@
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
+| 2026-12-05 | AP3 | Hauptmodell/Referenz (AP1) | Backplate A4T: lange Beinvariante (3)/(4), Unterkante Z 332,85, löschen; Referenz-STEP neu exportieren. Revo = kurze Beine (2)/(5), Z 341,28. | offen (Freigabe Tim) |
