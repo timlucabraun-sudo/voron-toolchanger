@@ -98,7 +98,7 @@ def main(args):
     for (tn, n, s, b) in pruef:
         for (tn2, n2, s2, b2) in welt:
             if s2 is s or not bb_overlap(b, b2): continue
-            key = tuple(sorted([(tn, n), (tn2, n2)]))
+            key = tuple(sorted([(tn, n, id(s)), (tn2, n2, id(s2))]))   # je Körper, nicht je Name (namenlose COMPOUND/SOLID)
             if key in seen: continue
             seen.add(key)
             v = volume(common(s, s2))
