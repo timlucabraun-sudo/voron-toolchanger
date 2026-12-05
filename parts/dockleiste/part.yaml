@@ -1,8 +1,8 @@
 name: dockleiste
-titel: Dockleiste T0–T4 (Biegeblech AlMg3 3 mm + Druck-Pads + Flow Blocker)
+titel: Dockleiste T0–T4 (Biegeblech AlMg3 3 mm Rev C + Druck-Pads Rev D mit Magneten Ø8x3 SH + Flow Blocker)
 arbeitspaket: AP2
-rev: C
-status: Rev C, portiert auf build.py (Biegeteil und Pads deckungsgleich mit released/; Unterschiede nur Gravur-Schrift DejaVu statt Liberation und vereinfachte vtc.bhcs-Schrauben)
+rev: D
+status: Rev D (Pad-Magnete Ø8x3 SH, Biegeteil unverändert Rev C) – Testdruck Pad offen, kein Tag; build.py-Port deckungsgleich mit released/ Rev C (Abweichung nur Gravur-Schrift und vtc.bhcs)
 quelle: build.py + abwicklung.py (Eingang input/FlowBlocker_*_lokal.brep, Werkzeug-Lokal am Platz X 177)
 schnittstellen: [rahmen, dockleiste, werkzeug]
 koordinaten: Welt (Dockstellung)

@@ -150,7 +150,7 @@ def zeichnung(fn):
              '10 Entgraten, Kanten gebrochen.']
     for i, l in enumerate(notes): txt(16, 154 - i * 5.6, l, 7.2 if i else 8.5, fontweight='bold' if i == 0 else 'normal', family='DejaVu Sans')
     ax.add_patch(Rectangle((230, 10), 180, 50, fill=False, lw=0.6))
-    rows = [('Benennung', f'Dockleiste T0–T4 (Biegeteil)  Rev. {D.REV}'), ('Projekt', 'Voron 2.4 350 – Toolchanger, Docks'), ('Werkstoff', 'EN AW-5754 (AlMg3), t = 3,0 mm'),
+    rows = [('Benennung', f'Dockleiste T0–T4 (Biegeteil)  Rev. {D.BLECH_REV}'), ('Projekt', 'Voron 2.4 350 – Toolchanger, Docks'), ('Werkstoff', 'EN AW-5754 (AlMg3), t = 3,0 mm'),
             ('Zuschnitt / Masse', f'{XR - XL:.1f} × {TOT:.1f} mm  /  ≈ {masse:.2f} kg'.replace('.', ',')), ('Stückzahl', '1'), ('Maßstab', 'Abwicklung 1:2 · Schnitt 1:1'),
             ('Dateien', 'Dockleiste_Biegeteil.step, Dockleiste_Abwicklung.dxf'), ('Datum / Name', '29.11.2026 / Tim    Rev. C: Stifte nur im Pad, Lüfterfenster Ø25')]
     for i, (k, v_) in enumerate(rows):

@@ -21,8 +21,14 @@
 - Kleinste Wand an der Werkzeugtasche 1,4 mm. Betroffen: werkzeug_a4t (umgesetzt), dockleiste (Pad-Taschen, Anfrage unten).
 - werkzeug_a4t Rev D: Cowling mit Ø8,1×2,2-Taschen, Dateien out/A4T_Cowling_Remix_Dock_RevD*. Alte Werkzeugmagnete im Referenzmodell über assembly/ausgeblendet.yaml ausgeblendet. Kein Tag, bis das Dock-Pad nachgezogen und ein Testdruck gemacht ist.
 
+## 2026-12-06 – dockleiste (AP2)
+- assembly/build.py: Kollisionspaare je Körper statt je Namenspaar. Vorher wurde von mehreren namenlosen Referenzkörpern (COMPOUND/SOLID) nur der erste geprüft; dadurch waren 41 Kollisionen der Dockleiste verdeckt.
+- build.py portiert (vtc, schnittstellen.yaml: rahmen.*, dockleiste.*, werkzeug.*; Ausgabe out/ in Welt), Abwicklung DXF + Zeichnung PDF in abwicklung.py. Biegeteil, Pads, Magnete, Stifte, Flow Blocker, DXF deckungsgleich mit released/ Rev C. Abweichungen: Gravur-Schrift DejaVu Sans Bold (Liberation fehlt auf dem Mac), Schrauben als vtc.bhcs, Zeichnung ohne 3D-Einsatzbild.
+- Rev D (Anfrage AP3): Dock-Pad mit 2× Ø8x3 SH je Platz, Mitten X Platz ±11 (lokal 166/188), Z 391,5, Tasche Ø8,1 × 3,2, Magnetfläche Y −9,253 = 0,2 hinter der Pad-Front, Spalt 0,4 zur Werkzeugmagnetfläche. Q20x10x3-Taschen entfallen. Kleinste Wände: Taschengrund 1,80 (danach Steg 3 mm Alu), Oberkante 3,45, Einsatz M3 5,05, Fenster 2510 6,34. Biegeteil unverändert (Rev C).
+- Haltekraft (Ladungsmodell wie Legacy magforce4.py, Br 1,33 T): Ø8x3/Ø8x2 bei 0,4 mm 10,7 N je Paar, 21,4 N je Werkzeug; vorher Q20x10x3/Q20x10x1 17,6 N je Paar, 35,2 N je Werkzeug (Zielwert 35 N, Übergabe AP2).
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
 | 2026-12-05 | AP3 | Hauptmodell/Referenz (AP1) | Backplate A4T: lange Beinvariante (3)/(4), Unterkante Z 332,85, löschen; Referenz-STEP neu exportieren. Revo = kurze Beine (2)/(5), Z 341,28. | erledigt 05.12.: Weg B, ausgeblendet über assembly/ausgeblendet.yaml; Hauptmodell unverändert |
-| 2026-12-05 | AP3 | AP2 | Dock-Pad: Magnettaschen auf Ø8x3 SH an den neuen Mitten (lokal x 166/188 relativ Platz 177, Welt Z 391,5), Spalt 0,4 zur Werkzeugmagnetfläche (Werkzeugmagnet 0,2 hinter Cowling-Front). Alte Q20x10x3-Taschen entfallen. | offen |
+| 2026-12-05 | AP3 | AP2 | Dock-Pad: Magnettaschen auf Ø8x3 SH an den neuen Mitten (lokal x 166/188 relativ Platz 177, Welt Z 391,5), Spalt 0,4 zur Werkzeugmagnetfläche (Werkzeugmagnet 0,2 hinter Cowling-Front). Alte Q20x10x3-Taschen entfallen. | erledigt 06.12.: dockleiste Rev D (Pad), Haltekraft 21 N statt 35 N je Werkzeug – Prototyp prüfen |

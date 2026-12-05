@@ -24,7 +24,8 @@ from OCP.gp import gp_Pnt, gp_Vec, gp_Dir, gp_Ax2, gp_Ax3
 from vtc import *
 
 HERE = part_dir('dockleiste'); OUT = HERE / 'out'; INP = HERE / 'input'
-REV = 'C'
+REV = 'D'                                   # Teil (Pad Rev D: Magnete Ø8x3)
+BLECH_REV = 'C'                             # Biegeteil unverändert seit Rev C
 
 # ---------------- Schnittstellen (Welt, mm)
 T = S('dockleiste.blech.t'); RI = S('dockleiste.blech.ri')
@@ -47,9 +48,16 @@ M5_FL_X = [float(x) for x in S('dockleiste.m5_fluegel.x')]; M5_FL_Z = [float(z) 
 Z_M5_HOLM = (RAIL_Z0 + RAIL_Z1) / 2                         # Nutmitte Holm 481,904
 _st = S('werkzeug.stifte')
 PIN_DX, PIN_Z = _st['dx'], _st['z_welt']                    # Stifte ISO 8734 3x10 (A4T untere Lappen)
-PIN_D, PIN_L = (float(v) for v in re.search(r'(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)', _st['norm']).groups())
+_dxl = lambda txt: tuple(float(v) for v in re.search(r'(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)', txt).groups())
+PIN_D, PIN_L = _dxl(_st['norm'])
+_mw, _md = S('werkzeug.magnete_werkzeug'), S('werkzeug.magnete_dock')
+MAG_DX = [x - XM for x in _mw['x_lokal']]                   # Magnetmitten relativ Platzmitte: -11 / +11
+MAG_ZM = _mw['z_lokal'] + L2W[2]                            # Welt Z 391,5
+MAG_D, MAG_T = _dxl(_md['typ'])                             # Dockmagnet Ø8 × 3 SH, axial in Y
+assert MAG_D == _mw['d']
+MAG_FLAECHE = YB + _mw['versenkt'] - _md['spalt']           # Magnetfläche Dock = Magnetfläche Werkzeug − Spalt (Y -9,253)
 
-# ---------------- teileigene Maße (Rev C)
+# ---------------- teileigene Maße (Rev C, Magnete Rev D)
 Z_ST = 402.5                                 # Stufe, Mittellinie (Flächen 401/404)
 Z_ARM = 334.5 - T / 2                        # Arm-Mittellinie (Oberseite 334,5)
 Y_ARM_END = 9.0                              # Armende
@@ -63,8 +71,7 @@ FONT = pathlib.Path(__import__('matplotlib').get_data_path()) / 'fonts' / 'ttf' 
 ARM_M3 = ((-9, -4.0), (9, -4.0), (0, 4.0))   # Gewinde M3 im Arm (Klemmplatte, Stellschraube), Kernloch Ø2,5
 INSERT_R, INSERT_T = 2.0, 4.5                # Gewindeeinsatz M3 Ø4,0 × 4,5 im Pad
 PIN_PRESS_R, PIN_IN = 1.475, 4.0             # Sackloch Ø2,95 × 4 für Stift m6 (Presssitz)
-# Magnete Rev C: Q20x10x3 SH im Pad (Werkzeug Q20x10x1), Taschen offen zum Werkzeug, 0,2 versenkt
-MAG_DX = (13.0, 23.0); MAG_Z = (375.0, 395.0); MAG_T, MAG_VERSENK, MAG_SPIEL = 3.0, 0.2, 0.05
+MAG_TASCHE_D = 8.1                           # Magnettasche im Pad Ø8,1 (wie Werkzeug), offen zum Werkzeug, Grund = Magnetrückseite
 # Flow Blocker (Werkzeug-Lokal, mittlerer Platz): Federstahl 0,2×10, Klemmplatte 2 mm, Pad-Platzhalter
 FB_TEILE = ('strip', 'clamp', 'blocker_pad')
 FB_KLEMM = ((-9.0, -4.0), (9.0, -4.0)); FB_KLEMM_Z = 336.7  # Klemmschrauben von oben (Kopf auf Klemmplatte)
@@ -150,16 +157,26 @@ def pad(xc):
     yf = YB - PAD
     p = box(xc - PX, yf, PZ0, xc + PX, YB, PZ1)
     p = fillet_parallel_edges(p, PAD_R, [(xc + sx * PX, z) for sx in (-1, 1) for z in (PZ0, PZ1)], axis='y')
-    H = [box(xc + x0 - MAG_SPIEL, YB - MAG_VERSENK - MAG_T, MAG_Z[0] - MAG_SPIEL, xc + x1 + MAG_SPIEL, YB + 1, MAG_Z[1] + MAG_SPIEL)
-         for x0, x1 in ((-MAG_DX[1], -MAG_DX[0]), MAG_DX)]                                            # Magnettaschen, offen zum Werkzeug
+    H = [cyl((xc + dx, MAG_FLAECHE - MAG_T, MAG_ZM), (0, 1, 0), MAG_TASCHE_D / 2, YB + 1 - (MAG_FLAECHE - MAG_T)) for dx in MAG_DX]   # Magnettaschen
     H.append(cyl((xc, yf - 1, WIN_Z), (0, 1, 0), WIN_R_PAD, PAD + 2))                                 # Fenster 2510
     H += [cyl((xc + dx, YB - PIN_IN, PIN_Z), (0, 1, 0), PIN_PRESS_R, PIN_IN + 1) for dx in (-PIN_DX, PIN_DX)]   # Sackloch Stift
     H += [cyl((xc + dx, yf - 1, zz), (0, 1, 0), INSERT_R, 1 + INSERT_T) for dx, zz in PADSCR]          # Gewindeeinsatz M3
     return fix(cut(p, *H))
 
+def wandstaerken():
+    """Kleinste Wände an den Magnettaschen des Pads (analytisch, Taschen-Ø MAG_TASCHE_D)."""
+    r = MAG_TASCHE_D / 2; w = {}
+    w['Taschengrund -> Pad-Rückseite (Steg)'] = (MAG_FLAECHE - MAG_T) - (YB - PAD)
+    w['Tasche -> Pad-Oberkante'] = PZ1 - (MAG_ZM + r)
+    w['Tasche -> Pad-Seitenkante'] = PX - (max(abs(d) for d in MAG_DX) + r)
+    w['Tasche -> Tasche'] = abs(MAG_DX[1] - MAG_DX[0]) - 2 * r
+    w['Tasche -> Gewindeeinsatz M3'] = min(np.hypot(dx - sx, MAG_ZM - z) for dx in MAG_DX for sx, z in PADSCR) - r - INSERT_R
+    w['Tasche -> Fenster 2510'] = min(np.hypot(dx, MAG_ZM - WIN_Z) for dx in MAG_DX) - r - WIN_R_PAD
+    w['Tasche -> Stiftloch'] = min(np.hypot(dx - sg * PIN_DX, MAG_ZM - PIN_Z) for dx in MAG_DX for sg in (-1, 1)) - r - PIN_PRESS_R
+    return w
+
 def magnete():
-    yf = YB - MAG_VERSENK
-    return [box(xc + sg * MAG_DX[0], yf - MAG_T, MAG_Z[0], xc + sg * MAG_DX[1], yf, MAG_Z[1]) for xc in XC for sg in (-1, 1)]
+    return [cyl((xc + dx, MAG_FLAECHE - MAG_T, MAG_ZM), (0, 1, 0), MAG_D / 2, MAG_T) for xc in XC for dx in MAG_DX]
 
 def nutstein(xb, zb, ax):
     """Einlege-Nutenstein M5 (2020, Nut 6), vereinfacht: Körper 10 × 9,5 × 1,9 + Hals, Bohrung M5."""
@@ -181,12 +198,13 @@ def bauen():
     assert valid(leiste) and valid(leiste_bestellung), 'Blech ungültig'
     pads = [pad(xc) for xc in XC]
     assert all(valid(p) and len(solids(p)) == 1 for p in pads), 'Pad ungültig'
+    assert min(wandstaerken().values()) >= 1.5, wandstaerken()
     bolts = [(x, Z_M5_HOLM, 'x') for x in M5_HOLM] + [(x, z, 'z') for x in M5_FL_X for z in M5_FL_Z]
     fb = flow_blocker()
     G, DK, ST = (150, 153, 158), (25, 25, 25), (170, 172, 176)
     P = [('Dockleiste T0-T4 (AlMg3 3mm)', leiste, (38, 38, 43)), ('Dockleiste Gravur', fuse(*txt), (210, 212, 216))]
     P += [(f'Dock-Pad T{i} (PC-CF)', p, (220, 92, 30)) for i, p in enumerate(pads)]
-    P += [('Dock-Magnete Q20x10x3 SH', fuse(*magnete()), G),
+    P += [('Dock-Magnete D8x3 SH', fuse(*magnete()), G),
           ('Dock-Stifte ISO 8734 3x10', fuse(*[pin(xc + dx, PIN_Z, YB - PIN_IN, PIN_L, PIN_D / 2, 0.5) for xc in XC for dx in (-PIN_DX, PIN_DX)]), ST),
           ('Dockleiste M5x8 ISO7380', fuse(*[bhcs((xb, YFR - T, zb), (0, 1, 0), 5, 8.0) for xb, zb, _ in bolts]), DK),
           ('Dockleiste Nutensteine M5', fuse(*[nutstein(*b) for b in bolts]), G),
@@ -204,6 +222,7 @@ def bauen():
     write_stl(OUT / 'Dock_Pad_Druckteil.stl', p, tol=0.02)
     import abwicklung; abwicklung.schreiben(OUT)
     for n, s, _ in P: print(f'{n:42s} {volume(s):11.3f} mm³  bbox', [round(v, 3) for v in bbox(s)])
+    for k, v in wandstaerken().items(): print(f'Wand {k:38s} {v:6.2f} mm')
     print('Pad Drucklage bbox', [round(v, 3) for v in bbox(p)])
 
 if __name__ == '__main__':
