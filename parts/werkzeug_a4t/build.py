@@ -1,5 +1,5 @@
 """Werkzeug A4T (T0): Cowling Remix (Dock) Rev C mit Werkzeugmagneten, Lüfter 2× 4010 (Radial, seitlich, 10° gedreht) + 1× 2510 (vorn).
-Portiert aus src_legacy/c5/tool_parts.py + export_tool.py. Maße mit Bezug zu anderen Teilen aus interfaces/schnittstellen.yaml (werkzeug.*).
+Portiert aus dem Legacy-Stand c5/tool_parts.py + export_tool.py (git-Historie bis 9672127). Maße mit Bezug zu anderen Teilen aus interfaces/schnittstellen.yaml (werkzeug.*).
 
 Konstruiert wird in Werkzeug-Lokalkoordinaten (Komponente T0 A4T im Hauptmodell), Ausgabe in Weltkoordinaten der Dockstellung T0
 (Verschiebung werkzeug.lokal_nach_welt_dock_T0). Druckdatei in A4T-CAD-Lage (Frontfläche auf dem Bett).
@@ -37,7 +37,7 @@ MAGX = [tuple(x) for x in _mg['x_lokal']]; MAGZ = tuple(_mg['z_lokal'])
 MAG_T = 1.0                                           # Q20×10×1
 MAG_VERSENK = 0.2                                     # Magnetfläche 0,2 hinter der Cowling-Front (Tasche 1,2 tief)
 
-# Lüfter (Lage aus den Taschen der Original-Cowling bestimmt, src_legacy/c5/tool_parts.py)
+# Lüfter (Lage aus den Taschen der Original-Cowling bestimmt, Legacy c5/tool_parts.py)
 FAN_DREH = 10.0                                       # 4010 um Z gedreht
 U0, T0_, Z0 = 172.943, 113.926, 57.79                 # 4010 links: Ursprung im gedrehten System (eu, et), Unterkante Z
 # 2510: Ecke min (x, y, z), lokal. X/Z aus den Schraublöchern der Cowling (Lochmitten X 167,005 / 187,005, Z 81,593 = obere Löcher,
