@@ -1,0 +1,110 @@
+"""Werkzeug A4T (T0): Cowling Remix (Dock) Rev C mit Werkzeugmagneten, Lüfter 2× 4010 (Radial, seitlich, 10° gedreht) + 1× 2510 (vorn).
+Portiert aus src_legacy/c5/tool_parts.py + export_tool.py. Maße mit Bezug zu anderen Teilen aus interfaces/schnittstellen.yaml (werkzeug.*).
+
+Konstruiert wird in Werkzeug-Lokalkoordinaten (Komponente T0 A4T im Hauptmodell), Ausgabe in Weltkoordinaten der Dockstellung T0
+(Verschiebung werkzeug.lokal_nach_welt_dock_T0). Druckdatei in A4T-CAD-Lage (Frontfläche auf dem Bett).
+
+  python parts/werkzeug_a4t/build.py
+"""
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+import numpy as np
+from OCP.BRepPrimAPI import BRepPrimAPI_MakeCone
+from OCP.gp import gp_Trsf, gp_Ax2, gp_Ax3, gp_Pnt, gp_Dir
+from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
+from vtc import *
+
+HERE = part_dir('werkzeug_a4t'); OUT = HERE / 'out'
+L2W = tuple(S('werkzeug.lokal_nach_welt_dock_T0'))   # Werkzeug lokal -> Welt (Dockstellung T0)
+XM = S('werkzeug.plaetze_x')[2]                       # Werkzeugmitte lokal = mittlerer Platz (X 177)
+YC = S('werkzeug.cowling_front_lokal_y')              # Cowling-Frontfläche (Anlage am Dock-Pad), lokal
+
+# Original-Cowling "A4T Cowling - Revo-Voron - G2-Orbiter spacing [cw2-tap]" in Werkzeug-Lokalkoordinaten:
+# p_lokal = RC · p_cad + TC  (A4T-CAD-Lage: Frontfläche in der CAD-XY-Ebene)
+COWLING_ORIG = HERE / 'input' / 'A4T_Cowling_Revo-Voron_orig_lokal.brep'
+RC = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], float); TC = np.array([177.005, 140.947, 82.593])
+
+# Dock-Schnittstelle (AP2): Zentrierstifte und Werkzeugmagnete
+_st = S('werkzeug.stifte')
+PIN_Z = _st['z_welt'] - L2W[2]                        # 54,5 lokal
+PINL = (XM - _st['dx'], PIN_Z); PINR = (XM + _st['dx'], PIN_Z)   # links Bohrung, rechts Langloch
+PR = _st['bohrung_werkzeug'] / 2                      # Ø3,1
+PD = 7.0                                              # Bohrtiefe ab Frontfläche
+PIN_FASE = 0.5                                        # Fase 0,5 × 45° an der linken Bohrung (Ø4,12 an der Front)
+SLOT_HALB = 0.75                                      # Langloch rechts 3,1 × 4,6 (±0,75 in X, Ausgleich Teilung)
+_mg = S('werkzeug.magnete_werkzeug')
+MAGX = [tuple(x) for x in _mg['x_lokal']]; MAGZ = tuple(_mg['z_lokal'])
+MAG_T = 1.0                                           # Q20×10×1
+MAG_VERSENK = 0.2                                     # Magnetfläche 0,2 hinter der Cowling-Front (Tasche 1,2 tief)
+
+# Lüfter (Lage aus den Taschen der Original-Cowling bestimmt, src_legacy/c5/tool_parts.py)
+FAN_DREH = 10.0                                       # 4010 um Z gedreht
+U0, T0_, Z0 = 172.943, 113.926, 57.79                 # 4010 links: Ursprung im gedrehten System (eu, et), Unterkante Z
+HE_POS = (164.505, 144.547, 59.3)                     # 2510: Ecke min (x, y, z), lokal
+
+def frame_tf(sh, O, ex, ez):
+    T = gp_Trsf(); T.SetTransformation(gp_Ax3(gp_Pnt(*O), gp_Dir(*ez), gp_Dir(*ex)), gp_Ax3())
+    return BRepBuilderAPI_Transform(sh, T, True).Shape()
+def slot_y(cx, cz, y0, L, r, half):
+    """Langloch entlang +Y, in X gestreckt (±half)."""
+    return fuse(cyl((cx - half, y0, cz), (0, 1, 0), r, L), cyl((cx + half, y0, cz), (0, 1, 0), r, L), box(cx - half, y0, cz - r, cx + half, y0 + L, cz + r))
+
+def blower4010():
+    """4010-Radiallüfter, lokal: x Dicke 0…10 (x=0 Ansaugseite außen), y 0…40 (vorn->hinten), z 0…40."""
+    h = fillet_parallel_edges(box(0, 0, 0, 10, 40, 40), 2.5, [(0, 0), (40, 0), (0, 40), (40, 40)], axis='x')
+    ring = cut(cyl((-0.1, 21.0, 22.0), (1, 0, 0), 15.0, 1.1), cyl((-0.2, 21.0, 22.0), (1, 0, 0), 6.5, 1.4))   # Ansaugvertiefung
+    h = cut(h, ring, box(1.6, 2.0, -0.1, 8.4, 17.0, 3.0))                                                     # Auslass unten vorn
+    return fix(h)
+def fan2510():
+    """2510-Axiallüfter, lokal: x 0…25, y 0…10 (y=0 Ansaugseite vorn), z 0…25."""
+    f = fillet_parallel_edges(box(0, 0, 0, 25, 10, 25), 2.0, [(0, 0), (25, 0), (0, 25), (25, 25)], axis='y')
+    f = cut(f, cut(cyl((12.5, -0.1, 12.5), (0, 1, 0), 11.8, 10.2), cyl((12.5, -0.2, 12.5), (0, 1, 0), 5.2, 10.4)))
+    hub = cyl((12.5, 0.6, 12.5), (0, 1, 0), 5.2, 9.4)
+    for a in (90, 210, 330):                                                  # Stege an der Rückseite
+        hub = fuse(hub, mv(rot(box(-0.8, 8.2, 4.0, 0.8, 10.0, 12.3), (0, 0, 0), (0, 1, 0), a), (12.5, 0, 12.5)))
+    f = fuse(f, fix(hub))
+    f = cut(f, *[cyl((12.5 + dx, -0.1, 12.5 + dz), (0, 1, 0), 1.6, 10.2) for dx in (-10, 10) for dz in (-10, 10)])
+    return fix(f)
+
+def luefter():
+    c, s = np.cos(np.radians(FAN_DREH)), np.sin(np.radians(FAN_DREH))
+    eu = np.array([c, s, 0.0]); et = np.array([-s, c, 0.0])
+    Ol = U0 * eu + T0_ * et + np.array([0, 0, Z0])
+    fan_l = frame_tf(blower4010(), tuple(Ol), tuple(eu), (0, 0, 1))
+    fan_r = fix(mirror_x(fan_l, XM))                                          # rechts = Spiegelbild um die Werkzeugmitte
+    fan_he = mv(fan2510(), HE_POS)
+    return fan_l, fan_r, fan_he
+
+def cowling():
+    c0 = read_brep(COWLING_ORIG)
+    cuts = [box(x0 - 0.05, YC - 1, MAGZ[0] - 0.05, x1 + 0.05, YC + MAG_VERSENK + MAG_T, MAGZ[1] + 0.05) for x0, x1 in MAGX]
+    cuts.append(cyl((PINL[0], YC - 1, PINL[1]), (0, 1, 0), PR, 1 + PD))
+    cuts.append(BRepPrimAPI_MakeCone(gp_Ax2(gp_Pnt(PINL[0], YC - 0.01, PINL[1]), gp_Dir(0, 1, 0)), PR + PIN_FASE + 0.01, PR, PIN_FASE).Shape())
+    cuts.append(slot_y(PINR[0], PINR[1], YC - 1, 1 + PD, PR, SLOT_HALB))
+    cw = fix(cut(c0, *cuts))
+    mags = [box(x0, YC + MAG_VERSENK, MAGZ[0], x1, YC + MAG_VERSENK + MAG_T, MAGZ[1]) for x0, x1 in MAGX]
+    return cw, mags
+
+def drucklage(s):
+    """Werkzeug-lokal -> A4T-CAD-Lage: p_cad = RCᵀ (p - TC)."""
+    Ri = RC.T; ti = -Ri @ TC; t = gp_Trsf()
+    t.SetValues(*Ri[0], ti[0], *Ri[1], ti[1], *Ri[2], ti[2])
+    return BRepBuilderAPI_Transform(s, t, True).Shape()
+
+def bauen():
+    cw, mags = cowling(); fan_l, fan_r, fan_he = luefter()
+    assert valid(cw), 'Cowling ungültig'
+    W = lambda s: mv(s, L2W)
+    SCHWARZ, MAGNET, LUEFTER = (30, 30, 32), (170, 172, 178), (45, 45, 48)
+    P = [('A4T Cowling Remix (Dock) Rev C', W(cw), SCHWARZ)]
+    P += [(f'Magnet Werkzeug Q20x10x1 SH{"" if i == 0 else f" ({i + 1})"}', W(m), MAGNET) for i, m in enumerate(mags)]
+    P += [('4010 Radialluefter links', W(fan_l), LUEFTER), ('4010 Radialluefter rechts', W(fan_r), LUEFTER), ('2510 Hotend-Luefter', W(fan_he), LUEFTER)]
+    write_step(OUT / 'Werkzeug_A4T_T0_welt.step', P)
+    cad = drucklage(cw)
+    write_step(OUT / 'A4T_Cowling_Remix_Dock_RevC_Drucklage.step', [('A4T Cowling Remix (Dock) Rev C', cad, SCHWARZ)])
+    write_stl(OUT / 'A4T_Cowling_Remix_Dock_RevC.stl', cad, tol=0.01)
+    for n, s, _ in P: print(f'{n:34s} {volume(s):10.3f} mm³  bbox', [round(v, 3) for v in bbox(s)])
+    print('Drucklage bbox', [round(v, 3) for v in bbox(cad)])
+
+if __name__ == '__main__':
+    bauen()
