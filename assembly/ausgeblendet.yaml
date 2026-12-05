@@ -4,3 +4,6 @@
 # Variante (2)/(5), Unterkante Z 341,28. Beide Paare stecken schon im Quell-STEP Toolchanger_T0_A4T_v2.step (AP3, Freigabe Tim 05.12.).
 - {name: COMPOUND, volumen: 924.14, bbox: [185.55, 37.05, 332.85, 204.31, 43.05, 348.05]}
 - {name: COMPOUND, volumen: 924.14, bbox: [149.69, 37.05, 332.85, 168.46, 43.05, 348.05]}
+# Alte Werkzeugmagnete Q20x10x1 (Rev C) im Referenzmodell, ersetzt durch Ø8x2 in werkzeug_a4t Rev D (AP3, Schnittstelle 06.12.).
+- {name: COMPOUND, volumen: 200.0, bbox: [154.0, -8.853, 375.0, 164.0, -7.853, 395.0]}
+- {name: COMPOUND, volumen: 200.0, bbox: [190.0, -8.853, 375.0, 200.0, -7.853, 395.0]}

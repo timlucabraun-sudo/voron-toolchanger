@@ -1,4 +1,4 @@
-"""Werkzeug A4T (T0): Cowling Remix (Dock) Rev C mit Werkzeugmagneten, Lüfter 2× 4010 (Radial, seitlich, 10° gedreht) + 1× 2510 (vorn).
+"""Werkzeug A4T (T0): Cowling Remix (Dock) Rev D mit Werkzeugmagneten Ø8x2, Lüfter 2× 4010 (Radial, seitlich, 10° gedreht) + 1× 2510 (vorn).
 Portiert aus dem Legacy-Stand c5/tool_parts.py + export_tool.py (git-Historie bis 9672127). Maße mit Bezug zu anderen Teilen aus interfaces/schnittstellen.yaml (werkzeug.*).
 
 Konstruiert wird in Werkzeug-Lokalkoordinaten (Komponente T0 A4T im Hauptmodell), Ausgabe in Weltkoordinaten der Dockstellung T0
@@ -33,9 +33,10 @@ PD = 7.0                                              # Bohrtiefe ab Frontfläch
 PIN_FASE = 0.5                                        # Fase 0,5 × 45° an der linken Bohrung (Ø4,12 an der Front)
 SLOT_HALB = 0.75                                      # Langloch rechts 3,1 × 4,6 (±0,75 in X, Ausgleich Teilung)
 _mg = S('werkzeug.magnete_werkzeug')
-MAGX = [tuple(x) for x in _mg['x_lokal']]; MAGZ = tuple(_mg['z_lokal'])
-MAG_T = 1.0                                           # Q20×10×1
-MAG_VERSENK = 0.2                                     # Magnetfläche 0,2 hinter der Cowling-Front (Tasche 1,2 tief)
+MAG_X = list(_mg['x_lokal']); MAG_Z = _mg['z_lokal']   # Mitten (Scheibenmagnete, axial in Y)
+MAG_D, MAG_T = _mg['d'], _mg['h']                     # Ø8 × 2
+MAG_TASCHE_R = _mg['tasche_d'] / 2                    # Ø8,1
+MAG_VERSENK = _mg['versenkt']                         # Magnetfläche 0,2 hinter der Cowling-Front (Tasche 2,2 tief)
 
 # Lüfter (Lage aus den Taschen der Original-Cowling bestimmt, Legacy c5/tool_parts.py)
 FAN_DREH = 10.0                                       # 4010 um Z gedreht
@@ -88,12 +89,12 @@ def luefter(c0):
     return fan_l, fan_r, fan_he
 
 def cowling(c0):
-    cuts = [box(x0 - 0.05, YC - 1, MAGZ[0] - 0.05, x1 + 0.05, YC + MAG_VERSENK + MAG_T, MAGZ[1] + 0.05) for x0, x1 in MAGX]
+    cuts = [cyl((x, YC - 1, MAG_Z), (0, 1, 0), MAG_TASCHE_R, 1 + MAG_VERSENK + MAG_T) for x in MAG_X]
     cuts.append(cyl((PINL[0], YC - 1, PINL[1]), (0, 1, 0), PR, 1 + PD))
     cuts.append(BRepPrimAPI_MakeCone(gp_Ax2(gp_Pnt(PINL[0], YC - 0.01, PINL[1]), gp_Dir(0, 1, 0)), PR + PIN_FASE + 0.01, PR, PIN_FASE).Shape())
     cuts.append(slot_y(PINR[0], PINR[1], YC - 1, 1 + PD, PR, SLOT_HALB))
     cw = fix(cut(c0, *cuts))
-    mags = [box(x0, YC + MAG_VERSENK, MAGZ[0], x1, YC + MAG_VERSENK + MAG_T, MAGZ[1]) for x0, x1 in MAGX]
+    mags = [cyl((x, YC + MAG_VERSENK, MAG_Z), (0, 1, 0), MAG_D / 2, MAG_T) for x in MAG_X]
     return cw, mags
 
 def drucklage(s):
@@ -109,13 +110,13 @@ def bauen():
     fan_l, fan_r, fan_he = luefter(read_brep(COWLING_ORIG))   # eigene Kopie: Boolesche Op. ändern Toleranzen der Argumente
     W = lambda s: mv(s, L2W)
     SCHWARZ, MAGNET, LUEFTER = (30, 30, 32), (170, 172, 178), (45, 45, 48)
-    P = [('A4T Cowling Remix (Dock) Rev C', W(cw), SCHWARZ)]
-    P += [(f'Magnet Werkzeug Q20x10x1 SH{"" if i == 0 else f" ({i + 1})"}', W(m), MAGNET) for i, m in enumerate(mags)]
+    P = [('A4T Cowling Remix (Dock) Rev D', W(cw), SCHWARZ)]
+    P += [(f'Magnet Werkzeug D8x2 SH{"" if i == 0 else f" ({i + 1})"}', W(m), MAGNET) for i, m in enumerate(mags)]
     P += [('4010 Radialluefter links', W(fan_l), LUEFTER), ('4010 Radialluefter rechts', W(fan_r), LUEFTER), ('2510 Hotend-Luefter', W(fan_he), LUEFTER)]
     write_step(OUT / 'Werkzeug_A4T_T0_welt.step', P)
     cad = drucklage(cw)
-    write_step(OUT / 'A4T_Cowling_Remix_Dock_RevC_Drucklage.step', [('A4T Cowling Remix (Dock) Rev C', cad, SCHWARZ)])
-    write_stl(OUT / 'A4T_Cowling_Remix_Dock_RevC.stl', cad, tol=0.01)
+    write_step(OUT / 'A4T_Cowling_Remix_Dock_RevD_Drucklage.step', [('A4T Cowling Remix (Dock) Rev D', cad, SCHWARZ)])
+    write_stl(OUT / 'A4T_Cowling_Remix_Dock_RevD.stl', cad, tol=0.01)
     for n, s, _ in P: print(f'{n:34s} {volume(s):10.3f} mm³  bbox', [round(v, 3) for v in bbox(s)])
     print('Drucklage bbox', [round(v, 3) for v in bbox(cad)])
 

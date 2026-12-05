@@ -19,6 +19,7 @@
 - Alt: Q20x10x1 SH, lokal x 154–164 / 190–200, z 75–95; Dock Q20x10x3 SH. Tasche schnitt die Fase der 2510-Öffnung, 0,78 mm Wand vor dem 4010.
 - Neu: Ø8x2 SH axial, Mitten lokal x 166,0 / 188,0, z 91,5 (Welt Z 391,5), Tasche Ø8,1, Magnet 0,2 versenkt; Dock Ø8x3 SH, Spalt 0,4 unverändert.
 - Kleinste Wand an der Werkzeugtasche 1,4 mm. Betroffen: werkzeug_a4t (umgesetzt), dockleiste (Pad-Taschen, Anfrage unten).
+- werkzeug_a4t Rev D: Cowling mit Ø8,1×2,2-Taschen, Dateien out/A4T_Cowling_Remix_Dock_RevD*. Alte Werkzeugmagnete im Referenzmodell über assembly/ausgeblendet.yaml ausgeblendet. Kein Tag, bis das Dock-Pad nachgezogen und ein Testdruck gemacht ist.
 
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |

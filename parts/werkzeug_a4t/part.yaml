@@ -1,19 +1,19 @@
 name: werkzeug_a4t
-titel: Werkzeug A4T – Cowling Remix (Dock) Rev C mit Werkzeugmagneten, Lüfter 2× 4010 + 1× 2510
+titel: Werkzeug A4T – Cowling Remix (Dock) Rev D mit Werkzeugmagneten Ø8x2, Lüfter 2× 4010 + 1× 2510
 arbeitspaket: AP3
-rev: C
-status: Cowling Rev C freigegeben zum Druck (PC-CF); portiert auf build.py (deckungsgleich mit früherem released/, Abweichung Cowling 0,04 mm³)
+rev: D
+status: Rev D (Magnete Ø8x2) – Testdruck PETG offen, Dock-Pad (AP2) muss nachziehen; portiert auf build.py (deckungsgleich mit früherem released/, Abweichung Cowling 0,04 mm³)
 quelle: build.py (Eingang input/A4T_Cowling_Revo-Voron_orig_lokal.brep)
 schnittstellen: [werkzeug]
 koordinaten: "Welt, Dockstellung T0 (build.py konstruiert lokal und verschiebt um werkzeug.lokal_nach_welt_dock_T0)"
 montage:            # Weltkoordinaten
   - out/Werkzeug_A4T_T0_welt.step
 fertigung:
-  - out/A4T_Cowling_Remix_Dock_RevC.stl
-  - out/A4T_Cowling_Remix_Dock_RevC_Drucklage.step
-referenz_ersetzt: ["A4T Cowling Remix (Dock) Rev C", "Magnet Werkzeug Q20x10x1 SH*", "2510 Hotend-Luefter", "4010 Radialluefter*", "T0 Luefter (2x 4010, 1x 2510)"]   # letzter = alte Lüfter-Baugruppe im Referenzmodell
+  - out/A4T_Cowling_Remix_Dock_RevD.stl
+  - out/A4T_Cowling_Remix_Dock_RevD_Drucklage.step
+referenz_ersetzt: ["A4T Cowling Remix (Dock) Rev C", "Magnet Werkzeug*", "2510 Hotend-Luefter", "4010 Radialluefter*", "T0 Luefter (2x 4010, 1x 2510)"]   # letzter = alte Lüfter-Baugruppe im Referenzmodell
 erlaubte_beruehrung:
-  - ["Magnet Werkzeug Q20x10x1 SH*", "A4T Cowling Remix*"]
+  - ["Magnet Werkzeug D8x2 SH*", "A4T Cowling Remix*"]   # Magnet liegt am Taschengrund an
   # 4010 liegt flächenbündig in der Tasche (Taschenbreite 10,000 = Lüfterdicke, Wände = Original-A4T). Punktprüfung (Netz 0,15 mm,
   # Tiefe zur Cowling-Oberfläche): max. 0,04 mm an der oberen Vorderkante innen, sonst < 0,001 mm. Die gemeldeten 0,3 mm³ sind
   # Rechenrauschen der deckungsgleichen Flächen. Echte Überdeckung am Auslass ist im Dummy entfernt (build.py, ANPASS_ZONEN).
