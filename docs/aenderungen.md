@@ -15,7 +15,13 @@
   - Referenzkörper „T0 Luefter (2x 4010, 1x 2510)“ in referenz_ersetzt (alte Lüfter-Baugruppe).
   - Flächenbündige Anlage 4010 in der Tasche als erlaubte Berührung eingetragen (max. 0,04 mm).
 
+## 2026-12-05 – schnittstellen: werkzeug.magnete_werkzeug / magnete_dock (AP3, Freigabe Tim)
+- Alt: Q20x10x1 SH, lokal x 154–164 / 190–200, z 75–95; Dock Q20x10x3 SH. Tasche schnitt die Fase der 2510-Öffnung, 0,78 mm Wand vor dem 4010.
+- Neu: Ø8x2 SH axial, Mitten lokal x 166,0 / 188,0, z 91,5 (Welt Z 391,5), Tasche Ø8,1, Magnet 0,2 versenkt; Dock Ø8x3 SH, Spalt 0,4 unverändert.
+- Kleinste Wand an der Werkzeugtasche 1,4 mm. Betroffen: werkzeug_a4t (umgesetzt), dockleiste (Pad-Taschen, Anfrage unten).
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
 | 2026-12-05 | AP3 | Hauptmodell/Referenz (AP1) | Backplate A4T: lange Beinvariante (3)/(4), Unterkante Z 332,85, löschen; Referenz-STEP neu exportieren. Revo = kurze Beine (2)/(5), Z 341,28. | erledigt 05.12.: Weg B, ausgeblendet über assembly/ausgeblendet.yaml; Hauptmodell unverändert |
+| 2026-12-05 | AP3 | AP2 | Dock-Pad: Magnettaschen auf Ø8x3 SH an den neuen Mitten (lokal x 166/188 relativ Platz 177, Welt Z 391,5), Spalt 0,4 zur Werkzeugmagnetfläche (Werkzeugmagnet 0,2 hinter Cowling-Front). Alte Q20x10x3-Taschen entfallen. | offen |
