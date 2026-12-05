@@ -1,0 +1,6 @@
+# Fehlerhafte Körper im Referenzmodell, die keinen eindeutigen Namen haben und kein Bauteil ersetzt.
+# Erkennung je Volumenkörper über Name + Volumen (mm³) + Hüllquader (Welt, mm). Jede Zeile begründen.
+# StealthChanger Backplate A4T: lange Beinvariante (3)/(4), Unterkante Z 332,85 = 5,96 unter der Düse. Für Revo gilt die kurze
+# Variante (2)/(5), Unterkante Z 341,28. Beide Paare stecken schon im Quell-STEP Toolchanger_T0_A4T_v2.step (AP3, Freigabe Tim 05.12.).
+- {name: COMPOUND, volumen: 924.14, bbox: [185.55, 37.05, 332.85, 204.31, 43.05, 348.05]}
+- {name: COMPOUND, volumen: 924.14, bbox: [149.69, 37.05, 332.85, 168.46, 43.05, 348.05]}

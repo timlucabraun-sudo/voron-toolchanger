@@ -2,7 +2,7 @@ name: werkzeug_a4t
 titel: Werkzeug A4T – Cowling Remix (Dock) Rev C mit Werkzeugmagneten, Lüfter 2× 4010 + 1× 2510
 arbeitspaket: AP3
 rev: C
-status: Cowling Rev C freigegeben zum Druck (PC-CF); portiert auf build.py (Stand = released/, Abweichung Cowling 0,04 mm³)
+status: Cowling Rev C freigegeben zum Druck (PC-CF); portiert auf build.py (deckungsgleich mit früherem released/, Abweichung Cowling 0,04 mm³)
 quelle: build.py (Eingang input/A4T_Cowling_Revo-Voron_orig_lokal.brep)
 schnittstellen: [werkzeug]
 koordinaten: "Welt, Dockstellung T0 (build.py konstruiert lokal und verschiebt um werkzeug.lokal_nach_welt_dock_T0)"
@@ -18,10 +18,4 @@ erlaubte_beruehrung:
   # Tiefe zur Cowling-Oberfläche): max. 0,04 mm an der oberen Vorderkante innen, sonst < 0,001 mm. Die gemeldeten 0,3 mm³ sind
   # Rechenrauschen der deckungsgleichen Flächen. Echte Überdeckung am Auslass ist im Dummy entfernt (build.py, ANPASS_ZONEN).
   - ["4010 Radialluefter*", "A4T Cowling Remix*"]
-offen:
-  - >-
-    Backplate A4T: Quell-STEP (Toolchanger_T0_A4T_v2.step, Körper "StealthChanger Backplate A4T") enthält 6 Volumenkörper, davon zwei
-    überlappende Beinpaare: kurz (455,27 mm³, Unterkante Welt Z 341,28 = 2,47 über Düsenspitze 338,81, bündig mit Cowling-Unterkante
-    341,07) und lang (924,14 mm³, Unterkante Z 332,85 = 5,96 unter Düse). Für Revo gilt das kurze Paar = Hauptmodell (2)/(5);
-    (3)/(4) im Hauptmodell löschen und Referenz-STEP neu exportieren (Hauptmodell, Freigabe Tim). Im Referenz-STEP heißen die Beine
-    "COMPOUND" (Volumen 3102,39 mm³ mit Kopflasche), daher nicht per referenz_ersetzt ausblendbar.
+offen: []   # Backplate-Beine (3)/(4): ausgeblendet über assembly/ausgeblendet.yaml (Weg B, Tim 05.12.)

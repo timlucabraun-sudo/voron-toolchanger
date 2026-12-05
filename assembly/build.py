@@ -37,6 +37,28 @@ def referenz():
     pickle.dump((names, bfiles), open(cfile, 'wb')); print(f'  {len(items)} Körper, {time.time()-t:.0f} s')
     return src.name, items
 
+def ausblenden(ref):
+    """Fehlerhafte Referenzkörper ohne eindeutigen Namen ausblenden (assembly/ausgeblendet.yaml): je Eintrag Name, Volumen und
+    Hüllquader eines Volumenkörpers. Zusammengesetzte Körper (COMPOUND) werden in Volumenkörper zerlegt, nur die passenden entfallen."""
+    f = ROOT / 'assembly' / 'ausgeblendet.yaml'
+    regeln = (yaml.safe_load(f.read_text(encoding='utf-8')) or []) if f.exists() else []
+    if not regeln: return ref, 0
+    from OCP.TopoDS import TopoDS_Compound
+    from OCP.BRep import BRep_Builder
+    def passt(n, s, r):
+        return match(n, r['name']) and abs(volume(s) - r['volumen']) <= r.get('tol_volumen', 0.05) and \
+            all(abs(a - b) <= r.get('tol_bbox', 0.02) for a, b in zip(bbox(s), r['bbox']))
+    out = []; weg = 0
+    for n, s in ref:
+        sl = solids(s); rest = [x for x in sl if not any(passt(n, x, r) for r in regeln)]
+        if len(rest) == len(sl): out.append((n, s)); continue
+        weg += len(sl) - len(rest)
+        if not rest: continue
+        c = TopoDS_Compound(); b = BRep_Builder(); b.MakeCompound(c)
+        for x in rest: b.Add(c, x)
+        out.append((n, c))
+    return out, weg
+
 def bauteile():
     out = []
     for py in sorted((ROOT / 'parts').glob('*/part.yaml')):
@@ -55,6 +77,7 @@ def bb_overlap(a, b, m=0.05):
 def main(args):
     nur = [a for a in args if not a.startswith('--')]
     refname, ref = referenz()
+    ref, n_aus = ausblenden(ref)
     teile = bauteile(); ersetzt = [p for t in teile for p in t.get('referenz_ersetzt', [])]
     erlaubt = [tuple(e) for t in teile for e in t.get('erlaubte_beruehrung', [])]
     erlaubt += [tuple(e) for e in yaml.safe_load((ROOT / 'assembly' / 'erlaubt.yaml').read_text(encoding='utf-8')) or []]
@@ -88,7 +111,7 @@ def main(args):
     fehler = [b for b in befunde if not b[0]]
     L = [f'# Prüfbericht Montage ({time.strftime("%Y-%m-%d %H:%M")})', '', f'- Referenz: `{refname}` ({len(ref)} Körper nach Ausblendung)',
          f'- Geprüfte Bauteilkörper: {len(pruef)} ({", ".join(sorted({p[0] for p in pruef}))}), Paare mit Hüllquader-Überlapp: {len(seen)}',
-         f'- Unerlaubte Kollisionen: **{len(fehler)}**, gewollte Berührungen: {len(befunde) - len(fehler)}', f'- Automatisch ausgeblendet (deckungsgleich ≥ {DECKUNG:.0%}): {len(ersetzt_auto)} Referenzkörper', f'- Rechenzeit {time.time()-t0:.0f} s', '']
+         f'- Unerlaubte Kollisionen: **{len(fehler)}**, gewollte Berührungen: {len(befunde) - len(fehler)}', f'- Automatisch ausgeblendet (deckungsgleich ≥ {DECKUNG:.0%}): {len(ersetzt_auto)} Referenzkörper', f'- Ausgeblendet laut assembly/ausgeblendet.yaml: {n_aus} Volumenkörper', f'- Rechenzeit {time.time()-t0:.0f} s', '']
     if befunde:
         L += ['| Status | Teil A | Körper A | Teil B | Körper B | Schnittvolumen mm³ |', '|---|---|---|---|---|---|']
         for ok, tn, n, tn2, n2, v in sorted(befunde, key=lambda x: (x[0], -x[5])):
