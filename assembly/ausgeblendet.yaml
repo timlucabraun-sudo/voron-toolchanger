@@ -1,5 +1,5 @@
 # Fehlerhafte Körper im Referenzmodell, die keinen eindeutigen Namen haben und kein Bauteil ersetzt.
-# Erkennung je Volumenkörper über Name + Volumen (mm³) + Hüllquader (Welt, mm). Jede Zeile begründen.
+# Erkennung je Volumenkörper (oder ganzem COMPOUND) über Name + Volumen (mm³) + Hüllquader (Welt, mm). Jede Zeile begründen.
 # StealthChanger Backplate A4T: lange Beinvariante (3)/(4), Unterkante Z 332,85 = 5,96 unter der Düse. Für Revo gilt die kurze
 # Variante (2)/(5), Unterkante Z 341,28. Beide Paare stecken schon im Quell-STEP Toolchanger_T0_A4T_v2.step (AP3, Freigabe Tim 05.12.).
 - {name: COMPOUND, volumen: 924.14, bbox: [185.55, 37.05, 332.85, 204.31, 43.05, 348.05]}
@@ -7,3 +7,16 @@
 # Alte Werkzeugmagnete Q20x10x1 (Rev C) im Referenzmodell, ersetzt durch Ø8x2 in werkzeug_a4t Rev D (AP3, Schnittstelle 06.12.).
 - {name: COMPOUND, volumen: 200.0, bbox: [154.0, -8.853, 375.0, 164.0, -7.853, 395.0]}
 - {name: COMPOUND, volumen: 200.0, bbox: [190.0, -8.853, 375.0, 200.0, -7.853, 395.0]}
+# Alter gedruckter Dockstand (Legacy dock/brep5, Teilung 80: X 17/97/177/257/337) mit Werkzeugkopien T1–T4 im Referenzmodell, ersetzt durch
+# dockleiste (Biegeblech, Teilung 78). Je COMPOUND: Halter, Distanzstück, Stifte Ø4, Magnete 10x20x2 (Dock und Werkzeug), Flow Blocker,
+# Einsätze, M5, Nutensteine, Rückenplatten X 149…205 usw., Extruder T1–T4, Beschriftungsleiste vorn Y −57,5…−38,2 (Gravur T0–T4 Teilung 80).
+# Die SOLID sind die Cowlings T1–T4 (alter Remix ohne Stiftbohrungen, Teilung 80) – Ursache der Kollision Dock-Stifte ∩ SOLID (AP2, 06.12.).
+- {name: COMPOUND, volumen: 718960.878, bbox: [-37.000, -58.100, 312.950, 391.000, 76.947, 500.000]}
+- {name: COMPOUND, volumen: 517543.685, bbox: [229.000, -43.053, 306.000, 365.000, 76.947, 491.904]}
+- {name: COMPOUND, volumen: 554482.077, bbox: [69.000, -43.053, 306.000, 285.000, 76.947, 491.904]}
+- {name: COMPOUND, volumen: 517543.685, bbox: [-11.000, -43.053, 306.000, 125.000, 76.947, 491.904]}
+- {name: COMPOUND, volumen: 105387.509, bbox: [-11.000, -43.053, 306.000, 45.000, 29.962, 491.904]}
+- {name: SOLID, volumen: 50321.456, bbox: [302.005, -9.053, 341.068, 372.005, 44.747, 414.107]}
+- {name: SOLID, volumen: 50321.479, bbox: [222.005, -9.053, 341.068, 292.005, 44.747, 414.107]}
+- {name: SOLID, volumen: 50321.478, bbox: [62.005, -9.053, 341.068, 132.005, 44.747, 414.107]}
+- {name: SOLID, volumen: 50321.456, bbox: [-17.995, -9.053, 341.068, 52.005, 44.747, 414.107]}

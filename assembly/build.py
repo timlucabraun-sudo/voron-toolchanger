@@ -39,7 +39,8 @@ def referenz():
 
 def ausblenden(ref):
     """Fehlerhafte Referenzkörper ohne eindeutigen Namen ausblenden (assembly/ausgeblendet.yaml): je Eintrag Name, Volumen und
-    Hüllquader eines Volumenkörpers. Zusammengesetzte Körper (COMPOUND) werden in Volumenkörper zerlegt, nur die passenden entfallen."""
+    Hüllquader eines Volumenkörpers oder eines ganzen zusammengesetzten Körpers (COMPOUND, Summe/Hüllquader aller Volumenkörper).
+    Sonst werden COMPOUND in Volumenkörper zerlegt, nur die passenden entfallen."""
     f = ROOT / 'assembly' / 'ausgeblendet.yaml'
     regeln = (yaml.safe_load(f.read_text(encoding='utf-8')) or []) if f.exists() else []
     if not regeln: return ref, 0
@@ -50,7 +51,9 @@ def ausblenden(ref):
             all(abs(a - b) <= r.get('tol_bbox', 0.02) for a, b in zip(bbox(s), r['bbox']))
     out = []; weg = 0
     for n, s in ref:
-        sl = solids(s); rest = [x for x in sl if not any(passt(n, x, r) for r in regeln)]
+        sl = solids(s)
+        if len(sl) > 1 and any(passt(n, s, r) for r in regeln): weg += len(sl); continue   # ganzer zusammengesetzter Körper
+        rest = [x for x in sl if not any(passt(n, x, r) for r in regeln)]
         if len(rest) == len(sl): out.append((n, s)); continue
         weg += len(sl) - len(rest)
         if not rest: continue
