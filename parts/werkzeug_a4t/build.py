@@ -40,7 +40,11 @@ MAG_VERSENK = 0.2                                     # Magnetfläche 0,2 hinter
 # Lüfter (Lage aus den Taschen der Original-Cowling bestimmt, src_legacy/c5/tool_parts.py)
 FAN_DREH = 10.0                                       # 4010 um Z gedreht
 U0, T0_, Z0 = 172.943, 113.926, 57.79                 # 4010 links: Ursprung im gedrehten System (eu, et), Unterkante Z
-HE_POS = (164.505, 144.547, 59.3)                     # 2510: Ecke min (x, y, z), lokal
+# 2510: Ecke min (x, y, z), lokal. X/Z aus den Schraublöchern der Cowling (Lochmitten X 167,005 / 187,005, Z 81,593 = obere Löcher,
+# Lochabstand 20 -> Z0 = 81,593 - 22,5 = 59,093; Oberkante liegt an der Rippe Z 84,093 an). Y: Frontfläche an der Taschenwand 144,547.
+HE_POS = (164.505, 144.547, 59.093)
+ANPASS_ZONEN = [(6.0, -1.0, -1.0, 12.0, 7.0, 3.5)]       # 4010-Lokalsystem (u, v, z): Cowling-Kanallippe am Auslass (bis 0,79 mm)
+XS = TC[0]                                                # Symmetrieebene der Cowling (X 177,005): rechte Lüftertasche = Spiegelbild
 
 def frame_tf(sh, O, ex, ez):
     T = gp_Trsf(); T.SetTransformation(gp_Ax3(gp_Pnt(*O), gp_Dir(*ez), gp_Dir(*ex)), gp_Ax3())
@@ -66,17 +70,24 @@ def fan2510():
     f = cut(f, *[cyl((12.5 + dx, -0.1, 12.5 + dz), (0, 1, 0), 1.6, 10.2) for dx in (-10, 10) for dz in (-10, 10)])
     return fix(f)
 
-def luefter():
+def luefter(c0):
+    """Lüfter-Dummies. Der 4010-Dummy ist vereinfacht (Quader 40×40×10 mit Auslassnut, Auslasswand 1,6). Die Original-A4T-Cowling greift
+    mit ihrer Kanallippe in den Auslass des echten Lüfters (dünnere Auslasswand); im Dummy ergäbe das bis 0,79 mm Überdeckung
+    (Bereich lokal u 7,7…10, v 0…6,6, z 0…3). Daher wird in ANPASS_ZONEN die unveränderte Original-Cowling vom Dummy abgezogen.
+    Rest: an der oberen Vorderkante innen (Rundung R2,5 des Dummys) liegt die Cowling 0,04 mm im Dummy – Messgenauigkeit, belassen. Außerhalb davon liegt der Dummy flächenbündig in der Tasche (Taschenbreite = 10,000 = Lüfterdicke)."""
     c, s = np.cos(np.radians(FAN_DREH)), np.sin(np.radians(FAN_DREH))
     eu = np.array([c, s, 0.0]); et = np.array([-s, c, 0.0])
     Ol = U0 * eu + T0_ * et + np.array([0, 0, Z0])
     fan_l = frame_tf(blower4010(), tuple(Ol), tuple(eu), (0, 0, 1))
-    fan_r = fix(mirror_x(fan_l, XM))                                          # rechts = Spiegelbild um die Werkzeugmitte
+    zone_l = fuse(*[frame_tf(box(*z), tuple(Ol), tuple(eu), (0, 0, 1)) for z in ANPASS_ZONEN])
+    fan_r = fix(mirror_x(fan_l, XS)); zone_r = mirror_x(zone_l, XS)              # rechts = Spiegelbild um die Cowling-Mitte
+    fan_l = fix(cut(fan_l, common(c0, zone_l)))
+    fan_r = fix(cut(fan_r, common(read_brep(COWLING_ORIG), zone_r)))
     fan_he = mv(fan2510(), HE_POS)
+    for n, f in (('4010 links', fan_l), ('4010 rechts', fan_r)): assert valid(f) and len(solids(f)) == 1, f'{n} ungültig'
     return fan_l, fan_r, fan_he
 
-def cowling():
-    c0 = read_brep(COWLING_ORIG)
+def cowling(c0):
     cuts = [box(x0 - 0.05, YC - 1, MAGZ[0] - 0.05, x1 + 0.05, YC + MAG_VERSENK + MAG_T, MAGZ[1] + 0.05) for x0, x1 in MAGX]
     cuts.append(cyl((PINL[0], YC - 1, PINL[1]), (0, 1, 0), PR, 1 + PD))
     cuts.append(BRepPrimAPI_MakeCone(gp_Ax2(gp_Pnt(PINL[0], YC - 0.01, PINL[1]), gp_Dir(0, 1, 0)), PR + PIN_FASE + 0.01, PR, PIN_FASE).Shape())
@@ -92,8 +103,10 @@ def drucklage(s):
     return BRepBuilderAPI_Transform(s, t, True).Shape()
 
 def bauen():
-    cw, mags = cowling(); fan_l, fan_r, fan_he = luefter()
+    c0 = read_brep(COWLING_ORIG)
+    cw, mags = cowling(c0)
     assert valid(cw), 'Cowling ungültig'
+    fan_l, fan_r, fan_he = luefter(read_brep(COWLING_ORIG))   # eigene Kopie: Boolesche Op. ändern Toleranzen der Argumente
     W = lambda s: mv(s, L2W)
     SCHWARZ, MAGNET, LUEFTER = (30, 30, 32), (170, 172, 178), (45, 45, 48)
     P = [('A4T Cowling Remix (Dock) Rev C', W(cw), SCHWARZ)]

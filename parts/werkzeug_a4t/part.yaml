@@ -11,8 +11,12 @@ montage:            # Weltkoordinaten
 fertigung:
   - out/A4T_Cowling_Remix_Dock_RevC.stl
   - out/A4T_Cowling_Remix_Dock_RevC_Drucklage.step
-referenz_ersetzt: ["A4T Cowling Remix (Dock) Rev C", "Magnet Werkzeug Q20x10x1 SH*", "2510 Hotend-Luefter", "4010 Radialluefter*"]
+referenz_ersetzt: ["A4T Cowling Remix (Dock) Rev C", "Magnet Werkzeug Q20x10x1 SH*", "2510 Hotend-Luefter", "4010 Radialluefter*", "T0 Luefter (2x 4010, 1x 2510)"]   # letzter = alte Lüfter-Baugruppe im Referenzmodell
 erlaubte_beruehrung:
   - ["Magnet Werkzeug Q20x10x1 SH*", "A4T Cowling Remix*"]
+  # 4010 liegt flächenbündig in der Tasche (Taschenbreite 10,000 = Lüfterdicke, Wände = Original-A4T). Punktprüfung (Netz 0,15 mm,
+  # Tiefe zur Cowling-Oberfläche): max. 0,04 mm an der oberen Vorderkante innen, sonst < 0,001 mm. Die gemeldeten 0,3 mm³ sind
+  # Rechenrauschen der deckungsgleichen Flächen. Echte Überdeckung am Auslass ist im Dummy entfernt (build.py, ANPASS_ZONEN).
+  - ["4010 Radialluefter*", "A4T Cowling Remix*"]
 offen:
   - "StealthChanger Backplate A4T (3)/(4) reichen 5,95 mm unter die Düse – falsche Beinvariante im Referenzmodell"
