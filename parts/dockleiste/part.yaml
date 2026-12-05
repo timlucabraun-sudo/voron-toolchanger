@@ -2,24 +2,26 @@ name: dockleiste
 titel: Dockleiste T0–T4 (Biegeblech AlMg3 3 mm + Druck-Pads + Flow Blocker)
 arbeitspaket: AP2
 rev: C
-status: freigegeben zur Angebotsanfrage; Quelle noch Legacy (src_legacy), Portierung auf vtc offen
-quelle: src_legacy/c1/leiste2.py (+ order.py, montage.py, flat2.py, drawing.py)
-schnittstellen: [dockleiste, werkzeug, rahmen, bewegung]
-montage:
-  - released/Dockleiste_Montage.step
+status: Rev C, portiert auf build.py (Biegeteil und Pads deckungsgleich mit released/; Unterschiede nur Gravur-Schrift DejaVu statt Liberation und vereinfachte vtc.bhcs-Schrauben)
+quelle: build.py + abwicklung.py (Eingang input/FlowBlocker_*_lokal.brep, Werkzeug-Lokal am Platz X 177)
+schnittstellen: [rahmen, dockleiste, werkzeug]
+koordinaten: Welt (Dockstellung)
+montage:            # Weltkoordinaten
+  - out/Dockleiste_Montage_welt.step
 fertigung:
-  - released/Bestellung_RevC/Dockleiste_Biegeteil.step
-  - released/Bestellung_RevC/Dockleiste_Abwicklung.dxf
-  - released/Bestellung_RevC/Dockleiste_Abwicklung_mit_Biegelinien.dxf
-  - released/Bestellung_RevC/Dockleiste_Zeichnung.pdf
-  - released/Bestellung_RevC/Klemmplatte_FlowBlocker_2mm.dxf
-  - released/Druckteile/Dock_Pad_Druckteil.stl
+  - out/Dockleiste_Biegeteil.step
+  - out/Dockleiste_Abwicklung.dxf
+  - out/Dockleiste_Abwicklung_mit_Biegelinien.dxf
+  - out/Dockleiste_Zeichnung.pdf
+  - out/Klemmplatte_FlowBlocker_2mm.dxf
+  - out/Dock_Pad_Druckteil.stl
+  - out/Dock_Pad_Druckteil.step
 referenz_ersetzt: ["Dock-*", "Dockleiste*", "Flow Blocker*"]
 erlaubte_beruehrung:
-  - ["Dock-Stifte ISO 8734 3x10*", "Dock-Pad*"]
-  - ["Dock-Pad M3x6 ISO7380*", "Dock-Pad*"]
-  - ["Flow Blocker Klemmschrauben*", "Dockleiste T0-T4*"]
-  - ["Flow Blocker Stellschraube*", "Dockleiste T0-T4*"]
+  - ["Dock-Stifte ISO 8734 3x10*", "Dock-Pad*"]               # Presssitz Ø2,95 im Pad
+  - ["Dock-Pad M3x6 ISO7380*", "Dock-Pad*"]                   # Schraube im Gewindeeinsatz (Einsatz nicht modelliert)
+  - ["Flow Blocker Klemmschrauben*", "Dockleiste T0-T4*"]     # Gewinde M3 im Arm (Kernloch)
+  - ["Flow Blocker Stellschraube*", "Dockleiste T0-T4*"]      # Gewinde M3 im Arm (Kernloch)
   - ["Dockleiste M5x8 ISO7380*", "Dockleiste Nutensteine M5*"]
   - ["Dockleiste Nutensteine M5*", "HFSB5-*"]
   - ["Dockleiste Gravur*", "Dockleiste T0-T4*"]
