@@ -1,0 +1,25 @@
+name: dockleiste
+titel: Dockleiste T0–T4 (Biegeblech AlMg3 3 mm + Druck-Pads + Flow Blocker)
+arbeitspaket: AP2
+rev: C
+status: freigegeben zur Angebotsanfrage; Quelle noch Legacy (src_legacy), Portierung auf vtc offen
+quelle: src_legacy/c1/leiste2.py (+ order.py, montage.py, flat2.py, drawing.py)
+schnittstellen: [dockleiste, werkzeug, rahmen, bewegung]
+montage:
+  - released/Dockleiste_Montage.step
+fertigung:
+  - released/Bestellung_RevC/Dockleiste_Biegeteil.step
+  - released/Bestellung_RevC/Dockleiste_Abwicklung.dxf
+  - released/Bestellung_RevC/Dockleiste_Abwicklung_mit_Biegelinien.dxf
+  - released/Bestellung_RevC/Dockleiste_Zeichnung.pdf
+  - released/Bestellung_RevC/Klemmplatte_FlowBlocker_2mm.dxf
+  - released/Druckteile/Dock_Pad_Druckteil.stl
+referenz_ersetzt: ["Dock-*", "Dockleiste*", "Flow Blocker*"]
+erlaubte_beruehrung:
+  - ["Dock-Stifte ISO 8734 3x10*", "Dock-Pad*"]
+  - ["Dock-Pad M3x6 ISO7380*", "Dock-Pad*"]
+  - ["Flow Blocker Klemmschrauben*", "Dockleiste T0-T4*"]
+  - ["Flow Blocker Stellschraube*", "Dockleiste T0-T4*"]
+  - ["Dockleiste M5x8 ISO7380*", "Dockleiste Nutensteine M5*"]
+  - ["Dockleiste Nutensteine M5*", "HFSB5-*"]
+  - ["Dockleiste Gravur*", "Dockleiste T0-T4*"]

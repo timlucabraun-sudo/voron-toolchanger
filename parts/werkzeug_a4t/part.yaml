@@ -1,0 +1,19 @@
+name: werkzeug_a4t
+titel: Werkzeug A4T – Cowling Remix (Dock) Rev C mit Werkzeugmagneten, Lüfter 2× 4010 + 1× 2510
+arbeitspaket: AP3
+rev: C
+status: Cowling Rev C freigegeben zum Druck (PC-CF); Quelle Legacy (src_legacy), Portierung offen
+quelle: src_legacy/c5/tool_parts.py (+ export_tool.py)
+schnittstellen: [werkzeug]
+koordinaten: "Werkzeug-lokal; Montage in Dockstellung T0 = Verschiebung werkzeug.lokal_nach_welt_dock_T0"
+montage:
+  - {datei: released/T0_Cowling_Remix_Dock_RevC.step, verschiebung: [0.0, -150.0, 300.0]}
+  - {datei: released/A4T_Luefter.step, verschiebung: [0.0, -150.0, 300.0]}
+fertigung:
+  - released/Druckteile/A4T_Cowling_Remix_Dock_RevC.stl
+  - released/Druckteile/A4T_Cowling_Remix_Dock_RevC_Drucklage.step
+referenz_ersetzt: ["A4T Cowling Remix (Dock) Rev C", "Magnet Werkzeug Q20x10x1 SH*", "2510 Hotend-Luefter", "4010 Radialluefter*"]
+erlaubte_beruehrung:
+  - ["Magnet Werkzeug Q20x10x1 SH*", "A4T Cowling Remix*"]
+offen:
+  - "StealthChanger Backplate A4T (3)/(4) reichen 5,95 mm unter die Düse – falsche Beinvariante im Referenzmodell"

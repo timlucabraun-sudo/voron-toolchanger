@@ -1,0 +1,18 @@
+name: sexball
+titel: Sexball-Probe vorn links (Tool-Offset-Kalibrierung)
+arbeitspaket: AP4
+rev: A
+status: Im Hauptmodell (Komp 2350); Lage vorn links ist Zwischenstand, Entscheidung vorn/hinten offen (AP1/AP4)
+quelle: build.py
+schnittstellen: [sexball, bett, bewegung]
+montage:
+  - out/Sexball_Montage_welt.step
+fertigung:
+  - out/Sexball_Traeger.stl
+  - out/Sexball_Sockel.stl
+  - input/LDO_SexBall_Probe_Block.step
+referenz_ersetzt: ["LDO SexBall Probe Block", "Sexball *"]
+erlaubte_beruehrung:   # gewollte Pressungen/Gewinde, für die Kollisionsprüfung
+  - ["Sexball Traeger (abnehmbar)", "Sexball Stift ISO 8734 4x10*"]
+  - ["Sexball Gewindeeinsatz M3x4*", "Sexball M3x25 ISO7380*"]
+  - ["Sexball Sockel M3x16 ISO7380*", "350 MIC6 Plate"]

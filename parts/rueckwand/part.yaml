@@ -1,0 +1,12 @@
+name: rueckwand
+titel: Rückwand Alu 3 mm + gedruckte Testausschnitte
+arbeitspaket: AP5
+rev: A
+status: Alu-Platte = Stand Hauptmodell; Testteil ohne Top Hat freigegeben zum Druck (PETG)
+quelle: build.py
+schnittstellen: [rueckwand, rahmen]
+montage:            # Dateien in Weltkoordinaten für assembly/build.py
+  - out/Rueckwand_Alu_3mm_welt.step
+fertigung:
+  - out/Rueckwand_Test_ohneTopHat.stl
+referenz_ersetzt: ["Backplate Alu 3mm"]     # gleichnamige Körper im Referenzmodell werden in der Montage ausgeblendet

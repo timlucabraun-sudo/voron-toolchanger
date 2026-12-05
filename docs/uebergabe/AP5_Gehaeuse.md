@@ -1,0 +1,32 @@
+> Stand Repo (05.12.2026): Arbeitsablauf, Ordner und Regeln stehen in CLAUDE.md. Pfadangaben „Voron 2.4/…“ beziehen sich auf den alten Mac-Ordner (Archiv, SolidCraft-Modell); das zugehörige Teil liegt jetzt unter parts/<teil>/ im Repo.
+
+# Übergabe AP5 – Gehäuse / Rückwand / Tür
+
+Vorher lesen: 00_Projektuebersicht_und_Regeln.md, claude/voron/gehaeuse-konzept-a.md
+
+## Ziel
+Kammer bis 90 °C, geringe Wärmeverluste, Optik wie ein Seriengerät: runde Kanten, keine sichtbaren Profile.
+
+## Stand (Konzept A, 29.11.)
+- **Im Hauptmodell:** „Gehaeuse Konzept A“ (Occ 2280), „Fronttuer Konzept A“ (Occ 2277, ausgeblendet), Backplate Alu 3 mm (Occ 665), Fanny Pack (Occ 712), Chassis-Erweiterung / Top Hat (Occ 622).
+- **Material:** PC-Paneele, gedämmte Rückwand (Basotect + Alu-Deckblech), Eckprofile R25, Sockel mit Elektronikraum.
+- **Verglasung:** Empfehlung 2+4+2 oder einfach 4 mm. Tim hält 14 mm für unnötig. Das Modell hat noch 14 mm.
+- **Dateien:** 05_Gehaeuse_Rueckwand/ (Gehaeuse_KonzeptA.step, _Tuer.step, Renderings, Rueckwand_Ausschnitt_Vergleich.png, FannyPack_Umbilical.step).
+
+## Offene Aufgaben
+1. Verglasungsdicke mit Tim festlegen, Modell anpassen (Hülle wird schmaler).
+2. Scheibenhalterung ins Modell übernehmen: Nuten, Haltestege M5 + Nutenstein, Bodenleiste, Türrahmen, Dichtungen.
+3. Tür: Anschlag links bestätigen, Scharnierzapfen, SH-Magnetverschluss, Dichtungsprofil.
+   - Die Sexball-Probe (AP4) sitzt vorn links nahe der Tür. Zugang zum Abnehmen des Trägers einplanen.
+4. Dach: Doppel-PC oder gedämmt. Kammerheizung, Nevermore-Filter, Bodendämmung zur Elektronik.
+5. Rear-P-Stationen (falls AP1 sie wählt) ragen eventuell in die Rückwand: Freiraum prüfen.
+
+## Hinweise
+- Engste Stellen: Z-Lagerblöcke / Gantry bei X −78,3/432,3 → 1,7 mm zur Seitenwand.
+- Frontrahmen ist an Dock-Strebe und Dockleiste ausgespart (AP2).
+- Skripte: encl/ im Skript-Archiv.
+
+## Schnittstellen
+- AP2: Front.
+- AP1: Rear-Stationen.
+- AP6: Sockel, Elektronik, Lüftung.
