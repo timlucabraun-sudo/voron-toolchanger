@@ -150,6 +150,7 @@ def bauen():
     P = [('A4T Cowling Remix (Dock) Rev D', W(cw), SCHWARZ)]
     P += [(f'Magnet Werkzeug D8x2 SH{"" if i == 0 else f" ({i + 1})"}', W(m), MAGNET) for i, m in enumerate(mags)]
     P += [('4010 Radialluefter links', W(fan_l), LUEFTER), ('4010 Radialluefter rechts', W(fan_r), LUEFTER), ('2510 Hotend-Luefter', W(fan_he), LUEFTER)]
+    write_step(OUT / 'Werkzeug_A4T_T0_Cowling_welt.step', P)   # Cowling, Magnete, Lüfter ohne Schrauben (SC-Hauptmodell)
     STAHL, MESSING = (60, 60, 64), (200, 160, 60)
     sch, ein = schrauben()                                     # bereits in Weltkoordinaten
     P += [(n, x, STAHL) for n, x in sch] + [(n, x, MESSING) for n, x in ein]
