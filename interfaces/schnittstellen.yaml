@@ -32,7 +32,7 @@ werkzeug:
   lokal_nach_welt_dock_T0: [0.0, -150.0, 300.0]   # Werkzeug-Lokalkoordinaten -> Welt am mittleren Platz (X 177)
   trennweg_z: 7.0
   cowling_front_lokal_y: 140.947
-  stifte: {norm: "ISO 8734 4x8 m6", dx: 15.5, z_welt: 399.393, bohrung_werkzeug: 4.1, bohrtiefe_werkzeug: 3.5, ueberstand: 3.0}   # in den oberen A4T-Zugangsbohrungen (Ø3,4 bleibt dahinter); X = Platzmitte ± dx; Überstand = Stift ab Pad-/Cowling-Front (Tim 06.12.)
+  stifte: {norm: "ISO 8734 4x8 m6", dx: 15.5, z_welt: 399.393, bohrung_werkzeug: 4.1, bohrtiefe_werkzeug: 3.75, ueberstand: 3.0}   # in den oberen A4T-Zugangsbohrungen (Ø3,4 bleibt dahinter); X = Platzmitte ± dx; Überstand = Stift ab Pad-/Cowling-Front (Tim 06.12.)
   magnete_werkzeug: {typ: "Ø8x2 SH axial", d: 8.0, h: 2.0, x_lokal: [166.0, 188.0], z_lokal: 91.5, tasche_d: 8.1, versenkt: 0.2}   # Mitten; Welt Z 391,5
   magnete_dock: {typ: "Ø8x3 SH axial", spalt: 0.4}   # gleiche Mitten wie magnete_werkzeug; Spalt = Magnetfläche Werkzeug bis Magnetfläche Dock
 
