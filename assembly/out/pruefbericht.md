@@ -1,11 +1,11 @@
-# Prüfbericht Montage (2026-12-06 15:11)
+# Prüfbericht Montage (2026-12-06 15:55)
 
-- Referenz: `Voron_2.4r2_350_Referenz_2026-12-06.step` (379 Körper nach Ausblendung)
-- Geprüfte Bauteilkörper: 58 (dockleiste, rueckwand, sexball, werkzeug_a4t), Paare mit Hüllquader-Überlapp: 357
+- Referenz: `Voron_2.4r2_350_Referenz_2026-12-06.step` (931 Körper nach Ausblendung)
+- Geprüfte Bauteilkörper: 58 (dockleiste, rueckwand, sexball, werkzeug_a4t), Paare mit Hüllquader-Überlapp: 417
 - Unerlaubte Kollisionen: **1**, gewollte Berührungen: 45
 - Automatisch ausgeblendet (gleich oder zu ≥ 90% überdeckt, je Volumenkörper): 40 Referenzkörper
 - Ausgeblendet laut assembly/ausgeblendet.yaml: 0 Volumenkörper
-- Rechenzeit 41 s
+- Rechenzeit 61 s
 
 | Status | Teil A | Körper A | Teil B | Körper B | Schnittvolumen mm³ |
 |---|---|---|---|---|---|
@@ -88,15 +88,15 @@
 | sexball | Sexball Traeger (abnehmbar) | COMPOUND | 3526.4 |
 | sexball | Sexball Sockel (an Bettplatte) | COMPOUND | 3062.3 |
 | sexball | Sexball Gewindeeinsatz M3x4 | COMPOUND | 30.6 |
+| sexball | Sexball M3x25 ISO7380 | COMPOUND | 214.7 |
 | sexball | Sexball Gewindeeinsatz M3x4 (2) | COMPOUND | 30.6 |
+| sexball | Sexball M3x25 ISO7380 (2) | COMPOUND | 214.7 |
 | sexball | Sexball Stift ISO 8734 4x10 | COMPOUND | 125.7 |
 | sexball | Sexball Stift ISO 8734 4x10 (2) | COMPOUND | 125.7 |
 | sexball | Sexball Magnet 6x3 Traeger | COMPOUND | 84.8 |
-| sexball | Sexball Magnet 6x3 Traeger (2) | COMPOUND | 84.8 |
 | sexball | Sexball Magnet 6x3 Sockel | COMPOUND | 84.8 |
+| sexball | Sexball Magnet 6x3 Traeger (2) | COMPOUND | 84.8 |
 | sexball | Sexball Magnet 6x3 Sockel (2) | COMPOUND | 84.8 |
-| sexball | Sexball M3x25 ISO7380 | COMPOUND | 200.7 |
-| sexball | Sexball M3x25 ISO7380 (2) | COMPOUND | 200.7 |
-| sexball | Sexball Sockel M3x16 ISO7380 | COMPOUND | 137.1 |
-| sexball | Sexball Sockel M3x16 ISO7380 (2) | COMPOUND | 137.1 |
-| sexball | LDO SexBall Probe Block | SOLID | 10705.9 |
+| sexball | Sexball Sockel M3x16 ISO7380 | COMPOUND | 151.1 |
+| sexball | Sexball Sockel M3x16 ISO7380 (2) | COMPOUND | 151.1 |
+| sexball | LDO SexBall Probe Block | SOLID | 10706.0 |
