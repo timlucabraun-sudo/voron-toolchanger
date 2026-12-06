@@ -59,11 +59,22 @@
 - Neu: out/A4T_Cowling_Remix_Dock_RevE_mit_Stuetzen.stl = Rev E + die 5 eingebauten Stützschalen der Original-STL „A4T Cowling - Revo-Voron - G2-Orbiter spacing [cw2-tap]“ (vendor/a4t, A4T-Repo STL/Cowlings). Gleiche Drucklage, Stützen berühren die Cowling nur (Punktprüfung: kein Stützpunkt im Material), keine Stütze im Bereich Magnettaschen/Stiftbohrungen.
 - Crossbow-Cutter als optional vermerkt (AP3-Übergabe, Projektübersicht).
 
+## 2026-12-06 – Hauptmodell bereinigt, Referenz neu (AP3, Freigabe Tim)
+- werkzeug_a4t schreibt nur noch eine Welt-STEP out/Werkzeug_A4T_T0_welt.step (Cowling, Magnete, Lüfter, Schrauben, Einsätze); Cowling_welt/Schrauben_welt entfallen.
+- Hauptmodell (Backup 90_Backups/Voron_2.4r2_350_2026-12-06_1452_vor_AP3_Bereinigung.sc):
+  - T0 A4T: „T0 Schrauben Druckkopf“ und „T0 Cowling Remix (Dock) Rev E + Luefter“ ersetzt durch eine Komponente „T0 Werkzeug A4T Rev E (AP3)“ (22 Körper).
+  - StealthChanger Backplate A4T (3)/(4) (lange Beine, Unterkante Z 332,85) gelöscht (Remove-Feature).
+  - „Dockreihe Konzept“ gelöscht: alter gedruckter Dockstand T0–T4 Teilung 80 mit Werkzeugkopien (114 Körper).
+  - Leere Komponente „A4T Cowling - Revo-Voron - G2-Orbiter spacing [cw2-tap]“ (alte Rev C, 0 Körper) und ihr Remove-Feature gelöscht.
+- Referenz: vendor/referenzmodell/Voron_2.4r2_350_Referenz_2026-12-06.step (381 Körper), 2026-12-05 entfernt. assembly/ausgeblendet.yaml leer.
+- assembly/build.py: Referenzkörper, die ein Bauteilkörper wiedergibt, werden je Volumenkörper erkannt (gleiches Volumen + Hüllquader, sonst ≥ 90 % überdeckt) und entfallen ganz, auch innerhalb eines namenlosen COMPOUND. Vorher wurde nur das einzelne Paar übersprungen; ein im Hauptmodell stehendes Bauteil kollidierte dann mit den eigenen Nachbarkörpern.
+- Gesamtprüfung: 1 Kollision, Rueckwand Alu 3mm ∩ REF SOLID:48 8,82 mm³ (bekannt, Anfrage AP2 → AP5).
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
 | 2026-12-05 | AP3 | Hauptmodell/Referenz (AP1) | Backplate A4T: lange Beinvariante (3)/(4), Unterkante Z 332,85, löschen; Referenz-STEP neu exportieren. Revo = kurze Beine (2)/(5), Z 341,28. | erledigt 05.12.: Weg B, ausgeblendet über assembly/ausgeblendet.yaml; Hauptmodell unverändert |
 | 2026-12-05 | AP3 | AP2 | Dock-Pad: Magnettaschen auf Ø8x3 SH an den neuen Mitten (lokal x 166/188 relativ Platz 177, Welt Z 391,5), Spalt 0,4 zur Werkzeugmagnetfläche (Werkzeugmagnet 0,2 hinter Cowling-Front). Alte Q20x10x3-Taschen entfallen. | erledigt 06.12.: dockleiste Rev D (Pad), Haltekraft 21 N statt 35 N je Werkzeug – Prototyp prüfen |
 | 2026-12-06 | AP2 | AP5 | Seit der Prüfung je Körper sichtbar: Rueckwand Alu 3mm ∩ REF SOLID:48, 8,82 mm³ (vorher durch die Namens-Deduplizierung verdeckt). Klären. | offen |
-| 2026-12-06 | AP2 | AP1 | Hauptmodell: alten gedruckten Dockstand T0–T4 (Teilung 80) und Werkzeugkopien T1–T4 löschen bzw. T1–T4 auf Teilung 78 setzen, Referenz-STEP neu exportieren; danach die Einträge in assembly/ausgeblendet.yaml entfernen. | offen |
+| 2026-12-06 | AP2 | AP1 | Hauptmodell: alten gedruckten Dockstand T0–T4 (Teilung 80) und Werkzeugkopien T1–T4 löschen bzw. T1–T4 auf Teilung 78 setzen, Referenz-STEP neu exportieren; danach die Einträge in assembly/ausgeblendet.yaml entfernen. | erledigt 06.12. (AP3, Freigabe Tim): Dockstand gelöscht, Werkzeugkopien T1–T4 nicht neu gesetzt, Referenz 2026-12-06, ausgeblendet.yaml leer |
 | 2026-12-06 | AP3 | AP2 | Dock-Stifte nach Schnittstelle werkzeug.stifte neu (2b79f7e): ISO 8734 4x8 m6, Platzmitte ± 15,5, Z Welt 399,393, Überstand 3,0 ab Pad-Front (Presssitz Ø4 × 5 im Pad). Pad muss dafür bis über Z ~404 reichen (heute Z 340…399); alte Stifte (Z 354,5, ±22,5) entfallen. Montageprüfung zeigt bis dahin Kollision Cowling Rev E ∩ Dock-Stifte 3x10. | erledigt 06.12.: dockleiste Rev E (Pad bis Z 405, Bohrung Ø3,95 durch) |
