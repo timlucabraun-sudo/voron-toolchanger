@@ -33,6 +33,13 @@
 - Haltekraft (Ladungsmodell wie Legacy magforce4.py, Br 1,33 T): Ø8x3/Ø8x2 bei 0,4 mm 10,7 N je Paar, 21,4 N je Werkzeug; vorher Q20x10x3/Q20x10x1 17,6 N je Paar, 35,2 N je Werkzeug (Zielwert 35 N, Übergabe AP2).
 - Kollision Dock-Stifte ∩ SOLID 59,7 mm³ geklärt: kein alter Stift, sondern die Cowlings T1–T4 eines alten gedruckten Dockstands (Teilung 80, Legacy dock/brep5) im Referenzmodell, ohne Stiftbohrungen. Der ganze alte Stand (Halter, Stifte, Magnete, Flow Blocker, Extruder T1–T4, Beschriftungsleiste) über assembly/ausgeblendet.yaml ausgeblendet (5 COMPOUND, 4 SOLID, 114 Volumenkörper); ausblenden() kann dazu ganze COMPOUND erkennen. Hauptmodell unverändert. Danach dockleiste ohne Kollision. Werkzeug Rev D an allen 5 Plätzen gegen die Dockleiste geprüft (Kopie um ±78/±156 in X): keine Überschneidung.
 
+## 2026-12-06 – Schnittstelle werkzeug.stifte (AP3, Tim freigegeben)
+- Alt: ISO 8734 3x10, dx 22,5, Z Welt 354,5, Werkzeugbohrung Ø3,1 (Wand zur Cowling-Frontkante 0,08 mm).
+- Neu: ISO 8734 4x8 m6, dx 15,5 (X 161,5 / 192,5 bei T0), Z Welt 399,393 = Achse der oberen A4T-Zugangsbohrungen Ø3,4. Werkzeug: Ø4,1 × 3,5 tief + Fase 0,5 (links Passung, rechts Langloch), dahinter Ø3,4 frei (Schlüssel M3x6). Stift ragt 3,0 aus der Pad-Front.
+- Wand Ø4,1: ≥ 1,42 mm bis 3 mm Tiefe, 0,54 mm bei 3,5 mm (Ecke 4010-Tasche). Bild docs/uebergabe/AP3_Bohrung_D4_1_Querschnitte.png.
+- Betroffen: werkzeug_a4t (umgesetzt), dockleiste (Anfrage: Pad bis über Z ~404, Stiftbohrungen Ø4 Presssitz, Überstand 3,0).
+- werkzeug_a4t Rev E: alte Stiftbohrungen (unten, Ø3,1) entfallen, neue Ø4,1 × 3,5 + Fase links, Langloch 4,1 × 5,6 rechts. Wand am Bohrungsgrund (Ecke 4010-Tasche): links 0,43 mm, rechts (Langloch) 0,25 mm; davor ≥ 1,4 mm. Dateien out/A4T_Cowling_Remix_Dock_RevE*. Rev-D-Dateien entfernt.
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
@@ -40,10 +47,4 @@
 | 2026-12-05 | AP3 | AP2 | Dock-Pad: Magnettaschen auf Ø8x3 SH an den neuen Mitten (lokal x 166/188 relativ Platz 177, Welt Z 391,5), Spalt 0,4 zur Werkzeugmagnetfläche (Werkzeugmagnet 0,2 hinter Cowling-Front). Alte Q20x10x3-Taschen entfallen. | erledigt 06.12.: dockleiste Rev D (Pad), Haltekraft 21 N statt 35 N je Werkzeug – Prototyp prüfen |
 | 2026-12-06 | AP2 | AP5 | Seit der Prüfung je Körper sichtbar: Rueckwand Alu 3mm ∩ REF SOLID:48, 8,82 mm³ (vorher durch die Namens-Deduplizierung verdeckt). Klären. | offen |
 | 2026-12-06 | AP2 | AP1 | Hauptmodell: alten gedruckten Dockstand T0–T4 (Teilung 80) und Werkzeugkopien T1–T4 löschen bzw. T1–T4 auf Teilung 78 setzen, Referenz-STEP neu exportieren; danach die Einträge in assembly/ausgeblendet.yaml entfernen. | offen |
-
-## 2026-12-06 – Schnittstelle werkzeug.stifte (AP3, Tim freigegeben)
-- Alt: ISO 8734 3x10, dx 22,5, Z Welt 354,5, Werkzeugbohrung Ø3,1 (Wand zur Cowling-Frontkante 0,08 mm).
-- Neu: ISO 8734 4x8 m6, dx 15,5 (X 161,5 / 192,5 bei T0), Z Welt 399,393 = Achse der oberen A4T-Zugangsbohrungen Ø3,4. Werkzeug: Ø4,1 × 3,5 tief + Fase 0,5 (links Passung, rechts Langloch), dahinter Ø3,4 frei (Schlüssel M3x6). Stift ragt 3,0 aus der Pad-Front.
-- Wand Ø4,1: ≥ 1,42 mm bis 3 mm Tiefe, 0,54 mm bei 3,5 mm (Ecke 4010-Tasche). Bild docs/uebergabe/AP3_Bohrung_D4_1_Querschnitte.png.
-- Betroffen: werkzeug_a4t (umgesetzt), dockleiste (Anfrage: Pad bis über Z ~404, Stiftbohrungen Ø4 Presssitz, Überstand 3,0).
-
+| 2026-12-06 | AP3 | AP2 | Dock-Stifte nach Schnittstelle werkzeug.stifte neu (2b79f7e): ISO 8734 4x8 m6, Platzmitte ± 15,5, Z Welt 399,393, Überstand 3,0 ab Pad-Front (Presssitz Ø4 × 5 im Pad). Pad muss dafür bis über Z ~404 reichen (heute Z 340…399); alte Stifte (Z 354,5, ±22,5) entfallen. Montageprüfung zeigt bis dahin Kollision Cowling Rev E ∩ Dock-Stifte 3x10. | offen |

@@ -1,4 +1,4 @@
-"""Werkzeug A4T (T0): Cowling Remix (Dock) Rev D mit Werkzeugmagneten Ø8x2, Lüfter 2× 4010 (Radial, seitlich, 10° gedreht) + 1× 2510 (vorn),
+"""Werkzeug A4T (T0): Cowling Remix (Dock) Rev E mit Werkzeugmagneten Ø8x2, Stiftbohrungen Ø4,1 oben, Lüfter 2× 4010 (Radial, seitlich, 10° gedreht) + 1× 2510 (vorn),
 fehlende Schrauben des Druckkopfs (Cowling, Revo, WW-G2) und Gewindeeinsätze in der Backplate.
 Portiert aus dem Legacy-Stand c5/tool_parts.py + export_tool.py (git-Historie bis 9672127). Maße mit Bezug zu anderen Teilen aus interfaces/schnittstellen.yaml (werkzeug.*).
 
@@ -27,12 +27,12 @@ RC = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], float); TC = np.array([177.005
 
 # Dock-Schnittstelle (AP2): Zentrierstifte und Werkzeugmagnete
 _st = S('werkzeug.stifte')
-PIN_Z = _st['z_welt'] - L2W[2]                        # 54,5 lokal
+PIN_Z = _st['z_welt'] - L2W[2]                        # 99,393 lokal = Achse der oberen Zugangsbohrungen Ø3,4
 PINL = (XM - _st['dx'], PIN_Z); PINR = (XM + _st['dx'], PIN_Z)   # links Bohrung, rechts Langloch
-PR = _st['bohrung_werkzeug'] / 2                      # Ø3,1
-PD = 7.0                                              # Bohrtiefe ab Frontfläche
-PIN_FASE = 0.5                                        # Fase 0,5 × 45° an der linken Bohrung (Ø4,12 an der Front)
-SLOT_HALB = 0.75                                      # Langloch rechts 3,1 × 4,6 (±0,75 in X, Ausgleich Teilung)
+PR = _st['bohrung_werkzeug'] / 2                      # Ø4,1
+PD = _st['bohrtiefe_werkzeug']                        # 3,5 ab Frontfläche, dahinter bleibt Ø3,4 (Schlüssel für M3x6)
+PIN_FASE = 0.5                                        # Fase 0,5 × 45° an der linken Bohrung (Ø5,1 an der Front)
+SLOT_HALB = 0.75                                      # Langloch rechts 4,1 × 5,6 (±0,75 in X, Ausgleich Teilung)
 _mg = S('werkzeug.magnete_werkzeug')
 MAG_X = list(_mg['x_lokal']); MAG_Z = _mg['z_lokal']   # Mitten (Scheibenmagnete, axial in Y)
 MAG_D, MAG_T = _mg['d'], _mg['h']                     # Ø8 × 2
@@ -149,7 +149,7 @@ def bauen():
     fan_l, fan_r, fan_he = luefter(read_brep(COWLING_ORIG))   # eigene Kopie: Boolesche Op. ändern Toleranzen der Argumente
     W = lambda s: mv(s, L2W)
     SCHWARZ, MAGNET, LUEFTER = (30, 30, 32), (170, 172, 178), (45, 45, 48)
-    P = [('A4T Cowling Remix (Dock) Rev D', W(cw), SCHWARZ)]
+    P = [('A4T Cowling Remix (Dock) Rev E', W(cw), SCHWARZ)]
     P += [(f'Magnet Werkzeug D8x2 SH{"" if i == 0 else f" ({i + 1})"}', W(m), MAGNET) for i, m in enumerate(mags)]
     P += [('4010 Radialluefter links', W(fan_l), LUEFTER), ('4010 Radialluefter rechts', W(fan_r), LUEFTER), ('2510 Hotend-Luefter', W(fan_he), LUEFTER)]
     write_step(OUT / 'Werkzeug_A4T_T0_Cowling_welt.step', P)   # Cowling, Magnete, Lüfter ohne Schrauben (SC-Hauptmodell)
@@ -159,8 +159,8 @@ def bauen():
     write_step(OUT / 'Werkzeug_A4T_T0_welt.step', P)
     write_step(OUT / 'Werkzeug_A4T_T0_Schrauben_welt.step', [(n, x, STAHL) for n, x in sch] + [(n, x, MESSING) for n, x in ein])   # nur Schrauben/Einsätze (SC-Hauptmodell)
     cad = drucklage(cw)
-    write_step(OUT / 'A4T_Cowling_Remix_Dock_RevD_Drucklage.step', [('A4T Cowling Remix (Dock) Rev D', cad, SCHWARZ)])
-    write_stl(OUT / 'A4T_Cowling_Remix_Dock_RevD.stl', cad, tol=0.01)
+    write_step(OUT / 'A4T_Cowling_Remix_Dock_RevE_Drucklage.step', [('A4T Cowling Remix (Dock) Rev E', cad, SCHWARZ)])
+    write_stl(OUT / 'A4T_Cowling_Remix_Dock_RevE.stl', cad, tol=0.01)
     for n, s, _ in P: print(f'{n:34s} {volume(s):10.3f} mm³  bbox', [round(v, 3) for v in bbox(s)])
     print('Drucklage bbox', [round(v, 3) for v in bbox(cad)])
 
