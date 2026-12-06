@@ -98,6 +98,35 @@ def main(args):
                 e = (t['name'], n, s, bbox(s, tight=False)); welt.append(e)
                 if not nur or t['name'] in nur: pruef.append(e)
     befunde = []; ersetzt_auto = []; t0 = time.time(); seen = set()
+    # Referenzkörper, die ein Bauteilkörper genau wiedergeben (gleiches Volumen und gleicher Hüllquader: dasselbe Bauteil im Hauptmodell,
+    # auch wenn der STEP-Export mehrere Bauteilkörper zu einem namenlosen COMPOUND zusammenfasst), entfallen. Ohne Boolesche Operation,
+    # weil der Schnitt deckungsgleicher Körper unzuverlässig ist.
+    from OCP.TopoDS import TopoDS_Compound
+    from OCP.BRep import BRep_Builder
+    sig = [(tn, n, s, volume(s), bbox(s)) for tn, n, s, b in welt if tn != 'REF']
+    def gleich(x):
+        """Bauteilkörper, den der Referenz-Volumenkörper x wiedergibt: genau gleich (Volumen, Hüllquader) oder zu ≥ DECKUNG
+        von ihm überdeckt (älterer Stand desselben Körpers im Hauptmodell)."""
+        v, bb = volume(x), bbox(x)
+        for tn, n, s, v2, bb2 in sig:
+            if abs(v - v2) <= max(0.05, 1e-3 * v2) and all(abs(p - q) <= 0.05 for p, q in zip(bb, bb2)): return tn, n
+        for tn, n, s, v2, bb2 in sig:
+            if bb_overlap(bb, bb2, 0) and volume(common(s, x)) >= DECKUNG * v: return tn, n
+        return None
+    neu = []
+    for e in welt:
+        if e[0] != 'REF': neu.append(e); continue
+        rest = []
+        for x in solids(e[2]):
+            g = gleich(x)
+            if g: ersetzt_auto.append((g[0], g[1], e[1], volume(x)))
+            else: rest.append(x)
+        if len(rest) == len(solids(e[2])): neu.append(e); continue
+        if not rest: continue
+        c = TopoDS_Compound(); bld = BRep_Builder(); bld.MakeCompound(c)
+        for x in rest: bld.Add(c, x)
+        neu.append(('REF', e[1], c, bbox(c, tight=False)))
+    welt = neu
     for (tn, n, s, b) in pruef:
         for (tn2, n2, s2, b2) in welt:
             if s2 is s or not bb_overlap(b, b2): continue
@@ -107,14 +136,14 @@ def main(args):
             v = volume(common(s, s2))
             if v > TOL:
                 if tn2 == 'REF' and v >= DECKUNG * min(volume(s), volume(s2)):
-                    ersetzt_auto.append((tn, n, n2, v)); continue   # deckungsgleicher Referenzkörper = alter Stand desselben Teils
+                    continue   # Bauteilkörper liegt fast ganz in einem Referenzkörper derselben Lage (Teilkopie)
                 ok = any((match(n, a) and match(n2, c)) or (match(n2, a) and match(n, c)) for a, c in erlaubt)
                 befunde.append((ok, tn, n, tn2, n2, v))
     OUT.mkdir(parents=True, exist_ok=True)
     fehler = [b for b in befunde if not b[0]]
     L = [f'# Prüfbericht Montage ({time.strftime("%Y-%m-%d %H:%M")})', '', f'- Referenz: `{refname}` ({len(ref)} Körper nach Ausblendung)',
          f'- Geprüfte Bauteilkörper: {len(pruef)} ({", ".join(sorted({p[0] for p in pruef}))}), Paare mit Hüllquader-Überlapp: {len(seen)}',
-         f'- Unerlaubte Kollisionen: **{len(fehler)}**, gewollte Berührungen: {len(befunde) - len(fehler)}', f'- Automatisch ausgeblendet (deckungsgleich ≥ {DECKUNG:.0%}): {len(ersetzt_auto)} Referenzkörper', f'- Ausgeblendet laut assembly/ausgeblendet.yaml: {n_aus} Volumenkörper', f'- Rechenzeit {time.time()-t0:.0f} s', '']
+         f'- Unerlaubte Kollisionen: **{len(fehler)}**, gewollte Berührungen: {len(befunde) - len(fehler)}', f'- Automatisch ausgeblendet (gleich oder zu ≥ {DECKUNG:.0%} überdeckt, je Volumenkörper): {len(ersetzt_auto)} Referenzkörper', f'- Ausgeblendet laut assembly/ausgeblendet.yaml: {n_aus} Volumenkörper', f'- Rechenzeit {time.time()-t0:.0f} s', '']
     if befunde:
         L += ['| Status | Teil A | Körper A | Teil B | Körper B | Schnittvolumen mm³ |', '|---|---|---|---|---|---|']
         for ok, tn, n, tn2, n2, v in sorted(befunde, key=lambda x: (x[0], -x[5])):
