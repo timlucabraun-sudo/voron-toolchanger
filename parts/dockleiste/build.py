@@ -26,6 +26,7 @@ from vtc import *
 HERE = part_dir('dockleiste'); OUT = HERE / 'out'; INP = HERE / 'input'
 REV = 'E'                                   # Teil (Pad Rev D: Magnete Ø8x3, Rev E: Stifte 4x8 oben)
 BLECH_REV = 'C'                             # Biegeteil unverändert seit Rev C
+assert REV == S('dockleiste.rev'), 'part REV != schnittstellen dockleiste.rev'
 
 # ---------------- Schnittstellen (Welt, mm)
 T = S('dockleiste.blech.t'); RI = S('dockleiste.blech.ri')
