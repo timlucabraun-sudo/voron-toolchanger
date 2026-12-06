@@ -30,9 +30,9 @@ _st = S('werkzeug.stifte')
 PIN_Z = _st['z_welt'] - L2W[2]                        # 99,393 lokal = Achse der oberen Zugangsbohrungen Ø3,4
 PINL = (XM - _st['dx'], PIN_Z); PINR = (XM + _st['dx'], PIN_Z)   # links Bohrung, rechts Langloch
 PR = _st['bohrung_werkzeug'] / 2                      # Ø4,1
-PD = _st['bohrtiefe_werkzeug']                        # 3,5 ab Frontfläche, dahinter bleibt Ø3,4 (Schlüssel für M3x6)
+PD = _st['bohrtiefe_werkzeug']                        # 3,75 ab Frontfläche, Grund als 45°-Dach (grund_45), dahinter bleibt Ø3,4 (Schlüssel für M3x6)
 PIN_FASE = 0.5                                        # Fase 0,5 × 45° an beiden Stiftbohrungen (Druckbarkeit, Front liegt auf dem Bett; links Ø5,1 an der Front)
-SLOT_HALB = 0.75                                      # Langloch rechts 4,1 × 5,6 (±0,75 in X, Ausgleich Teilung)
+SLOT_HALB = 0.3                                       # Langloch rechts 4,1 × 4,7 (±0,3 in X: Teilungs-/Druckfehler, keine Überbestimmung mit dem Shuttle)
 _mg = S('werkzeug.magnete_werkzeug')
 MAG_X = list(_mg['x_lokal']); MAG_Z = _mg['z_lokal']   # Mitten (Scheibenmagnete, axial in Y)
 MAG_D, MAG_T = _mg['d'], _mg['h']                     # Ø8 × 2
@@ -63,6 +63,19 @@ def fase_gerade(cx, cz, half):
     y0, y1, a, b = YC - 0.01, YC + PIN_FASE, PR + PIN_FASE + 0.01, PR
     pg = BRepBuilderAPI_MakePolygon(gp_Pnt(cx - half, y0, cz - a), gp_Pnt(cx - half, y0, cz + a), gp_Pnt(cx - half, y1, cz + b), gp_Pnt(cx - half, y1, cz - b), True)
     return BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(pg.Wire()).Face(), gp_Vec(2 * half, 0, 0)).Shape()
+
+def grund_45(cx, cz, half):
+    """Bohrungsgrund als 45°-Dach: Kegel (r PR -> 0) an den Langlochenden x ± half ab Tiefe PD, dazwischen ein Dreieckskeil.
+    Geht innerhalb ~0,35 mm Tiefe in die vorhandene Zugangsbohrung Ø3,4 über, ohne waagrechten Absatz (Front liegt beim Druck auf dem Bett)."""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakePolygon, BRepBuilderAPI_MakeFace
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism
+    from OCP.gp import gp_Vec
+    y0 = YC + PD - 0.01
+    k = [BRepPrimAPI_MakeCone(gp_Ax2(gp_Pnt(x, y0, cz), gp_Dir(0, 1, 0)), PR, 0.0, PR).Shape() for x in {cx - half, cx + half}]
+    if half > 0:
+        pg = BRepBuilderAPI_MakePolygon(gp_Pnt(cx - half, y0, cz - PR), gp_Pnt(cx - half, y0, cz + PR), gp_Pnt(cx - half, y0 + PR, cz), True)
+        k.append(BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(pg.Wire()).Face(), gp_Vec(2 * half, 0, 0)).Shape())
+    return fuse(*k) if len(k) > 1 else k[0]
 
 def blower4010():
     """4010-Radiallüfter, lokal: x Dicke 0…10 (x=0 Ansaugseite außen), y 0…40 (vorn->hinten), z 0…40."""
@@ -105,6 +118,7 @@ def cowling(c0):
     cuts.append(fase(PINL[0]))
     cuts += [fase(PINR[0] - SLOT_HALB), fase(PINR[0] + SLOT_HALB), fase_gerade(PINR[0], PINR[1], SLOT_HALB)]   # Langloch: Kegel an den Enden + Keil dazwischen
     cuts.append(slot_y(PINR[0], PINR[1], YC - 1, 1 + PD, PR, SLOT_HALB))
+    cuts += [grund_45(PINL[0], PINL[1], 0.0), grund_45(PINR[0], PINR[1], SLOT_HALB)]   # Bohrungsgrund 45° statt Absatz zur Ø3,4 (Druckbarkeit)
     cw = fix(cut(c0, *cuts))
     mags = [cyl((x, YC + MAG_VERSENK, MAG_Z), (0, 1, 0), MAG_D / 2, MAG_T) for x in MAG_X]
     return cw, mags
