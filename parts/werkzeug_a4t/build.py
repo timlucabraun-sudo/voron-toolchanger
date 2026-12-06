@@ -1,4 +1,5 @@
-"""Werkzeug A4T (T0): Cowling Remix (Dock) Rev D mit Werkzeugmagneten Ø8x2, Lüfter 2× 4010 (Radial, seitlich, 10° gedreht) + 1× 2510 (vorn).
+"""Werkzeug A4T (T0): Cowling Remix (Dock) Rev D mit Werkzeugmagneten Ø8x2, Lüfter 2× 4010 (Radial, seitlich, 10° gedreht) + 1× 2510 (vorn),
+fehlende Schrauben des Druckkopfs (Cowling, Revo, WW-G2) und Gewindeeinsätze in der Backplate.
 Portiert aus dem Legacy-Stand c5/tool_parts.py + export_tool.py (git-Historie bis 9672127). Maße mit Bezug zu anderen Teilen aus interfaces/schnittstellen.yaml (werkzeug.*).
 
 Konstruiert wird in Werkzeug-Lokalkoordinaten (Komponente T0 A4T im Hauptmodell), Ausgabe in Weltkoordinaten der Dockstellung T0
@@ -97,6 +98,42 @@ def cowling(c0):
     mags = [cyl((x, YC + MAG_VERSENK, MAG_Z), (0, 1, 0), MAG_D / 2, MAG_T) for x in MAG_X]
     return cw, mags
 
+# Schrauben und Gewindeeinsätze am Druckkopf, die im Referenzmodell fehlen. Weltkoordinaten (Dockstellung T0), aus den Bohrungen des
+# Referenzmodells bestimmt (Achse, Auflagefläche, Gewindebereich). Einträge: (Name, Typ, Auflage p, Schaftrichtung d, Länge).
+SCHRAUBEN = [
+    # Cowling unten -> Backplate (Einsatz): Senkungsgrund y −6,05, Einsatz y 37,25…41,15, Spitze y 38,95
+    ('ISO 4762 M3x45 Cowling unten links', 'shcs', (160.74, -6.05, 356.09), (0, 1, 0), 45),
+    ('ISO 4762 M3x45 Cowling unten rechts', 'shcs', (193.26, -6.05, 356.09), (0, 1, 0), 45),
+    # Cowling oben (Ohren) -> Backplate (Einsatz): Senkungsgrund y 33,95, Einsatz y 37,25…41,35, Spitze y 39,95
+    ('ISO 7380 M3x6 Cowling oben links', 'bhcs', (161.51, 33.95, 399.39), (0, 1, 0), 6),
+    ('ISO 7380 M3x6 Cowling oben rechts', 'bhcs', (192.50, 33.95, 399.39), (0, 1, 0), 6),
+    # Revo-Kühlkörper -> Cowling: Auflage z 392,89, Gewinde im Kühlkörper z 384,39…387,69, Spitze z 384,89
+    *[(f'ISO 7380 M3x8 Revo-Kuehlkoerper {i + 1}', 'bhcs', (x, y, 392.89), (0, 0, -1), 8)
+      for i, (x, y) in enumerate(((172, 18.55), (172, 27.05), (182, 18.55), (182, 27.05)))],
+    # WW-G2 Front_Body -> Cowling (Gewinde in der Cowling-Nabe, z 396…400,9): Senkung Ø6,25
+    ('ISO 4762 M3x35 Extruder links', 'shcs', (157.3, 23.0, 430.46), (0, 0, -1), 35),    # Spitze z 395,46
+    ('ISO 4762 M3x30 Extruder rechts', 'shcs', (194.3, 23.0, 426.18), (0, 0, -1), 30),   # Spitze z 396,18
+    # (Motorschrauben WW-G2 sind im Referenzmodell vorhanden: "M3x35 SCHS (1)", "M3x25 SCHS")
+    # Abstandshülse (1) -> Einsatz im Rear_Plate (y 33,71…36,96), von hinten
+    ('ISO 7380 M3x30 Extruder hinten', 'bhcs', (187.66, 64.13, 427.4), (0, -1, 0), 30),       # Spitze y 34,13
+]
+# Gewindeeinsätze M3 5x4 in den leeren Backplate-Bohrungen (vereinfacht: Hülse außen Ø4,7 = Bohrung, innen Ø2,9): (Name, (x, z), y0, y1)
+EINSAETZE = [(f'Gewindeeinsatz M3 Backplate {n}', (x, z), y0, y1) for n, x, z, y0, y1 in (
+    ('unten links', 160.74, 356.09, 37.25, 41.15), ('unten rechts', 193.26, 356.09, 37.25, 41.15),
+    ('oben links', 161.51, 399.39, 37.25, 41.35), ('oben rechts', 192.50, 399.39, 37.25, 41.35))]
+
+def shcs(p, d, size, length):
+    """ISO 4762 Zylinderschraube (vereinfacht: Kopf Ø5,5 × 3, Innensechskant SW 2,5 als Zylinder). p = Kopfauflage, d = Schaftrichtung."""
+    D, k, sw = {3: (5.5, 3.0, 2.5)}[size]
+    d = np.array(d, float); d /= np.linalg.norm(d); p = np.array(p, float)
+    return cut(fuse(cyl(tuple(p), tuple(d), size / 2, length), cyl(tuple(p - d * k), tuple(d), D / 2, k)),
+               cyl(tuple(p - d * (k + 0.01)), tuple(d), sw * 0.577, k * 0.6))
+
+def schrauben():
+    sch = [(n, (shcs if t == 'shcs' else bhcs)(p, d, 3, L)) for n, t, p, d, L in SCHRAUBEN]
+    ein = [(n, fix(cut(cyl((x, y0, z), (0, 1, 0), 2.35, y1 - y0), cyl((x, y0 - 1, z), (0, 1, 0), 1.45, y1 - y0 + 2)))) for n, (x, z), y0, y1 in EINSAETZE]
+    return sch, ein
+
 def drucklage(s):
     """Werkzeug-lokal -> A4T-CAD-Lage: p_cad = RCᵀ (p - TC)."""
     Ri = RC.T; ti = -Ri @ TC; t = gp_Trsf()
@@ -113,6 +150,9 @@ def bauen():
     P = [('A4T Cowling Remix (Dock) Rev D', W(cw), SCHWARZ)]
     P += [(f'Magnet Werkzeug D8x2 SH{"" if i == 0 else f" ({i + 1})"}', W(m), MAGNET) for i, m in enumerate(mags)]
     P += [('4010 Radialluefter links', W(fan_l), LUEFTER), ('4010 Radialluefter rechts', W(fan_r), LUEFTER), ('2510 Hotend-Luefter', W(fan_he), LUEFTER)]
+    STAHL, MESSING = (60, 60, 64), (200, 160, 60)
+    sch, ein = schrauben()                                     # bereits in Weltkoordinaten
+    P += [(n, x, STAHL) for n, x in sch] + [(n, x, MESSING) for n, x in ein]
     write_step(OUT / 'Werkzeug_A4T_T0_welt.step', P)
     cad = drucklage(cw)
     write_step(OUT / 'A4T_Cowling_Remix_Dock_RevD_Drucklage.step', [('A4T Cowling Remix (Dock) Rev D', cad, SCHWARZ)])

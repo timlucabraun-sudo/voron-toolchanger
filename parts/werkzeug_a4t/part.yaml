@@ -18,4 +18,13 @@ erlaubte_beruehrung:
   # Tiefe zur Cowling-Oberfläche): max. 0,04 mm an der oberen Vorderkante innen, sonst < 0,001 mm. Die gemeldeten 0,3 mm³ sind
   # Rechenrauschen der deckungsgleichen Flächen. Echte Überdeckung am Auslass ist im Dummy entfernt (build.py, ANPASS_ZONEN).
   - ["4010 Radialluefter*", "A4T Cowling Remix*"]
+  # Schrauben (build.py SCHRAUBEN/EINSAETZE): Gewindeeingriff und Kopfauflage sind gewollt
+  - ["ISO 7380 M3x8 Revo-Kuehlkoerper*", "Revo Voron Heatsink*"]   # Gewinde im Kühlkörper z 384,39…387,69
+  - ["ISO 7380 M3x8 Revo-Kuehlkoerper*", "A4T Cowling Remix*"]     # Kopfauflage flächenbündig
+  - ["ISO 4762 M3x3* Extruder*", "A4T Cowling Remix*"]           # Front_Body -> Cowling-Nabe, selbstschneidend (cw2-tap, Kernloch nicht modelliert); Achse im Referenzmodell 0,28 mm neben der Cowling-Bohrung
+  - ["ISO * Cowling*", "A4T Cowling Remix*"]                      # Kopfauflage flächenbündig im Senkungsgrund
+  - ["ISO * Cowling*", "Gewindeeinsatz M3 Backplate*"]            # Gewindeeingriff
+  - ["Gewindeeinsatz M3 Backplate*", "SOLID"]                      # Einsatz eingeschmolzen in die Backplate (unbenannter Referenzkörper)
+  - ["ISO 7380 M3x30 Extruder hinten", "M3 5x4 Heatset Insert*"]    # Gewinde im Einsatz Rear_Plate
+  - ["ISO 7380 M3x30 Extruder hinten", "Standoff Standoffs_Spacers*"]   # Kopfauflage an der Abstandshülse
 offen: []   # Backplate-Beine (3)/(4): ausgeblendet über assembly/ausgeblendet.yaml (Weg B, Tim 05.12.)

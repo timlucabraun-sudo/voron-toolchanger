@@ -21,6 +21,10 @@
 - Kleinste Wand an der Werkzeugtasche 1,4 mm. Betroffen: werkzeug_a4t (umgesetzt), dockleiste (Pad-Taschen, Anfrage unten).
 - werkzeug_a4t Rev D: Cowling mit Ø8,1×2,2-Taschen, Dateien out/A4T_Cowling_Remix_Dock_RevD*. Alte Werkzeugmagnete im Referenzmodell über assembly/ausgeblendet.yaml ausgeblendet. Kein Tag, bis das Dock-Pad nachgezogen und ein Testdruck gemacht ist.
 
+## 2026-12-06 – werkzeug_a4t Schrauben (AP3)
+- Fehlende Schrauben des Druckkopfs in der Montagedatei ergänzt (build.py SCHRAUBEN, aus den Bohrungen des Referenzmodells): Cowling unten 2× ISO 4762 M3x45, Cowling oben 2× ISO 7380 M3x6, Revo-Kühlkörper 4× M3x8, WW-G2 → Cowling M3x35 (links) / M3x30 (rechts), WW-G2 hinten M3x30 in den Einsatz Rear_Plate. Dazu 4 Gewindeeinsätze M3 in den leeren Backplate-Bohrungen. Kein Einfluss auf die Druckdatei.
+- Nicht ergänzt: Schraube an der rechten Buchse (Referenz „M3x10 BHCS v1:1“ und „v1:4“ stecken in den Stiften 4x12 des Shuttles, Lage unklar, AP1).
+
 ## 2026-12-06 – dockleiste (AP2)
 - assembly/build.py: Kollisionspaare je Körper statt je Namenspaar. Vorher wurde von mehreren namenlosen Referenzkörpern (COMPOUND/SOLID) nur der erste geprüft; dadurch waren 41 Kollisionen der Dockleiste verdeckt.
 - build.py portiert (vtc, schnittstellen.yaml: rahmen.*, dockleiste.*, werkzeug.*; Ausgabe out/ in Welt), Abwicklung DXF + Zeichnung PDF in abwicklung.py. Biegeteil, Pads, Magnete, Stifte, Flow Blocker, DXF deckungsgleich mit released/ Rev C. Abweichungen: Gravur-Schrift DejaVu Sans Bold (Liberation fehlt auf dem Mac), Schrauben als vtc.bhcs, Zeichnung ohne 3D-Einsatzbild.
