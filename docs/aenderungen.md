@@ -86,6 +86,11 @@
 - Kosten: druckbare Tiefe Y −2…329,5 (Flex Sheet) ≈ 331 mm statt 345,5; die vorderen ca. 23 mm der Platte erreicht die Düse nicht.
 - Betroffen: sexball (umgesetzt, Rev B), Hauptmodell-Bett (AP4 verschiebt es mit), AP1 (Plattenbohrungen/Bettbefestigung), AP6 (Grenzen, tools_calibrate, keine faulty_region), AP5 (Zugang vorn links entfällt).
 
+## 2026-12-06 – sexball Rev B, Hauptmodell Bett verschoben (AP4)
+- sexball Rev B: Probe hinten links, Halter am linken Bettträger (Einzelteil Sexball_Halter.stl), Träger/Sockel Rev A entfallen.
+- Hauptmodell (Backup 90_Backups/Voron_2.4r2_350_2026-12-06_1600_vor_AP4_Bettversatz.sc): Occurrence „Voron_2.4r2_350_Bett“ (MIC6, Magnet Sheet, Flex Sheet, Heizmatte, Thermosicherung) um −24,5 in Y verschoben; Bettträger 2020 unverändert. Sexball Rev A durch „Sexball Probe hinten Rev B (AP4)“ ersetzt.
+- Referenz 2026-12-06 neu exportiert. Gesamtprüfung: 1 Kollision (Rückwand ∩ SOLID:48, bekannt, Vorschlag wartet auf Tim).
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|

@@ -13,7 +13,7 @@ Lauffähige Klipper-Konfiguration für StealthChanger mit 5 A4T-Werkzeugen (je N
   - Vorschlag: position_min Y ≈ −2, position_max Y ≤ 345, X 0…350.
   - Vorn (Y < 39) ist X < 20,5 und X > 333,5 verboten (Kopf ↔ AWD-Station). Das muss über Makros und die Slicer-Bettform abgefangen werden, Klipper kann es nicht.
 - **Docks:** Düsen-X 21/99/177/255/333, Dock-Düsen-Y 22,8 bei Dock-Z 338,8 (Modell-Welt). Shuttle-Trennung durch 7 mm Absenken. Anfahrt von hinten.
-- **Sexball:** Kugel X 28,5 / Y 6,5, oben ca. Z 45,3. Anfahrt nicht durch X < 20,5 bei Y < 39.
+- **Sexball (Rev B, 06.12.):** hinten, Kugel X 71,5 / Y 338, oben Z 1,5. Bett 24,5 mm nach vorn: Druckbereich Y −2…329,5, keine faulty_region. Siehe AP4.
   - bed_mesh faulty_region 0,0 – 80,51, solange der Träger montiert ist.
   - Schalterlogik mit QUERY_ENDSTOPS prüfen.
 - **Z-Homing/Bed-Mesh:** StealthChanger-Sensor (TAP-artig) – Details mit Tim klären.

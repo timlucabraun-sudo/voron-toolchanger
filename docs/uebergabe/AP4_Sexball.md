@@ -7,27 +7,24 @@ Vorher lesen: 00_Projektuebersicht_und_Regeln.md, claude/voron/sexball-probe-bef
 ## Ziel
 Vollautomatische Kalibrierung der Tool-Offsets (X/Y/Z) ohne manuelles Eingreifen. Möglichst wenig Druckfläche verlieren.
 
-## Stand (eingebaut 01.12., Komp 2350 / Occ 2351 „Sexball Probe vorn links“)
-- **Lage:** vorn links auf dem Bett, Kugelmitte X 28,5 / Y 6,5, Kugel oben ca. Z 45,3.
-- **Gehäuse:** LDO SexBall Probe Block, Buchse 5×8×10, Stift M5×30, Kugel 12 mm.
-- **Halter:**
-  - Sockel fest an der MIC6-Stirnseite (2× M3×16 ISO 7380 in Gewinde M3 bei X 19/33, Z −7,0, Tiefe ≥ 8).
-  - Träger abnehmbar (2 Stifte 4×10, 2 Magnetpaare 6×3).
-- **Sperrzone bei montiertem Träger:** Düse Z 0,2 → X ≤ 79, Y ≤ 51. Frei ab Z ca. 45. Slicer und Bed-Mesh sperren: X 0…80 / Y 0…51.
-- **Warum nicht hinten:**
-  - Düse erreicht hinten nur Y 347,35, die Platte endet bei 354,5. Neben dem Bett gibt es keinen erreichbaren Platz.
-  - Riemen und X-Profil (Düse + 28 mm) überstreichen Y ≥ 28. Eine ~45 mm hohe Probe hinten auf dem Bett würde getroffen.
-- **Tim** hält hinten neben dem Bett für sinnvoller. Er hat die Endstellungen hinten und vorn geprüft (Kopien inzwischen gelöscht), Entscheidung offen.
+## Stand Rev B (06.12.2026, Tim: „muss hinten sein, dann Druckbett verschieben“)
+- **Lage:** hinten links hinter dem Bett. Kugelmitte X 71,5 / Y 338, Kugel oben Z 1,5 (schnittstellen sexball.*).
+- **Bett:** 24,5 mm nach vorn (bett.versatz_y): MIC6 Y −25…330, Heizmatte −20,5…325,5. Kugel 2,0 mm hinter der Plattenkante.
+- **Block:** LDO SexBall Probe Block um 180° gedreht (Rippen-/Schraubenseite zum Bett), hängt hinter/unter der Plattenkante, Z −43,3…−18,8 (8,7 mm unter der Platte).
+- **Halter (ein Druckteil, PC-CF):** Wand hinter dem Block (2× M3x25 ISO 7380 in Einsätze M3x4), Flansch auf dem linken Bettträger (2× M5x10 ISO 7380 in Nutensteine), Seitenrippe an der Trägerseite (1× M5x10). Fest, nicht abnehmbar.
+- **Freiraum:** Tiefster Kopfteil hinter der Düse liegt 2,4 mm über der Spitze (Werkzeug Rev E), bei erster Schicht Z 0,2 also Z 2,6 > Kugel 1,5. Riemen/X-Profil Düse + 28,2, Monolith-Stationen hinten Düse + 20,7. **Keine Sperrzone.**
+- **Druckbereich:** Y −2…329,5 (Flex Sheet) statt −0,5…345.
+- **Hauptmodell:** „Sexball Probe hinten Rev B (AP4)“, Bett verschoben (Backup 90_Backups/…_2026-12-06_1600_vor_AP4_Bettversatz.sc). Gesamtprüfung: sexball ohne Kollision.
+- **Rev A (vorn links, Sockel an der MIC6-Stirnseite, Träger mit Magneten)** in der git-Historie bis e9578bb.
 
 ## Offene Aufgaben
-1. Mit AP1 klären, ob Rear-P-Stationen genug Y-Weg bringen (nötig: Düse ≥ ca. Bettkante + 18 mm).
-   - Wenn ja: Probe hinter das Bett auf den Bettträger-Überstand (2020, X 92…112 / 242…262, Y bis 452) setzen, z. B. SexBolt 2020 Top Mount.
-   - Wenn nein: vorn links lassen, oder eine flache Probe (≤ 24 mm) für hinten entwerfen.
-2. Den LDO-Bausatz prüfen: Schaltertyp, Öffner/Schließer, tatsächliche Stift-/Kugelhöhe. Danach das Modell (vereinfacht) korrigieren.
-3. Klipper-Werte an AP6 liefern: tools_calibrate (spread, lower_z, Startposition), Anfahrweg ohne Eckbereiche, bed_mesh faulty_region.
+1. Halter testdrucken (PETG), Sitz am Bettträger und Abstand Kugel–Plattenkante prüfen.
+2. LDO-Bausatz prüfen: Schaltertyp, Öffner/Schließer, tatsächliche Stift-/Kugelhöhe. Danach Modell korrigieren (Kugel oben muss ≤ ca. 1,6 bleiben).
+3. Klipper-Werte an AP6: tools_calibrate Start X 71,5 / Y 338 / Z ≈ 1,5 + Sicherheitsabstand, spread 7, lower_z ≤ 1,0 (Düse bleibt ≥ 0,5 über Bettniveau); Druckbereich Y −2…329,5; keine faulty_region.
+4. AP1: Plattenbohrungen/Bettbefestigung für den Versatz −24,5.
 
 ## Dateien
-04_Sexball_Probe/: Sexball_Montage.step (Welt), Traeger/Sockel Druck-STL und Drucklage-STEP, LDO_SexBall_Probe_Block.stl, Sperrzone- und Modellbild.
+parts/sexball/out: Sexball_Montage_welt.step, Sexball_Halter.stl, Sexball_Halter_drucklage.step. Alter Stand (vorn) im Archiv 04_Sexball_Probe/.
 
 Skripte: c6/probe.py, export_probe.py, excl2.py (Sperrzone, Minkowski mit Kopf-Punktwolke), xreach*.py.
 
