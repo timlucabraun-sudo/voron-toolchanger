@@ -31,7 +31,7 @@ PIN_Z = _st['z_welt'] - L2W[2]                        # 99,393 lokal = Achse der
 PINL = (XM - _st['dx'], PIN_Z); PINR = (XM + _st['dx'], PIN_Z)   # links Bohrung, rechts Langloch
 PR = _st['bohrung_werkzeug'] / 2                      # Ø4,1
 PD = _st['bohrtiefe_werkzeug']                        # 3,5 ab Frontfläche, dahinter bleibt Ø3,4 (Schlüssel für M3x6)
-PIN_FASE = 0.5                                        # Fase 0,5 × 45° an der linken Bohrung (Ø5,1 an der Front)
+PIN_FASE = 0.5                                        # Fase 0,5 × 45° an beiden Stiftbohrungen (Druckbarkeit, Front liegt auf dem Bett; links Ø5,1 an der Front)
 SLOT_HALB = 0.75                                      # Langloch rechts 4,1 × 5,6 (±0,75 in X, Ausgleich Teilung)
 _mg = S('werkzeug.magnete_werkzeug')
 MAG_X = list(_mg['x_lokal']); MAG_Z = _mg['z_lokal']   # Mitten (Scheibenmagnete, axial in Y)
@@ -54,6 +54,15 @@ def frame_tf(sh, O, ex, ez):
 def slot_y(cx, cz, y0, L, r, half):
     """Langloch entlang +Y, in X gestreckt (±half)."""
     return fuse(cyl((cx - half, y0, cz), (0, 1, 0), r, L), cyl((cx + half, y0, cz), (0, 1, 0), r, L), box(cx - half, y0, cz - r, cx + half, y0 + L, cz + r))
+
+def fase_gerade(cx, cz, half):
+    """Fase 45° an den geraden Langlochkanten: Trapez (Z ±(PR+Fase) an der Front -> ±PR in Tiefe Fase), in X über ±half extrudiert."""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakePolygon, BRepBuilderAPI_MakeFace
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism
+    from OCP.gp import gp_Vec
+    y0, y1, a, b = YC - 0.01, YC + PIN_FASE, PR + PIN_FASE + 0.01, PR
+    pg = BRepBuilderAPI_MakePolygon(gp_Pnt(cx - half, y0, cz - a), gp_Pnt(cx - half, y0, cz + a), gp_Pnt(cx - half, y1, cz + b), gp_Pnt(cx - half, y1, cz - b), True)
+    return BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(pg.Wire()).Face(), gp_Vec(2 * half, 0, 0)).Shape()
 
 def blower4010():
     """4010-Radiallüfter, lokal: x Dicke 0…10 (x=0 Ansaugseite außen), y 0…40 (vorn->hinten), z 0…40."""
@@ -92,7 +101,9 @@ def luefter(c0):
 def cowling(c0):
     cuts = [cyl((x, YC - 1, MAG_Z), (0, 1, 0), MAG_TASCHE_R, 1 + MAG_VERSENK + MAG_T) for x in MAG_X]
     cuts.append(cyl((PINL[0], YC - 1, PINL[1]), (0, 1, 0), PR, 1 + PD))
-    cuts.append(BRepPrimAPI_MakeCone(gp_Ax2(gp_Pnt(PINL[0], YC - 0.01, PINL[1]), gp_Dir(0, 1, 0)), PR + PIN_FASE + 0.01, PR, PIN_FASE).Shape())
+    fase = lambda x: BRepPrimAPI_MakeCone(gp_Ax2(gp_Pnt(x, YC - 0.01, PIN_Z), gp_Dir(0, 1, 0)), PR + PIN_FASE + 0.01, PR, PIN_FASE + 0.01).Shape()
+    cuts.append(fase(PINL[0]))
+    cuts += [fase(PINR[0] - SLOT_HALB), fase(PINR[0] + SLOT_HALB), fase_gerade(PINR[0], PINR[1], SLOT_HALB)]   # Langloch: Kegel an den Enden + Keil dazwischen
     cuts.append(slot_y(PINR[0], PINR[1], YC - 1, 1 + PD, PR, SLOT_HALB))
     cw = fix(cut(c0, *cuts))
     mags = [cyl((x, YC + MAG_VERSENK, MAG_Z), (0, 1, 0), MAG_D / 2, MAG_T) for x in MAG_X]
