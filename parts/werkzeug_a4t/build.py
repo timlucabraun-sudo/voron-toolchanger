@@ -110,6 +110,8 @@ SCHRAUBEN = [
     # Revo-Kühlkörper -> Cowling: Auflage z 392,89, Gewinde im Kühlkörper z 384,39…387,69, Spitze z 384,89
     *[(f'ISO 7380 M3x8 Revo-Kuehlkoerper {i + 1}', 'bhcs', (x, y, 392.89), (0, 0, -1), 8)
       for i, (x, y) in enumerate(((172, 18.55), (172, 27.05), (182, 18.55), (182, 27.05)))],
+    # Shuttle, Stift 4x12 rechts: wie "M3x10 BHCS v1:1"/"v1:4" im Referenzmodell (Tim 06.12.: Lage passt), Spiegelbild von v1:4 um X 177
+    ('ISO 7380 M3x10 Shuttle Stift rechts', 'bhcs', (194.5, 49.2, 396.12), (0, 0, -1), 10),
     # WW-G2 Front_Body -> Cowling (Gewinde in der Cowling-Nabe, z 396…400,9): Senkung Ø6,25
     ('ISO 4762 M3x35 Extruder links', 'shcs', (157.3, 23.0, 430.46), (0, 0, -1), 35),    # Spitze z 395,46
     ('ISO 4762 M3x30 Extruder rechts', 'shcs', (194.3, 23.0, 426.18), (0, 0, -1), 30),   # Spitze z 396,18

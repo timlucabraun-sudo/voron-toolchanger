@@ -27,4 +27,6 @@ erlaubte_beruehrung:
   - ["Gewindeeinsatz M3 Backplate*", "SOLID"]                      # Einsatz eingeschmolzen in die Backplate (unbenannter Referenzkörper)
   - ["ISO 7380 M3x30 Extruder hinten", "M3 5x4 Heatset Insert*"]    # Gewinde im Einsatz Rear_Plate
   - ["ISO 7380 M3x30 Extruder hinten", "Standoff Standoffs_Spacers*"]   # Kopfauflage an der Abstandshülse
+  - ["ISO 7380 M3x10 Shuttle Stift rechts", "Pins 4x12 Rounded*"]   # wie Referenz v1:1/v1:4 (Schaft koaxial im Stift), Lage laut Tim richtig
+  - ["ISO 7380 M3x10 Shuttle Stift rechts", "SOLID"]                # Kopfauflage auf dem Shuttle (unbenannter Referenzkörper)
 offen: []   # Backplate-Beine (3)/(4): ausgeblendet über assembly/ausgeblendet.yaml (Weg B, Tim 05.12.)

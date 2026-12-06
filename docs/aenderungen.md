@@ -23,7 +23,8 @@
 
 ## 2026-12-06 – werkzeug_a4t Schrauben (AP3)
 - Fehlende Schrauben des Druckkopfs in der Montagedatei ergänzt (build.py SCHRAUBEN, aus den Bohrungen des Referenzmodells): Cowling unten 2× ISO 4762 M3x45, Cowling oben 2× ISO 7380 M3x6, Revo-Kühlkörper 4× M3x8, WW-G2 → Cowling M3x35 (links) / M3x30 (rechts), WW-G2 hinten M3x30 in den Einsatz Rear_Plate. Dazu 4 Gewindeeinsätze M3 in den leeren Backplate-Bohrungen. Kein Einfluss auf die Druckdatei.
-- Nicht ergänzt: Schraube an der rechten Buchse (Referenz „M3x10 BHCS v1:1“ und „v1:4“ stecken in den Stiften 4x12 des Shuttles, Lage unklar, AP1).
+- Shuttle Stift rechts: M3x10 ISO 7380 ergänzt (Spiegelbild von Referenz „M3x10 BHCS v1:4“, Lage laut Tim richtig).
+- SC-Hauptmodell: defekte Cowling Rev C (0 Flächen) und alte Lüfter durch Rev D + Lüfter ersetzt, Schrauben als eigene Komponente (out/Werkzeug_A4T_T0_Cowling_welt.step, …_Schrauben_welt.step).
 
 ## 2026-12-06 – dockleiste (AP2)
 - assembly/build.py: Kollisionspaare je Körper statt je Namenspaar. Vorher wurde von mehreren namenlosen Referenzkörpern (COMPOUND/SOLID) nur der erste geprüft; dadurch waren 41 Kollisionen der Dockleiste verdeckt.
