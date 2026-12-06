@@ -1,11 +1,11 @@
-# Prüfbericht Montage (2026-12-06 14:22)
+# Prüfbericht Montage (2026-12-06 14:51)
 
 - Referenz: `Voron_2.4r2_350_Referenz_2026-12-05.step` (375 Körper nach Ausblendung)
 - Geprüfte Bauteilkörper: 22 (werkzeug_a4t), Paare mit Hüllquader-Überlapp: 162
 - Unerlaubte Kollisionen: **0**, gewollte Berührungen: 28
 - Automatisch ausgeblendet (deckungsgleich ≥ 90%): 0 Referenzkörper
 - Ausgeblendet laut assembly/ausgeblendet.yaml: 118 Volumenkörper
-- Rechenzeit 14 s
+- Rechenzeit 12 s
 
 | Status | Teil A | Körper A | Teil B | Körper B | Schnittvolumen mm³ |
 |---|---|---|---|---|---|
