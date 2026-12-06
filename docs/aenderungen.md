@@ -70,6 +70,9 @@
 - assembly/build.py: Referenzkörper, die ein Bauteilkörper wiedergibt, werden je Volumenkörper erkannt (gleiches Volumen + Hüllquader, sonst ≥ 90 % überdeckt) und entfallen ganz, auch innerhalb eines namenlosen COMPOUND. Vorher wurde nur das einzelne Paar übersprungen; ein im Hauptmodell stehendes Bauteil kollidierte dann mit den eigenen Nachbarkörpern.
 - Gesamtprüfung: 1 Kollision, Rueckwand Alu 3mm ∩ REF SOLID:48 8,82 mm³ (bekannt, Anfrage AP2 → AP5).
 
+## 2026-12-06 – SC-Hauptmodell: Dockleiste Rev E (AP2, Freigabe Tim)
+- Backup 90_Backups/Voron_2.4r2_350_vor_AP2_DockleisteRevE_2026-12-06_1542.sc. Komponente „Dockleiste T0-T4“ (2335, Rev C: Q20x10x3, Stifte 3x10) gelöscht, out/Dockleiste_Montage_welt.step als „Dockleiste T0-T4 Rev E“ eingefügt (flatten, Link auf die Repo-Datei), gegroundet. Kontrolle: Blech 232097,965 mm³, Pad T2 16547,401 mm³ = build.py. Werkzeuge T0–T4 stehen bei X 21/99/177/255/333. Referenz-STEP exportiert AP5 als Letzter.
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
