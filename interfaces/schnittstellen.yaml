@@ -2,7 +2,7 @@
 # Weltkoordinaten des Druckers in mm (wie im SolidCraft-Hauptmodell). Änderungen nur mit eigenem Commit
 # "schnittstellen: …" und Eintrag in docs/aenderungen.md; danach betroffene Teile neu bauen und assembly/build.py laufen lassen.
 version: 1
-stand: 2026-12-05
+stand: 2026-12-06
 
 rahmen:
   aussen: {x: [-78.0, 432.0], y: [-38.0, 472.0], z: [-58.096, 491.904]}   # 2020-Rahmen ohne Top Hat
@@ -12,11 +12,13 @@ rahmen:
   profil: "2020, Nut 6"
 
 bett:
-  platte_mic6: {x: [-0.5, 354.5], y: [-0.5, 354.5], z: [-10.06, -2.3]}
-  heizmatte: {x: [4.0, 350.0], y: [4.0, 350.0]}
+  versatz_y: -24.5               # Bett 24,5 mm nach vorn (Tim 06.12., Platz für Sexball hinten); alle Bett-Y unten schon verschoben
+  platte_mic6: {x: [-0.5, 354.5], y: [-25.0, 330.0], z: [-10.06, -2.3]}
+  heizmatte: {x: [4.0, 350.0], y: [-20.5, 325.5]}
   flex_sheet_oben_z: -0.086
-  flex_sheet_laschen_x: [[44, 80], [174, 210], [274, 310]]   # vorn, Y -8…0
-  traeger_2020_x: [[92, 112], [242, 262]]                    # Y -18…452, Z -38…-18
+  flex_sheet_laschen_x: [[44, 80], [174, 210], [274, 310]]   # vorn, Y -32,5…-24,5
+  traeger_2020_x: [[92, 112], [242, 262]]                    # Y -18…452 (unverändert)
+  traeger_2020_z: [-38.096, -18.096]
 
 bewegung:                       # Düsenspitze, harte Anschläge (Monolith AWD NP + StealthChanger A4T)
   duese_x: [-0.9, 354.8]
@@ -55,12 +57,10 @@ rueckwand:
   m5: {d: 5.5, punkte: [[-68, 0.0], [-68, 120.0], [-68, 240.0], [-68, 360.0], [-68, 581.904], [422, 0.0], [422, 120.0], [422, 240.0], [422, 360.0], [422, 581.904], [7, -48.096], [177, -48.096], [347, -48.096], [-25, 481.904], [87, 481.904], [267, 481.904], [379, 481.904], [7, 681.904], [177, 681.904], [347, 681.904]]}
   fanny_pack_m3: {d: 3.4, punkte: [[101.2, 392.2], [252.8, 392.2]]}
 
-sexball:
-  kugel_mitte: [28.5, 6.5]        # X, Y
-  kugel_oben_z: 45.2
+sexball:                          # hinten links hinter dem Bett (Rev B), Halter am linken Bettträger
+  kugel_mitte: [71.5, 338.0]      # X, Y; Y + spread = klipper_vorschlag.y max 345
+  kugel_oben_z: 1.5               # unter dem tiefsten Kopfteil hinter der Düse (Düse + 2,4) bei erster Schicht -> keine Sperrzone
   spread: 7.0
-  sperrzone_bed_mesh: {x: [0, 80], y: [0, 51]}
-  sockel_gewinde_m3: {x: [19.0, 33.0], z: -7.0, tiefe_min: 8}
 
 drucker_fertigung:
   h2c_bett: {x_links: 325, x_rechts: 305, y: 320, z: 325}
