@@ -1,4 +1,4 @@
-"""Abwicklung (DXF) und Werkstattzeichnung (PDF) des Biegeteils. Portiert aus src_legacy/c1/flat2.py und drawing.py.
+"""Abwicklung (DXF) und Werkstattzeichnung (PDF) des Biegeteils. Portiert aus Legacy c1/flat2.py und drawing.py (git-Historie bis 1bd7390).
 Maße aus build.py (dort aus schnittstellen.yaml). Wird von build.py aufgerufen; maßgeblich bleibt Dockleiste_Biegeteil.step."""
 import numpy as np
 from shapely.geometry import Polygon, box as B, Point, LineString

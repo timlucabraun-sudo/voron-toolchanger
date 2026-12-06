@@ -27,7 +27,7 @@ Einteilige Dockleiste für 5 Werkzeuge vorn am Top-Hat-Rahmen, fertig zur Bestel
 - Pad Rev D: 2× Magnet Ø8x3 SH je Platz, X Platz ±11, Z 391,5, Tasche Ø8,1 × 3,2, Spalt 0,4. Biegeteil unverändert Rev C.
 - Pad Rev E: Z 340…405, Stifte ISO 8734 4x8 bei X Platz ±15,5, Z 399,393 (5 im Pad, 3 Überstand); alte Stifte 3x10 unten entfallen.
 - Haltekraft rechnerisch 21,4 N je Werkzeug (vorher 35,2 N) – im Prototyp prüfen (Offene Aufgabe 3).
-- released/ und src_legacy/ noch vorhanden (Löschen nach Freigabe Tim). Kein Tag bis Testdruck.
+- released/ und src_legacy/ gelöscht (Freigabe Tim 06.12.; git-Historie bis 1bd7390). Kein Tag bis Testdruck.
 
 ## Offene Aufgaben
 1. Angebote für das Biegeteil einholen und Fertigbarkeit klären: Kantfolge S3 → S2 → S1, schmale Matrize, Funktionsmaß 23,95 ±0,2.

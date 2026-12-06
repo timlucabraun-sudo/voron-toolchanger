@@ -1,5 +1,5 @@
 """Dockleiste T0–T4: Biegeblech AlMg3 3 mm (Frontplatte, Stufe, Steg, 5 Arme) + 5 Druck-Pads + Stifte, Magnete, Schrauben, Flow Blocker.
-Portiert aus dem Legacy-Stand src_legacy/c1/leiste2.py, montage.py, order.py, flat2.py (Rev C, 29.11.2026).
+Portiert aus dem Legacy-Stand c1/leiste2.py, montage.py, order.py (Rev C, 29.11.2026; git-Historie bis 1bd7390, Ordner src_legacy/).
 Maße mit Bezug zu anderen Teilen aus interfaces/schnittstellen.yaml (rahmen.*, dockleiste.*, werkzeug.*). Alles in Weltkoordinaten.
 
   python parts/dockleiste/build.py

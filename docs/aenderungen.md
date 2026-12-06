@@ -45,6 +45,9 @@
 - Pad Z 340…405 (vorher 399). Frei zur Stufe (Unterseite Z 401 erst ab Y −20,053, Pad ab Y −14,053). Wände: Stiftloch -> Oberkante 3,63, Stiftloch -> Magnettasche 3,06, Magnettaschengrund 1,80. Biegeteil unverändert (Rev C).
 - Montageprüfung: dockleiste ohne Kollision; Werkzeug Rev E (Cowling, Schrauben) an allen 5 Plätzen gegen die Dockleiste frei.
 
+## 2026-12-06 – dockleiste: Legacy entfernt (AP2, Freigabe Tim)
+- parts/dockleiste/released/ und src_legacy/ gelöscht; Quelle ist build.py + abwicklung.py, Fertigungsdateien in out/. Alter Stand in der git-Historie bis 1bd7390.
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
