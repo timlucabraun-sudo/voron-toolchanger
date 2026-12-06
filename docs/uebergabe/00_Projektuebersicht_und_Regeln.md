@@ -4,7 +4,7 @@
 
 ## Projekt
 Tims Voron 2.4 (350, 550-mm-Vertikale) wird zum Toolchanger umgebaut:
-- StealthChanger mit LDO-CNC-Shuttle, 5 Werkzeuge A4T mit Revo, WW-G2, Crossbow-Cutter-Halter.
+- StealthChanger mit LDO-CNC-Shuttle, 5 Werkzeuge A4T mit Revo, WW-G2 (Crossbow-Cutter optional, vorerst ohne – Tim 06.12.).
 - Monolith AWD Gantry.
 - Eigene einteilige Dockleiste vorn (Biegeblech + Druck-Pads, Magnete, Zentrierstifte, H2D Flow Blocker).
 - Sexball-Probe für die Tool-Offsets.

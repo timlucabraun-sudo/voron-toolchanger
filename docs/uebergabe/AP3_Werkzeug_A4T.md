@@ -5,7 +5,7 @@
 Vorher lesen: 00_Projektuebersicht_und_Regeln.md, claude/voron/dock-t0-befunde.md (Abschnitt Rev C)
 
 ## Ziel
-Vollständiges, druckfertiges Werkzeug A4T (Revo Voron, WW-G2, Crossbow-Cutter-Halter, Lüfter) mit Dock-Schnittstelle. Danach T1…T4 als Kopien.
+Vollständiges, druckfertiges Werkzeug A4T (Revo Voron, WW-G2, Lüfter; Crossbow-Cutter optional) mit Dock-Schnittstelle. Danach T1…T4 als Kopien.
 
 ## Stand
 - **Im Hauptmodell:** Toolchanger_T0_A4T_v2 (Occ 1839) mit CNC-Shuttle LDO (Occ 1841) und T0 A4T (Komp 1862 / Occ 1863).
@@ -24,7 +24,7 @@ Vollständiges, druckfertiges Werkzeug A4T (Revo Voron, WW-G2, Crossbow-Cutter-H
 2. Prüfen, ob das LDO-Shuttle-CAD (Geometrie SC V1.1) dem gekauften Teil entspricht.
    - Riemenkonflikt mit Monolith siehe AP1.
 3. Kabel / Umbilical / Nitehawk36 am Werkzeug modellieren. Fanny Pack + Umbilical: 05_Gehaeuse_Rueckwand/FannyPack_Umbilical.step.
-4. Crossbow-Cutter-Halter und Cutter-Anschlag (Position im Bauraum) klären.
+4. OPTIONAL (vorerst ohne, Tim 06.12.): Crossbow-Cutter. Cowling bleibt gleich; statt „A4T - WWG2 - Extruder Adapter [cw2-tap]“ käme „Crossbow cutter holder - WW-G2 (Oribiter2 Spacing)“ (A4T-Repo, Ordner Extruder Adapters) + fester Anschlag im Bauraum (Reichweite AP1, Makros AP6).
 5. T1…T4 als Instanzen an den Dockplätzen X 99/177/255/333 einsetzen und Kollisionen der Nachbarn im Dock prüfen.
 6. Druckmaterial: Cowling und Teile nahe Hotend und Kammer in PC-CF/PA-CF. Magnete SH.
 
