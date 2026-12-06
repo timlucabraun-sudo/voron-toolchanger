@@ -40,6 +40,11 @@
 - Betroffen: werkzeug_a4t (umgesetzt), dockleiste (Anfrage: Pad bis über Z ~404, Stiftbohrungen Ø4 Presssitz, Überstand 3,0).
 - werkzeug_a4t Rev E: alte Stiftbohrungen (unten, Ø3,1) entfallen, neue Ø4,1 × 3,5 + Fase links, Langloch 4,1 × 5,6 rechts. Wand am Bohrungsgrund (Ecke 4010-Tasche): links 0,43 mm, rechts (Langloch) 0,25 mm; davor ≥ 1,4 mm. Dateien out/A4T_Cowling_Remix_Dock_RevE*. Rev-D-Dateien entfernt.
 
+## 2026-12-06 – dockleiste Rev E (AP2, Anfrage AP3)
+- Dock-Stifte nach werkzeug.stifte: ISO 8734 4x8 m6, X Platz ±15,5, Z 399,393, 5,0 im Pad (ganze Dicke, Bohrung Ø3,95 durch, Presssitz), 3,0 Überstand. Stiftende liegt an der Steg-Vorderseite an (Z < 398, darüber Biegung S2). Alte Stifte 3x10 (Z 354,5, ±22,5) und ihre Sacklöcher entfallen.
+- Pad Z 340…405 (vorher 399). Frei zur Stufe (Unterseite Z 401 erst ab Y −20,053, Pad ab Y −14,053). Wände: Stiftloch -> Oberkante 3,63, Stiftloch -> Magnettasche 3,06, Magnettaschengrund 1,80. Biegeteil unverändert (Rev C).
+- Montageprüfung: dockleiste ohne Kollision; Werkzeug Rev E (Cowling, Schrauben) an allen 5 Plätzen gegen die Dockleiste frei.
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
@@ -47,4 +52,4 @@
 | 2026-12-05 | AP3 | AP2 | Dock-Pad: Magnettaschen auf Ø8x3 SH an den neuen Mitten (lokal x 166/188 relativ Platz 177, Welt Z 391,5), Spalt 0,4 zur Werkzeugmagnetfläche (Werkzeugmagnet 0,2 hinter Cowling-Front). Alte Q20x10x3-Taschen entfallen. | erledigt 06.12.: dockleiste Rev D (Pad), Haltekraft 21 N statt 35 N je Werkzeug – Prototyp prüfen |
 | 2026-12-06 | AP2 | AP5 | Seit der Prüfung je Körper sichtbar: Rueckwand Alu 3mm ∩ REF SOLID:48, 8,82 mm³ (vorher durch die Namens-Deduplizierung verdeckt). Klären. | offen |
 | 2026-12-06 | AP2 | AP1 | Hauptmodell: alten gedruckten Dockstand T0–T4 (Teilung 80) und Werkzeugkopien T1–T4 löschen bzw. T1–T4 auf Teilung 78 setzen, Referenz-STEP neu exportieren; danach die Einträge in assembly/ausgeblendet.yaml entfernen. | offen |
-| 2026-12-06 | AP3 | AP2 | Dock-Stifte nach Schnittstelle werkzeug.stifte neu (2b79f7e): ISO 8734 4x8 m6, Platzmitte ± 15,5, Z Welt 399,393, Überstand 3,0 ab Pad-Front (Presssitz Ø4 × 5 im Pad). Pad muss dafür bis über Z ~404 reichen (heute Z 340…399); alte Stifte (Z 354,5, ±22,5) entfallen. Montageprüfung zeigt bis dahin Kollision Cowling Rev E ∩ Dock-Stifte 3x10. | offen |
+| 2026-12-06 | AP3 | AP2 | Dock-Stifte nach Schnittstelle werkzeug.stifte neu (2b79f7e): ISO 8734 4x8 m6, Platzmitte ± 15,5, Z Welt 399,393, Überstand 3,0 ab Pad-Front (Presssitz Ø4 × 5 im Pad). Pad muss dafür bis über Z ~404 reichen (heute Z 340…399); alte Stifte (Z 354,5, ±22,5) entfallen. Montageprüfung zeigt bis dahin Kollision Cowling Rev E ∩ Dock-Stifte 3x10. | erledigt 06.12.: dockleiste Rev E (Pad bis Z 405, Bohrung Ø3,95 durch) |

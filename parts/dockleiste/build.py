@@ -24,7 +24,7 @@ from OCP.gp import gp_Pnt, gp_Vec, gp_Dir, gp_Ax2, gp_Ax3
 from vtc import *
 
 HERE = part_dir('dockleiste'); OUT = HERE / 'out'; INP = HERE / 'input'
-REV = 'D'                                   # Teil (Pad Rev D: Magnete Ø8x3)
+REV = 'E'                                   # Teil (Pad Rev D: Magnete Ø8x3, Rev E: Stifte 4x8 oben)
 BLECH_REV = 'C'                             # Biegeteil unverändert seit Rev C
 
 # ---------------- Schnittstellen (Welt, mm)
@@ -47,9 +47,10 @@ M5_HOLM = [float(x) for x in S('dockleiste.m5_holm_x')]
 M5_FL_X = [float(x) for x in S('dockleiste.m5_fluegel.x')]; M5_FL_Z = [float(z) for z in S('dockleiste.m5_fluegel.z')]
 Z_M5_HOLM = (RAIL_Z0 + RAIL_Z1) / 2                         # Nutmitte Holm 481,904
 _st = S('werkzeug.stifte')
-PIN_DX, PIN_Z = _st['dx'], _st['z_welt']                    # Stifte ISO 8734 3x10 (A4T untere Lappen)
+PIN_DX, PIN_Z = _st['dx'], _st['z_welt']                    # Stifte ISO 8734 4x8 in den oberen A4T-Zugangsbohrungen
 _dxl = lambda txt: tuple(float(v) for v in re.search(r'(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)', txt).groups())
 PIN_D, PIN_L = _dxl(_st['norm'])
+PIN_IN = PIN_L - _st['ueberstand']                          # Stift im Pad (5,0 = ganze Pad-Dicke)
 _mw, _md = S('werkzeug.magnete_werkzeug'), S('werkzeug.magnete_dock')
 MAG_DX = [x - XM for x in _mw['x_lokal']]                   # Magnetmitten relativ Platzmitte: -11 / +11
 MAG_ZM = _mw['z_lokal'] + L2W[2]                            # Welt Z 391,5
@@ -62,7 +63,7 @@ Z_ST = 402.5                                 # Stufe, Mittellinie (Flächen 401/
 Z_ARM = 334.5 - T / 2                        # Arm-Mittellinie (Oberseite 334,5)
 Y_ARM_END = 9.0                              # Armende
 PADSCR = [(-12.0, 348.0), (12.0, 348.0), (0.0, 393.0)]      # Pad-Schrauben M3 (frei von Stiften, Magneten, Lüfterfenster)
-PZ0, PZ1, PX, PAD_R = 340.0, 399.0, 30.0, 4.0                # Pad X ±30, Z 340…399, Ecken R4
+PZ0, PZ1, PX, PAD_R = 340.0, 405.0, 30.0, 4.0                # Pad X ±30, Z 340…405 (Rev E: oben +6 für die Stifte), Ecken R4
 WIN_Z = 372.0                                # Ansaugung 2510-Hotend-Lüfter (Werkzeug lokal z 72)
 WIN_R_BLECH, WIN_R_PAD = 12.5, 12.0          # Fenster Ø25 im Blech, Ø24 im Pad
 LICHT_Z = 417.0                              # Lichtschlitz Frontplatte (LED-Leiste dahinter) 25 × 3
@@ -70,7 +71,7 @@ GRAVUR_Z, GRAVUR_T, GRAVUR_H = 444.0, 0.4, 13.0
 FONT = pathlib.Path(__import__('matplotlib').get_data_path()) / 'fonts' / 'ttf' / 'DejaVuSans-Bold.ttf'
 ARM_M3 = ((-9, -4.0), (9, -4.0), (0, 4.0))   # Gewinde M3 im Arm (Klemmplatte, Stellschraube), Kernloch Ø2,5
 INSERT_R, INSERT_T = 2.0, 4.5                # Gewindeeinsatz M3 Ø4,0 × 4,5 im Pad
-PIN_PRESS_R, PIN_IN = 1.475, 4.0             # Sackloch Ø2,95 × 4 für Stift m6 (Presssitz)
+PIN_PRESS_R = PIN_D / 2 - 0.025              # Bohrung Ø3,95 für Stift m6 (Presssitz), durch das Pad
 MAG_TASCHE_D = 8.1                           # Magnettasche im Pad Ø8,1 (wie Werkzeug), offen zum Werkzeug, Grund = Magnetrückseite
 # Flow Blocker (Werkzeug-Lokal, mittlerer Platz): Federstahl 0,2×10, Klemmplatte 2 mm, Pad-Platzhalter
 FB_TEILE = ('strip', 'clamp', 'blocker_pad')
@@ -159,7 +160,7 @@ def pad(xc):
     p = fillet_parallel_edges(p, PAD_R, [(xc + sx * PX, z) for sx in (-1, 1) for z in (PZ0, PZ1)], axis='y')
     H = [cyl((xc + dx, MAG_FLAECHE - MAG_T, MAG_ZM), (0, 1, 0), MAG_TASCHE_D / 2, YB + 1 - (MAG_FLAECHE - MAG_T)) for dx in MAG_DX]   # Magnettaschen
     H.append(cyl((xc, yf - 1, WIN_Z), (0, 1, 0), WIN_R_PAD, PAD + 2))                                 # Fenster 2510
-    H += [cyl((xc + dx, YB - PIN_IN, PIN_Z), (0, 1, 0), PIN_PRESS_R, PIN_IN + 1) for dx in (-PIN_DX, PIN_DX)]   # Sackloch Stift
+    H += [cyl((xc + dx, YB - PIN_IN - 1, PIN_Z), (0, 1, 0), PIN_PRESS_R, PIN_IN + 2) for dx in (-PIN_DX, PIN_DX)]   # Stiftbohrung (durch)
     H += [cyl((xc + dx, yf - 1, zz), (0, 1, 0), INSERT_R, 1 + INSERT_T) for dx, zz in PADSCR]          # Gewindeeinsatz M3
     return fix(cut(p, *H))
 
@@ -173,6 +174,9 @@ def wandstaerken():
     w['Tasche -> Gewindeeinsatz M3'] = min(np.hypot(dx - sx, MAG_ZM - z) for dx in MAG_DX for sx, z in PADSCR) - r - INSERT_R
     w['Tasche -> Fenster 2510'] = min(np.hypot(dx, MAG_ZM - WIN_Z) for dx in MAG_DX) - r - WIN_R_PAD
     w['Tasche -> Stiftloch'] = min(np.hypot(dx - sg * PIN_DX, MAG_ZM - PIN_Z) for dx in MAG_DX for sg in (-1, 1)) - r - PIN_PRESS_R
+    w['Stiftloch -> Pad-Oberkante'] = PZ1 - (PIN_Z + PIN_PRESS_R)
+    w['Stiftloch -> Gewindeeinsatz M3'] = min(np.hypot(sg * PIN_DX - sx, PIN_Z - z) for sg in (-1, 1) for sx, z in PADSCR) - PIN_PRESS_R - INSERT_R
+    w['Stiftloch -> Pad-Seitenkante'] = PX - PIN_DX - PIN_PRESS_R
     return w
 
 def magnete():
@@ -198,6 +202,7 @@ def bauen():
     assert valid(leiste) and valid(leiste_bestellung), 'Blech ungültig'
     pads = [pad(xc) for xc in XC]
     assert all(valid(p) and len(solids(p)) == 1 for p in pads), 'Pad ungültig'
+    assert 0 < PIN_IN <= PAD, 'Stift länger als Pad + Überstand'
     assert min(wandstaerken().values()) >= 1.5, wandstaerken()
     bolts = [(x, Z_M5_HOLM, 'x') for x in M5_HOLM] + [(x, z, 'z') for x in M5_FL_X for z in M5_FL_Z]
     fb = flow_blocker()
@@ -205,7 +210,7 @@ def bauen():
     P = [('Dockleiste T0-T4 (AlMg3 3mm)', leiste, (38, 38, 43)), ('Dockleiste Gravur', fuse(*txt), (210, 212, 216))]
     P += [(f'Dock-Pad T{i} (PC-CF)', p, (220, 92, 30)) for i, p in enumerate(pads)]
     P += [('Dock-Magnete D8x3 SH', fuse(*magnete()), G),
-          ('Dock-Stifte ISO 8734 3x10', fuse(*[pin(xc + dx, PIN_Z, YB - PIN_IN, PIN_L, PIN_D / 2, 0.5) for xc in XC for dx in (-PIN_DX, PIN_DX)]), ST),
+          ('Dock-Stifte ISO 8734 4x8', fuse(*[pin(xc + dx, PIN_Z, YB - PIN_IN, PIN_L, PIN_D / 2, 0.5) for xc in XC for dx in (-PIN_DX, PIN_DX)]), ST),
           ('Dockleiste M5x8 ISO7380', fuse(*[bhcs((xb, YFR - T, zb), (0, 1, 0), 5, 8.0) for xb, zb, _ in bolts]), DK),
           ('Dockleiste Nutensteine M5', fuse(*[nutstein(*b) for b in bolts]), G),
           ('Dock-Pad M3x6 ISO7380', fuse(*[bhcs((xc + dx, Y_W - T / 2, zz), (0, 1, 0), 3, 6.0) for xc in XC for dx, zz in PADSCR]), DK),

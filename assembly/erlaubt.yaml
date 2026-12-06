@@ -1,6 +1,6 @@
 # Projektweite erlaubte Berührungen/Schnittmengen (Namensmuster, beide Richtungen). Jede Zeile begründen.
 - ["350 MIC6 Plate", "Magnet Sheet"]          # Altfehler im Bettmodell (Magnetfolie 0,036 mm in der Platte)
-- ["Dock-Stifte ISO 8734 3x10*", "Dock-Pad*"] # Presssitz Stifte im Pad
+- ["Dock-Stifte ISO 8734*", "Dock-Pad*"]      # Presssitz Stifte im Pad
 - ["Revo HeaterCore*", "*Flow*Blocker*"]       # Düse liegt im Dock am Flow-Blocker-Pad an
 - ["Rueckwand Alu 3mm", "2020x470*"]           # Platte liegt plan auf Rahmenprofil (Restüberlapp < 0,5 mm³)
 - ["Rueckwand Alu 3mm", "HFSB5-*"]            # dto.
