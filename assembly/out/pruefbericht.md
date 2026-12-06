@@ -1,11 +1,11 @@
-# Prüfbericht Montage (2026-12-06 16:03)
+# Prüfbericht Montage (2026-12-07 00:08)
 
-- Referenz: `Voron_2.4r2_350_Referenz_2026-12-06.step` (931 Körper nach Ausblendung)
+- Referenz: `Voron_2.4r2_350_Referenz_2026-12-07.step` (931 Körper nach Ausblendung)
 - Geprüfte Bauteilkörper: 52 (dockleiste, rueckwand, sexball, werkzeug_a4t), Paare mit Hüllquader-Überlapp: 393
 - Unerlaubte Kollisionen: **1**, gewollte Berührungen: 41
 - Automatisch ausgeblendet (gleich oder zu ≥ 90% überdeckt, je Volumenkörper): 34 Referenzkörper
 - Ausgeblendet laut assembly/ausgeblendet.yaml: 0 Volumenkörper
-- Rechenzeit 63 s
+- Rechenzeit 61 s
 
 | Status | Teil A | Körper A | Teil B | Körper B | Schnittvolumen mm³ |
 |---|---|---|---|---|---|

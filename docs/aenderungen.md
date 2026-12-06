@@ -91,6 +91,11 @@
 - Hauptmodell (Backup 90_Backups/Voron_2.4r2_350_2026-12-06_1600_vor_AP4_Bettversatz.sc): Occurrence „Voron_2.4r2_350_Bett“ (MIC6, Magnet Sheet, Flex Sheet, Heizmatte, Thermosicherung) um −24,5 in Y verschoben; Bettträger 2020 unverändert. Sexball Rev A durch „Sexball Probe hinten Rev B (AP4)“ ersetzt.
 - Referenz 2026-12-06 neu exportiert. Gesamtprüfung: 1 Kollision (Rückwand ∩ SOLID:48, bekannt, Vorschlag wartet auf Tim).
 
+## 2026-12-07 – Hauptmodell: Werkzeuge T0–T4 benannt, Referenz neu (AP3, Tim)
+- Werkzeugkopien an allen 5 Plätzen (Instanzen der Komponente „Werkzeug A4T“, vorher „T0 A4T“). Benennung wie die Dockleisten-Gravur: T0 X 21, T1 X 99, T2 X 177 (am Shuttle, Gelenk „T2 Uebergabe“), T3 X 255, T4 X 333; je Platz eine Komponente „Tn (X …)“ unter „Toolchanger A4T (Shuttle + T0-T4)“.
+- Referenz: Voron_2.4r2_350_Referenz_2026-12-07.step (933 Körper), 2026-12-06 entfernt. Gesamtprüfung: nur die bekannte Kollision Rückwand ∩ SOLID:48 (AP5).
+- Offen: Schnittstellenschlüssel werkzeug.lokal_nach_welt_dock_T0 und Dateiname Werkzeug_A4T_T0_welt.step meinen den mittleren Platz X 177 (= T2).
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
