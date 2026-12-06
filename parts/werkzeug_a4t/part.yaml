@@ -10,6 +10,7 @@ montage:            # Weltkoordinaten
   - out/Werkzeug_A4T_T0_welt.step
 fertigung:
   - out/A4T_Cowling_Remix_Dock_RevE.stl
+  - out/A4T_Cowling_Remix_Dock_RevE_mit_Stuetzen.stl   # Option: mit den eingebauten Stützen der Original-A4T-STL (Slicer-Stützen aus)
   - out/A4T_Cowling_Remix_Dock_RevE_Drucklage.step
 referenz_ersetzt: ["A4T Cowling Remix (Dock) Rev C", "Magnet Werkzeug*", "2510 Hotend-Luefter", "4010 Radialluefter*", "T0 Luefter (2x 4010, 1x 2510)"]   # letzter = alte Lüfter-Baugruppe im Referenzmodell
 erlaubte_beruehrung:

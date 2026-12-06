@@ -45,6 +45,8 @@ U0, T0_, Z0 = 172.943, 113.926, 57.79                 # 4010 links: Ursprung im 
 # 2510: Ecke min (x, y, z), lokal. X/Z aus den Schraublöchern der Cowling (Lochmitten X 167,005 / 187,005, Z 81,593 = obere Löcher,
 # Lochabstand 20 -> Z0 = 81,593 - 22,5 = 59,093; Oberkante liegt an der Rippe Z 84,093 an). Y: Frontfläche an der Taschenwand 144,547.
 HE_POS = (164.505, 144.547, 59.093)
+# Original-A4T-STL mit eingebauten Stützen (A4T-Repo STL/Cowlings, gleiche CAD-Lage wie die Drucklage). Stützen = alle Schalen außer der Cowling selbst.
+STL_ORIG_STUETZEN = HERE.parents[1] / 'vendor' / 'a4t' / 'A4T Cowling - Revo-Voron - G2-Orbiter spacing [cw2-tap].stl'
 ANPASS_ZONEN = [(6.0, -1.0, -1.0, 12.0, 7.0, 3.5)]       # 4010-Lokalsystem (u, v, z): Cowling-Kanallippe am Auslass (bis 0,79 mm)
 XS = TC[0]                                                # Symmetrieebene der Cowling (X 177,005): rechte Lüftertasche = Spiegelbild
 
@@ -161,6 +163,41 @@ def schrauben():
     ein = [(n, fix(cut(cyl((x, y0, z), (0, 1, 0), 2.35, y1 - y0), cyl((x, y0 - 1, z), (0, 1, 0), 1.45, y1 - y0 + 2)))) for n, (x, z), y0, y1 in EINSAETZE]
     return sch, ein
 
+def stl_lesen(fn):
+    """Dreiecke (n, 3, 3) aus binärer oder ASCII-STL."""
+    import struct
+    d = open(fn, 'rb').read()
+    n = struct.unpack('<I', d[80:84])[0]
+    if 84 + 50 * n == len(d):
+        a = np.frombuffer(d[84:], dtype=np.dtype([('n', '<f4', 3), ('v', '<f4', (3, 3)), ('a', '<u2')]), count=n)
+        return a['v'].astype(float)
+    v = [list(map(float, l.split()[1:4])) for l in d.decode().splitlines() if l.strip().startswith('vertex')]
+    return np.array(v).reshape(-1, 3, 3)
+
+def stl_schreiben(fn, T):
+    import struct
+    T = np.asarray(T, np.float32); nrm = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); l = np.linalg.norm(nrm, axis=1, keepdims=True); nrm = nrm / np.where(l == 0, 1, l)
+    a = np.zeros(len(T), dtype=np.dtype([('n', '<f4', 3), ('v', '<f4', (3, 3)), ('a', '<u2')])); a['n'] = nrm; a['v'] = T
+    with open(fn, 'wb') as f: f.write(b'A4T Cowling Remix + Original-Stuetzen'.ljust(80, b' ')); f.write(struct.pack('<I', len(T))); f.write(a.tobytes())
+
+def original_stuetzen():
+    """Stützschalen der Original-A4T-STL: Zusammenhangskomponenten über gemeinsame Eckpunkte, größte Komponente = Cowling (entfällt).
+    Stützen liegen alle außerhalb der geänderten Bereiche (Magnettaschen, Stiftbohrungen an der Front)."""
+    V = stl_lesen(STL_ORIG_STUETZEN)
+    _, inv = np.unique(np.round(V.reshape(-1, 3) * 1e4).astype(np.int64), axis=0, return_inverse=True); F = inv.reshape(-1, 3)
+    lab = np.arange(F.max() + 1)
+    while True:
+        m = lab[F].min(axis=1); new = lab.copy()
+        for k in range(3): np.minimum.at(new, F[:, k], m)
+        new = new[new]
+        if np.array_equal(new, lab): break
+        lab = new
+    tl = lab[F[:, 0]]; u, c = np.unique(tl, return_counts=True)
+    vol = lambda T: np.einsum('ij,ij->i', T[:, 0], np.cross(T[:, 1], T[:, 2])).sum() / 6
+    # Schalen mit negativem Volumen sind innere Schlitze der Cowling selbst (auch im CAD-Eingang vorhanden) -> nicht übernehmen
+    keep = [l for l in u if l != u[np.argmax(c)] and vol(V[tl == l]) > 0]
+    return V[np.isin(tl, keep)], len(keep)
+
 def drucklage(s):
     """Werkzeug-lokal -> A4T-CAD-Lage: p_cad = RCᵀ (p - TC)."""
     Ri = RC.T; ti = -Ri @ TC; t = gp_Trsf()
@@ -186,6 +223,9 @@ def bauen():
     cad = drucklage(cw)
     write_step(OUT / 'A4T_Cowling_Remix_Dock_RevE_Drucklage.step', [('A4T Cowling Remix (Dock) Rev E', cad, SCHWARZ)])
     write_stl(OUT / 'A4T_Cowling_Remix_Dock_RevE.stl', cad, tol=0.01)
+    stz, n_stz = original_stuetzen()
+    stl_schreiben(OUT / 'A4T_Cowling_Remix_Dock_RevE_mit_Stuetzen.stl', np.vstack([stl_lesen(OUT / 'A4T_Cowling_Remix_Dock_RevE.stl'), stz]))
+    print(f'Original-Stützen: {n_stz} Schalen, {len(stz)} Dreiecke -> A4T_Cowling_Remix_Dock_RevE_mit_Stuetzen.stl')
     for n, s, _ in P: print(f'{n:34s} {volume(s):10.3f} mm³  bbox', [round(v, 3) for v in bbox(s)])
     print('Drucklage bbox', [round(v, 3) for v in bbox(cad)])
 

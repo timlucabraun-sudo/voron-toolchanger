@@ -55,6 +55,10 @@
 - Bohrungsgrund im Werkzeug 0,25 tiefer, Übergang zur Zugangsbohrung Ø3,4 als 45°-Dach statt waagrechtem Absatz (Druckbarkeit). Überstand Dock-Stift 3,0 unverändert, Luft am Grund 0,75. Betroffen nur werkzeug_a4t.
 - werkzeug_a4t Rev E: Langloch rechts ±0,75 -> ±0,3 (4,1 × 4,7). Wand zur 4010-Tasche am Grund: links 0,49, rechts 0,37 mm (vorher 0,62 / 0,41 bei Tiefe 3,5 und ±0,75).
 
+## 2026-12-06 – werkzeug_a4t Druckdatei mit Original-Stützen (AP3)
+- Neu: out/A4T_Cowling_Remix_Dock_RevE_mit_Stuetzen.stl = Rev E + die 5 eingebauten Stützschalen der Original-STL „A4T Cowling - Revo-Voron - G2-Orbiter spacing [cw2-tap]“ (vendor/a4t, A4T-Repo STL/Cowlings). Gleiche Drucklage, Stützen berühren die Cowling nur (Punktprüfung: kein Stützpunkt im Material), keine Stütze im Bereich Magnettaschen/Stiftbohrungen.
+- Crossbow-Cutter als optional vermerkt (AP3-Übergabe, Projektübersicht).
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
