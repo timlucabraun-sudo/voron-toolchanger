@@ -154,6 +154,7 @@ def bauen():
     sch, ein = schrauben()                                     # bereits in Weltkoordinaten
     P += [(n, x, STAHL) for n, x in sch] + [(n, x, MESSING) for n, x in ein]
     write_step(OUT / 'Werkzeug_A4T_T0_welt.step', P)
+    write_step(OUT / 'Werkzeug_A4T_T0_Schrauben_welt.step', [(n, x, STAHL) for n, x in sch] + [(n, x, MESSING) for n, x in ein])   # nur Schrauben/Einsätze (SC-Hauptmodell)
     cad = drucklage(cw)
     write_step(OUT / 'A4T_Cowling_Remix_Dock_RevD_Drucklage.step', [('A4T Cowling Remix (Dock) Rev D', cad, SCHWARZ)])
     write_stl(OUT / 'A4T_Cowling_Remix_Dock_RevD.stl', cad, tol=0.01)
