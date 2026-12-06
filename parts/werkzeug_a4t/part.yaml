@@ -2,7 +2,7 @@ name: werkzeug_a4t
 titel: Werkzeug A4T – Cowling Remix (Dock) Rev E mit Werkzeugmagneten Ø8x2, Stiften Ø4 oben, Lüfter 2× 4010 + 1× 2510
 arbeitspaket: AP3
 rev: E
-status: Rev E (Stifte Ø4 in den oberen Bohrungen, Magnete Ø8x2) – Testdruck PETG offen, Dock (AP2) muss nachziehen
+status: Rev E (Stifte Ø4 in den oberen Bohrungen, Magnete Ø8x2) – Testdruck PETG offen
 quelle: build.py (Eingang input/A4T_Cowling_Revo-Voron_orig_lokal.brep)
 schnittstellen: [werkzeug]
 koordinaten: "Welt, Dockstellung T0 (build.py konstruiert lokal und verschiebt um werkzeug.lokal_nach_welt_dock_T0)"
@@ -12,7 +12,7 @@ fertigung:
   - out/A4T_Cowling_Remix_Dock_RevE.stl
   - out/A4T_Cowling_Remix_Dock_RevE_mit_Stuetzen.stl   # Option: mit den eingebauten Stützen der Original-A4T-STL (Slicer-Stützen aus)
   - out/A4T_Cowling_Remix_Dock_RevE_Drucklage.step
-referenz_ersetzt: ["A4T Cowling Remix (Dock) Rev C", "Magnet Werkzeug*", "2510 Hotend-Luefter", "4010 Radialluefter*", "T0 Luefter (2x 4010, 1x 2510)"]   # letzter = alte Lüfter-Baugruppe im Referenzmodell
+referenz_ersetzt: []   # Werkzeug steht im Hauptmodell als „T0 Werkzeug A4T Rev E (AP3)“ = out/Werkzeug_A4T_T0_welt.step; der Export ist namenlos, assembly/build.py erkennt die Körper an Volumen und Hüllquader
 erlaubte_beruehrung:
   - ["Magnet Werkzeug D8x2 SH*", "A4T Cowling Remix*"]   # Magnet liegt am Taschengrund an
   # 4010 liegt flächenbündig in der Tasche (Taschenbreite 10,000 = Lüfterdicke, Wände = Original-A4T). Punktprüfung (Netz 0,15 mm,
@@ -30,4 +30,4 @@ erlaubte_beruehrung:
   - ["ISO 7380 M3x30 Extruder hinten", "Standoff Standoffs_Spacers*"]   # Kopfauflage an der Abstandshülse
   - ["ISO 7380 M3x10 Shuttle Stift rechts", "Pins 4x12 Rounded*"]   # wie Referenz v1:1/v1:4 (Schaft koaxial im Stift), Lage laut Tim richtig
   - ["ISO 7380 M3x10 Shuttle Stift rechts", "SOLID"]                # Kopfauflage auf dem Shuttle (unbenannter Referenzkörper)
-offen: ["AP2: Dock-Stifte 4x8 an neuer Lage (Anfrage 06.12.) – bis dahin Kollision Cowling Rev E ∩ Dock-Stifte 3x10", "Testdruck"]
+offen: ["Testdruck PETG, danach Tag werkzeug_a4t-revE"]
