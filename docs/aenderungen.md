@@ -48,6 +48,9 @@
 ## 2026-12-06 – dockleiste: Legacy entfernt (AP2, Freigabe Tim)
 - parts/dockleiste/released/ und src_legacy/ gelöscht; Quelle ist build.py + abwicklung.py, Fertigungsdateien in out/. Alter Stand in der git-Historie bis 1bd7390.
 
+## 2026-12-06 – schnittstellen: dockleiste.rev C -> E (AP2, Freigabe Tim)
+- Teilrevision nachgezogen (Pad Rev D Magnete Ø8x3, Rev E Stifte 4x8). Biegeteil-Geometrie unverändert Rev C. build.py prüft REV gegen dockleiste.rev.
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|

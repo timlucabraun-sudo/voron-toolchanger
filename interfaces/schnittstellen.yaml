@@ -37,7 +37,7 @@ werkzeug:
   magnete_dock: {typ: "Ø8x3 SH axial", spalt: 0.4}   # gleiche Mitten wie magnete_werkzeug; Spalt = Magnetfläche Werkzeug bis Magnetfläche Dock
 
 dockleiste:
-  rev: C
+  rev: E                         # Teilrevision (Pad Rev E, Biegeteil Rev C)
   blech: {werkstoff: "EN AW-5754 / 5052-H32", t: 3.0, ri: 3.0}
   steg: {x: [-9.0, 363.0], y: [-17.053, -14.053]}
   frontplatte_y: [-41.0, -38.0]
