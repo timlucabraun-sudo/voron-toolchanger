@@ -7,6 +7,12 @@ Vorher lesen: 00_Projektuebersicht_und_Regeln.md, claude/voron/gehaeuse-konzept-
 ## Ziel
 Kammer bis 90 °C, geringe Wärmeverluste, Optik wie ein Seriengerät: runde Kanten, keine sichtbaren Profile.
 
+## ON HOLD (Tim, 06.12.2026)
+- „Gehaeuse Konzept A“ (Umrandung) und „Fronttuer Konzept A“: Idee gut, aber noch nicht optimal. Tim überarbeitet sie später selbst. Bis dahin nicht weiterentwickeln.
+- Im Hauptmodell ausgeblendet (nicht gelöscht), Komponenten umbenannt in „Gehaeuse Konzept A (ON HOLD)“ / „Fronttuer Konzept A (ON HOLD)“.
+- Nicht betroffen: Backplate Alu 3 mm (parts/rueckwand), Chassis-Erweiterung / Top Hat, Fanny Pack.
+- Die offenen Aufgaben 1–4 unten ruhen damit ebenfalls.
+
 ## Stand (Konzept A, 29.11.)
 - **Im Hauptmodell:** „Gehaeuse Konzept A“ (Occ 2280), „Fronttuer Konzept A“ (Occ 2277, ausgeblendet), Backplate Alu 3 mm (Occ 665), Fanny Pack (Occ 712), Chassis-Erweiterung / Top Hat (Occ 622).
 - **Material:** PC-Paneele, gedämmte Rückwand (Basotect + Alu-Deckblech), Eckprofile R25, Sockel mit Elektronikraum.
