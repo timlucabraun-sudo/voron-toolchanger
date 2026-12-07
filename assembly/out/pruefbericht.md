@@ -1,7 +1,7 @@
-# Prüfbericht Montage (2026-12-07 06:49)
+# Prüfbericht Montage (2026-12-07 06:56)
 
 - Referenz: `Voron_2.4r2_350_Referenz_2026-12-07.step` (931 Körper nach Ausblendung)
-- Geprüfte Bauteilkörper: 52 (dockleiste, rueckwand, sexball, werkzeug_a4t), Paare mit Hüllquader-Überlapp: 393
+- Geprüfte Bauteilkörper: 52 (dockleiste, rueckwand, sexball, werkzeug_a4t), Paare mit Hüllquader-Überlapp: 397
 - Unerlaubte Kollisionen: **1**, gewollte Berührungen: 41
 - Automatisch ausgeblendet (gleich oder zu ≥ 90% überdeckt, je Volumenkörper): 34 Referenzkörper
 - Ausgeblendet laut assembly/ausgeblendet.yaml: 0 Volumenkörper
@@ -77,7 +77,7 @@
 | werkzeug_a4t | 4010 Radialluefter links | SOLID | 15051.4 |
 | werkzeug_a4t | Magnet Werkzeug D8x2 SH | COMPOUND | 100.5 |
 | werkzeug_a4t | Magnet Werkzeug D8x2 SH (2) | COMPOUND | 100.5 |
-| werkzeug_a4t | A4T Cowling Remix (Dock) Rev F | SOLID | 49484.3 |
+| werkzeug_a4t | A4T Cowling Remix (Dock) Rev F | SOLID | 49452.0 |
 | sexball | Sexball Buchse 5x8x10 | COMPOUND | 306.3 |
 | sexball | Sexball Stift M5x30 | COMPOUND | 602.0 |
 | sexball | Sexball Kugel 12mm | COMPOUND | 735.3 |

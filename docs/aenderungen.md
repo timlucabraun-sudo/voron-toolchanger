@@ -103,6 +103,7 @@
 
 ## 2026-12-07 – dockleiste nach werkzeug Rev F (AP2, Anfrage AP3)
 - magnete_werkzeug.versenkt 0,2 -> 0,4: Dock-Magnetfläche jetzt bündig mit der Pad-Front (Y −9,053), Tasche Ø8,1 × 3,0, Taschengrund 2,00. Spalt 0,4 unverändert (Werkzeugmagnet Y −8,653). stifte.bohrung_werkzeug betrifft nur das Werkzeug. Pad bleibt Rev E (nicht getaggt, noch nicht gedruckt). Werkzeug Rev F an allen 5 Plätzen frei.
+- SC-Hauptmodell: Backup 90_Backups/Voron_2.4r2_350_vor_AP2_MagnetbuendigRevE_2026-12-07_0652.sc, „Dockleiste T0-T4 Rev E“ neu eingefügt (Komp 2402 / Occ 2403, gegroundet). Referenz-STEP neu exportiert (vendor/referenzmodell/Voron_2.4r2_350_Referenz_2026-12-07.step, ersetzt den Stand von 00:07). Montageprüfung: nur Altbefund Rückwand (AP5).
 
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
