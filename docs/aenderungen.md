@@ -99,6 +99,7 @@
 ## 2026-12-07 – Schnittstelle werkzeug.stifte / magnete_werkzeug nach Testdruck (AP3, Tim)
 - stifte.bohrung_werkzeug 4,1 -> 4,3: Stift Ø4 ging im PETG-Testdruck nur mit viel Kraft hinein. Wand zur 4010-Tasche am Grund 0,40 (links) / ca. 0,3 mm (rechts, Langloch). Tiefe bleibt 3,75 (tiefer: Wand < 0,3).
 - magnete_werkzeug.versenkt 0,2 -> 0,4 (Tasche 2,4 tief, Boden dahinter 1,1 mm): Drucktoleranz. Spalt zum Dock-Magneten bleibt 0,4, dadurch liegt die Dock-Magnetfläche jetzt bündig mit der Pad-Front (vorher 0,2 vorstehend). Betroffen: werkzeug_a4t, dockleiste (neu bauen).
+- werkzeug_a4t Rev F (Rev E war der Testdruck): Druckdateien out/A4T_Cowling_Remix_Dock_RevF*.stl/.step, RevE-Dateien entfernt (git-Historie). Montageprüfung ohne neue Kollision.
 
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
