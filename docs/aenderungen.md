@@ -96,6 +96,10 @@
 - Referenz: Voron_2.4r2_350_Referenz_2026-12-07.step (933 Körper), 2026-12-06 entfernt. Gesamtprüfung: nur die bekannte Kollision Rückwand ∩ SOLID:48 (AP5).
 - Offen: Schnittstellenschlüssel werkzeug.lokal_nach_welt_dock_T0 und Dateiname Werkzeug_A4T_T0_welt.step meinen den mittleren Platz X 177 (= T2).
 
+## 2026-12-07 – Schnittstelle werkzeug.stifte / magnete_werkzeug nach Testdruck (AP3, Tim)
+- stifte.bohrung_werkzeug 4,1 -> 4,3: Stift Ø4 ging im PETG-Testdruck nur mit viel Kraft hinein. Wand zur 4010-Tasche am Grund 0,40 (links) / ca. 0,3 mm (rechts, Langloch). Tiefe bleibt 3,75 (tiefer: Wand < 0,3).
+- magnete_werkzeug.versenkt 0,2 -> 0,4 (Tasche 2,4 tief, Boden dahinter 1,1 mm): Drucktoleranz. Spalt zum Dock-Magneten bleibt 0,4, dadurch liegt die Dock-Magnetfläche jetzt bündig mit der Pad-Front (vorher 0,2 vorstehend). Betroffen: werkzeug_a4t, dockleiste (neu bauen).
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
@@ -105,3 +109,4 @@
 | 2026-12-06 | AP2 | AP1 | Hauptmodell: alten gedruckten Dockstand T0–T4 (Teilung 80) und Werkzeugkopien T1–T4 löschen bzw. T1–T4 auf Teilung 78 setzen, Referenz-STEP neu exportieren; danach die Einträge in assembly/ausgeblendet.yaml entfernen. | erledigt 06.12. (AP3, Freigabe Tim): Dockstand gelöscht, Werkzeugkopien T1–T4 nicht neu gesetzt, Referenz 2026-12-06, ausgeblendet.yaml leer |
 | 2026-12-06 | AP3 | AP2 | Dock-Stifte nach Schnittstelle werkzeug.stifte neu (2b79f7e): ISO 8734 4x8 m6, Platzmitte ± 15,5, Z Welt 399,393, Überstand 3,0 ab Pad-Front (Presssitz Ø4 × 5 im Pad). Pad muss dafür bis über Z ~404 reichen (heute Z 340…399); alte Stifte (Z 354,5, ±22,5) entfallen. Montageprüfung zeigt bis dahin Kollision Cowling Rev E ∩ Dock-Stifte 3x10. | erledigt 06.12.: dockleiste Rev E (Pad bis Z 405, Bohrung Ø3,95 durch) |
 | 2026-12-06 | AP4 | AP1, AP6, AP5 | Sexball nach hinten (Tim): Kugel X 71,5 / Y 338, oben Z 1,5, Block hinter/unter der Plattenkante, Halter am linken Bettträger. Dafür Bett 24,5 mm nach vorn (MIC6 Y −25…330). AP1: Bettbefestigung/Plattenbohrungen und Bett im Hauptmodell verschieben. AP6: Druckbereich Y −2…329, tools_calibrate Start X 71,5 / Y 338 / Z ≈ 1,5, keine faulty_region mehr. AP5: Zugang vorn links entfällt. | Schnittstelle freigegeben 06.12. (Tim); sexball Rev B umgesetzt; AP1/AP6 offen |
+| 2026-12-07 | AP3 | AP2 | Schnittstelle werkzeug.magnete_werkzeug.versenkt 0,2 -> 0,4 (Spalt 0,4 unverändert): dockleiste neu bauen, Dock-Magnetfläche rückt 0,2 nach hinten (bündig mit Pad-Front). Stiftbohrung Werkzeug jetzt Ø4,3 (nur Werkzeug). | offen |
