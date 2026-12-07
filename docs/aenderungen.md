@@ -101,6 +101,9 @@
 - magnete_werkzeug.versenkt 0,2 -> 0,4 (Tasche 2,4 tief, Boden dahinter 1,1 mm): Drucktoleranz. Spalt zum Dock-Magneten bleibt 0,4, dadurch liegt die Dock-Magnetfläche jetzt bündig mit der Pad-Front (vorher 0,2 vorstehend). Betroffen: werkzeug_a4t, dockleiste (neu bauen).
 - werkzeug_a4t Rev F (Rev E war der Testdruck): Druckdateien out/A4T_Cowling_Remix_Dock_RevF*.stl/.step, RevE-Dateien entfernt (git-Historie). Montageprüfung ohne neue Kollision.
 
+## 2026-12-07 – dockleiste nach werkzeug Rev F (AP2, Anfrage AP3)
+- magnete_werkzeug.versenkt 0,2 -> 0,4: Dock-Magnetfläche jetzt bündig mit der Pad-Front (Y −9,053), Tasche Ø8,1 × 3,0, Taschengrund 2,00. Spalt 0,4 unverändert (Werkzeugmagnet Y −8,653). stifte.bohrung_werkzeug betrifft nur das Werkzeug. Pad bleibt Rev E (nicht getaggt, noch nicht gedruckt). Werkzeug Rev F an allen 5 Plätzen frei.
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
