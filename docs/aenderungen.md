@@ -105,6 +105,12 @@
 - magnete_werkzeug.versenkt 0,2 -> 0,4: Dock-Magnetfläche jetzt bündig mit der Pad-Front (Y −9,053), Tasche Ø8,1 × 3,0, Taschengrund 2,00. Spalt 0,4 unverändert (Werkzeugmagnet Y −8,653). stifte.bohrung_werkzeug betrifft nur das Werkzeug. Pad bleibt Rev E (nicht getaggt, noch nicht gedruckt). Werkzeug Rev F an allen 5 Plätzen frei.
 - SC-Hauptmodell: Backup 90_Backups/Voron_2.4r2_350_vor_AP2_MagnetbuendigRevE_2026-12-07_0652.sc, „Dockleiste T0-T4 Rev E“ neu eingefügt (Komp 2402 / Occ 2403, gegroundet). Referenz-STEP neu exportiert (vendor/referenzmodell/Voron_2.4r2_350_Referenz_2026-12-07.step, ersetzt den Stand von 00:07). Montageprüfung: nur Altbefund Rückwand (AP5).
 
+## 2026-12-07 – testdock Rev A (AP2, Auftrag Tim)
+- Neues Teil parts/testdock: ein Platz der Dockleiste Rev E als Druckteil für die Maßprüfung mit einem Werkzeug (Platz X 177). Werkzeugseite identisch zur Dockleiste (Pad-Front Y −9,053, Stifte 4x8 ±15,5 / Z 399,393, Magnete Ø8x3 bündig, Fenster Ø24, Arm-Oberseite Z 334,5 mit Flow Blocker), Maße aus parts/dockleiste/build.py.
+- Gedruckt dicker als das Blech: Frontplatte Y −44…−38, Stufe Z 396…404, Steg+Pad Y −17,053…−9,053 (8), Arm Z 328,5…334,5 mit Einsätzen M3 von unten, Brücke und Fuß unten, Breite 60.
+- Oben wie die Dockleiste: 2× M5x10 in die Frontnut des vorderen oberen Holms (Z 481,904). Unten wie StealthChanger-Dock an einer 2020-Querstrebe: HFSB5-2020-500 außen vor den Senkrechtprofilen (Y −58…−38, Z 306…326, 2× M5 durch die Strebe in die Frontnuten der Senkrechtprofile bei X −68/422), Fuß hinter der Strebe, 2× M5x10 von innen in die hintere Nut. Zwischen den Senkrechtprofilen (Y −38…−18) geht keine Strebe: Monolith-Frontstationen.
+- Prüfung: frei gegen Werkzeug Rev F und Referenzmodell ohne Dockleiste. Drucklage Profilseite auf dem Bett, 186 × 53 × 60, ohne Stützen.
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
