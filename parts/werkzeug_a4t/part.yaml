@@ -12,7 +12,7 @@ fertigung:
   - out/A4T_Cowling_Remix_Dock_RevF.stl
   - out/A4T_Cowling_Remix_Dock_RevF_mit_Stuetzen.stl   # Option: mit den eingebauten Stützen der Original-A4T-STL (Slicer-Stützen aus)
   - out/A4T_Cowling_Remix_Dock_RevF_Drucklage.step
-referenz_ersetzt: []   # Werkzeug steht im Hauptmodell als „Werkzeug A4T Rev E (AP3)“ (T0–T4) = out/Werkzeug_A4T_T0_welt.step; der Export ist namenlos, assembly/build.py erkennt die Körper an Volumen und Hüllquader
+referenz_ersetzt: []   # Werkzeug steht im Hauptmodell als „Werkzeug A4T Rev F (AP3)“ (T0–T4) = out/Werkzeug_A4T_T0_welt.step; der Export ist namenlos, assembly/build.py erkennt die Körper an Volumen und Hüllquader
 erlaubte_beruehrung:
   - ["Magnet Werkzeug D8x2 SH*", "A4T Cowling Remix*"]   # Magnet liegt am Taschengrund an
   # 4010 liegt flächenbündig in der Tasche (Taschenbreite 10,000 = Lüfterdicke, Wände = Original-A4T). Punktprüfung (Netz 0,15 mm,
@@ -30,4 +30,4 @@ erlaubte_beruehrung:
   - ["ISO 7380 M3x30 Extruder hinten", "Standoff Standoffs_Spacers*"]   # Kopfauflage an der Abstandshülse
   - ["ISO 7380 M3x10 Shuttle Stift rechts", "Pins 4x12 Rounded*"]   # wie Referenz v1:1/v1:4 (Schaft koaxial im Stift), Lage laut Tim richtig
   - ["ISO 7380 M3x10 Shuttle Stift rechts", "SOLID"]                # Kopfauflage auf dem Shuttle (unbenannter Referenzkörper)
-offen: ["Testdruck Rev F PETG, danach Tag werkzeug_a4t-revF", "SC-Hauptmodell: Werkzeug-Komponente auf Rev F aktualisieren"]
+offen: ["Testdruck Rev F PETG, danach Tag werkzeug_a4t-revF"]
