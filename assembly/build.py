@@ -112,6 +112,10 @@ def main(args):
             if abs(v - v2) <= max(0.05, 1e-3 * v2) and all(abs(p - q) <= 0.05 for p, q in zip(bb, bb2)): return tn, n
         for tn, n, s, v2, bb2 in sig:
             if bb_overlap(bb, bb2, 0) and volume(common(s, x)) >= DECKUNG * v: return tn, n
+        # Rückfall: Der Schnitt fast deckungsgleicher Körper schlägt in OCC manchmal fehl (Ergebnis 0). Gleicher Hüllquader (±0,1)
+        # und Volumen ±2 % = älterer Stand desselben Körpers (z. B. Cowling mit geänderten Bohrungen).
+        for tn, n, s, v2, bb2 in sig:
+            if abs(v - v2) <= 0.02 * v2 and all(abs(p - q) <= 0.1 for p, q in zip(bb, bb2)): return tn, n
         return None
     neu = []
     for e in welt:
