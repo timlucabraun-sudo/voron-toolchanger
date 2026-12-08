@@ -1,4 +1,4 @@
-"""Werkzeug A4T (T0): Cowling Remix (Dock) Rev G mit Werkzeugmagneten Ø10x2, Stiftbohrungen Ø4,4 × 6 oben (1,2 über der Zugangsbohrung), Magnettaschen Ø10,1 × 2,4, Lüfter 2× 4010 (Radial, seitlich, 10° gedreht) + 1× 2510 (vorn),
+"""Werkzeug A4T (T0): Cowling Remix (Dock) Rev G mit Werkzeugmagneten Ø10x2, Stiftbohrungen Ø4,4 × 6 oben (unten 45° bündig mit der Zugangsbohrung), Magnettaschen Ø10,1 × 2,4, Lüfter 2× 4010 (Radial, seitlich, 10° gedreht) + 1× 2510 (vorn),
 fehlende Schrauben des Druckkopfs (Cowling, Revo, WW-G2) und Gewindeeinsätze in der Backplate.
 Portiert aus dem Legacy-Stand c5/tool_parts.py + export_tool.py (git-Historie bis 9672127). Maße mit Bezug zu anderen Teilen aus interfaces/schnittstellen.yaml (werkzeug.*).
 
@@ -27,12 +27,12 @@ RC = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], float); TC = np.array([177.005
 
 # Dock-Schnittstelle (AP2): Zentrierstifte und Werkzeugmagnete
 _st = S('werkzeug.stifte')
-PIN_Z = _st['z_welt'] - L2W[2]                        # 100,593 lokal = 1,2 über der Achse der oberen Zugangsbohrungen Ø3,4 (99,393)
+PIN_Z = _st['z_welt'] - L2W[2]                        # 100,034 lokal = 0,641 über der Zugangsbohrung Ø3,4 (99,393), Ränder treffen sich unten unter 45°
 PINL = (XM - _st['dx'], PIN_Z); PINR = (XM + _st['dx'], PIN_Z)   # links Bohrung, rechts Langloch
 PR = _st['bohrung_werkzeug'] / 2                      # Ø4,4
 PD = _st['bohrtiefe_werkzeug']                        # 6,0 ab Frontfläche, Grund als 45°-Spitze (grund_45); überlappt die Zugangsbohrung Ø3,4 (Schlüssel für M3x6)
 PIN_FASE = 0.5                                        # Fase 0,5 × 45° an beiden Stiftbohrungen (Druckbarkeit, Front liegt auf dem Bett; links Ø5,1 an der Front)
-SLOT_HALB = 0.3                                       # Langloch rechts 4,1 × 4,7 (±0,3 in X: Teilungs-/Druckfehler, keine Überbestimmung mit dem Shuttle)
+SLOT_HALB = 0.15                                      # Langloch rechts 4,4 × 4,7 (±0,15 in X: Teilungs-/Druckfehler; mehr kostet Wand zur 4010-Tasche, 0,48)
 _mg = S('werkzeug.magnete_werkzeug')
 MAG_X = list(_mg['x_lokal']); MAG_Z = _mg['z_lokal']   # Mitten (Scheibenmagnete, axial in Y)
 MAG_D, MAG_T = _mg['d'], _mg['h']                     # Ø8 × 2
