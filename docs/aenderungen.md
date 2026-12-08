@@ -111,6 +111,11 @@
 - Oben wie die Dockleiste: 2× M5x10 in die Frontnut des vorderen oberen Holms (Z 481,904). Unten wie StealthChanger-Dock an einer 2020-Querstrebe: HFSB5-2020-500 außen vor den Senkrechtprofilen (Y −58…−38, Z 306…326, 2× M5 durch die Strebe in die Frontnuten der Senkrechtprofile bei X −68/422), Fuß hinter der Strebe, 2× M5x10 von innen in die hintere Nut. Zwischen den Senkrechtprofilen (Y −38…−18) geht keine Strebe: Monolith-Frontstationen.
 - Prüfung: frei gegen Werkzeug Rev F und Referenzmodell ohne Dockleiste. Drucklage Profilseite auf dem Bett, 186 × 53 × 60, ohne Stützen.
 
+## 2026-12-08 – Schnittstelle werkzeug.stifte / magnete Ø10, werkzeug_a4t Rev G (AP3, Tim)
+- stifte: Z Welt 399,393 -> 400,593 (1,2 über der A4T-Zugangsbohrung Ø3,4, überlappt sie), Bohrung Werkzeug 4,3 -> 4,4, Tiefe 3,75 -> 6,0 (45°-Spitze), Stift ISO 8734 4x8 -> 4x10, Überstand 3,0 -> 5,0 (Presssitz im Pad weiter 5,0), Luft am Grund 1,0. Grund: auf alter Höhe stößt jede tiefere Bohrung in die 4010-Tasche (Wand ab Tiefe 5 nur 0,07). Der Steg über der Zugangsbohrung (Z lokal bis ~104,3…105) trägt die versetzte Bohrung bis Tiefe 8 mit ~1,1 mm Wand oben und unten. dx 15,5 unverändert, Langloch rechts ±0,3 bleibt.
+- magnete_werkzeug Ø8x2 -> Ø10x2 (Tasche Ø10,1 × 2,4, Wand zur 4010-Tasche 0,85, zur Stiftbohrung 2,9), magnete_dock Ø8x3 -> Ø10x3, Spalt 0,4. Haltekraft geschätzt ×1,5 (Fläche).
+- werkzeug_a4t Rev G: out/A4T_Cowling_Remix_Dock_RevG*.stl/.step, Schnittbilder docs/uebergabe/AP3_RevG_Stift_Magnet_Schnitte.png. Montage: einzige Kollision Cowling ∩ Dock-Stifte 4x8 an alter Lage (AP2 muss neu bauen).
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
@@ -121,3 +126,4 @@
 | 2026-12-06 | AP3 | AP2 | Dock-Stifte nach Schnittstelle werkzeug.stifte neu (2b79f7e): ISO 8734 4x8 m6, Platzmitte ± 15,5, Z Welt 399,393, Überstand 3,0 ab Pad-Front (Presssitz Ø4 × 5 im Pad). Pad muss dafür bis über Z ~404 reichen (heute Z 340…399); alte Stifte (Z 354,5, ±22,5) entfallen. Montageprüfung zeigt bis dahin Kollision Cowling Rev E ∩ Dock-Stifte 3x10. | erledigt 06.12.: dockleiste Rev E (Pad bis Z 405, Bohrung Ø3,95 durch) |
 | 2026-12-06 | AP4 | AP1, AP6, AP5 | Sexball nach hinten (Tim): Kugel X 71,5 / Y 338, oben Z 1,5, Block hinter/unter der Plattenkante, Halter am linken Bettträger. Dafür Bett 24,5 mm nach vorn (MIC6 Y −25…330). AP1: Bettbefestigung/Plattenbohrungen und Bett im Hauptmodell verschieben. AP6: Druckbereich Y −2…329, tools_calibrate Start X 71,5 / Y 338 / Z ≈ 1,5, keine faulty_region mehr. AP5: Zugang vorn links entfällt. | Schnittstelle freigegeben 06.12. (Tim); sexball Rev B umgesetzt; AP1/AP6 offen |
 | 2026-12-07 | AP3 | AP2 | Schnittstelle werkzeug.magnete_werkzeug.versenkt 0,2 -> 0,4 (Spalt 0,4 unverändert): dockleiste neu bauen, Dock-Magnetfläche rückt 0,2 nach hinten (bündig mit Pad-Front). Stiftbohrung Werkzeug jetzt Ø4,3 (nur Werkzeug). | offen |
+| 2026-12-08 | AP3 | AP2 | Schnittstelle werkzeug.stifte (Z Welt 400,593, ISO 8734 4x10, Überstand 5,0) und magnete Ø10 (Werkzeug Ø10x2, Dock Ø10x3, Spalt 0,4): dockleiste und testdock neu bauen; Pad muss bis über Z ~404 reichen. | offen |

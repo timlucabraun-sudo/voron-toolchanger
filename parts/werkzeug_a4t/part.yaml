@@ -1,20 +1,20 @@
 name: werkzeug_a4t
-titel: Werkzeug A4T – Cowling Remix (Dock) Rev F mit Werkzeugmagneten Ø8x2, Stiften Ø4 oben, Lüfter 2× 4010 + 1× 2510
+titel: Werkzeug A4T – Cowling Remix (Dock) Rev G mit Werkzeugmagneten Ø10x2, Stiften Ø4 oben (versetzt), Lüfter 2× 4010 + 1× 2510
 arbeitspaket: AP3
-rev: F
-status: Rev F (nach Testdruck Rev E 07.12. – Stiftbohrung Ø4,3, Magnettasche 2,4 tief) – Testdruck PETG offen
+rev: G
+status: Rev G (Tim 08.12. – Magnete Ø10x2, Stiftbohrung Ø4,4 × 6 tief, 1,2 über der Zugangsbohrung) – Testdruck PETG offen
 quelle: build.py (Eingang input/A4T_Cowling_Revo-Voron_orig_lokal.brep)
 schnittstellen: [werkzeug]
 koordinaten: "Welt, Dockstellung T0 (build.py konstruiert lokal und verschiebt um werkzeug.lokal_nach_welt_dock_T0)"
 montage:            # Weltkoordinaten
   - out/Werkzeug_A4T_T0_welt.step
 fertigung:
-  - out/A4T_Cowling_Remix_Dock_RevF.stl
-  - out/A4T_Cowling_Remix_Dock_RevF_mit_Stuetzen.stl   # Option: mit den eingebauten Stützen der Original-A4T-STL (Slicer-Stützen aus)
-  - out/A4T_Cowling_Remix_Dock_RevF_Drucklage.step
-referenz_ersetzt: []   # Werkzeug steht im Hauptmodell als „Werkzeug A4T Rev F (AP3)“ (T0–T4) = out/Werkzeug_A4T_T0_welt.step; der Export ist namenlos, assembly/build.py erkennt die Körper an Volumen und Hüllquader
+  - out/A4T_Cowling_Remix_Dock_RevG.stl
+  - out/A4T_Cowling_Remix_Dock_RevG_mit_Stuetzen.stl   # Option: mit den eingebauten Stützen der Original-A4T-STL (Slicer-Stützen aus)
+  - out/A4T_Cowling_Remix_Dock_RevG_Drucklage.step
+referenz_ersetzt: []   # Werkzeug steht im Hauptmodell als „Werkzeug A4T Rev G (AP3)“ (T0–T4) = out/Werkzeug_A4T_T0_welt.step; der Export ist namenlos, assembly/build.py erkennt die Körper an Volumen und Hüllquader
 erlaubte_beruehrung:
-  - ["Magnet Werkzeug D8x2 SH*", "A4T Cowling Remix*"]   # Magnet liegt am Taschengrund an
+  - ["Magnet Werkzeug D*", "A4T Cowling Remix*"]   # Magnet liegt am Taschengrund an
   # 4010 liegt flächenbündig in der Tasche (Taschenbreite 10,000 = Lüfterdicke, Wände = Original-A4T). Punktprüfung (Netz 0,15 mm,
   # Tiefe zur Cowling-Oberfläche): max. 0,04 mm an der oberen Vorderkante innen, sonst < 0,001 mm. Die gemeldeten 0,3 mm³ sind
   # Rechenrauschen der deckungsgleichen Flächen. Echte Überdeckung am Auslass ist im Dummy entfernt (build.py, ANPASS_ZONEN).
@@ -30,4 +30,4 @@ erlaubte_beruehrung:
   - ["ISO 7380 M3x30 Extruder hinten", "Standoff Standoffs_Spacers*"]   # Kopfauflage an der Abstandshülse
   - ["ISO 7380 M3x10 Shuttle Stift rechts", "Pins 4x12 Rounded*"]   # wie Referenz v1:1/v1:4 (Schaft koaxial im Stift), Lage laut Tim richtig
   - ["ISO 7380 M3x10 Shuttle Stift rechts", "SOLID"]                # Kopfauflage auf dem Shuttle (unbenannter Referenzkörper)
-offen: ["Testdruck Rev F PETG, danach Tag werkzeug_a4t-revF"]
+offen: ["Testdruck Rev G PETG, danach Tag werkzeug_a4t-revG"]
