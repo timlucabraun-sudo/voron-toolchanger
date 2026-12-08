@@ -116,6 +116,9 @@
 - magnete_werkzeug Ø8x2 -> Ø10x2 (Tasche Ø10,1 × 2,4, Wand zur 4010-Tasche 0,85, zur Stiftbohrung 2,9), magnete_dock Ø8x3 -> Ø10x3, Spalt 0,4. Haltekraft geschätzt ×1,5 (Fläche).
 - werkzeug_a4t Rev G: out/A4T_Cowling_Remix_Dock_RevG*.stl/.step, Schnittbilder docs/uebergabe/AP3_RevG_Stift_Magnet_Schnitte.png. Montage: einzige Kollision Cowling ∩ Dock-Stifte 4x8 an alter Lage (AP2 muss neu bauen).
 
+## 2026-12-08 – werkzeug.stifte Z 400,034, Langloch ±0,15 (AP3, Tim: Optik)
+- stifte.z_welt 400,593 -> 400,034 (0,641 über der Zugangsbohrung Ø3,4): Rand der Ø4,4 trifft die Ø3,4 unten links und rechts unter 45°, keine Stufe sichtbar. Wand zur 4010-Tasche min. 0,56 (links) / 0,48 mm (rechts, Langloch auf ±0,15 verkleinert). Übrige Stiftmaße unverändert (Ø4,4 × 6, 4x10, Überstand 5,0). werkzeug_a4t Rev G angepasst (noch nicht gedruckt). Betroffen: dockleiste, testdock (Stift-Z).
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
@@ -127,3 +130,4 @@
 | 2026-12-06 | AP4 | AP1, AP6, AP5 | Sexball nach hinten (Tim): Kugel X 71,5 / Y 338, oben Z 1,5, Block hinter/unter der Plattenkante, Halter am linken Bettträger. Dafür Bett 24,5 mm nach vorn (MIC6 Y −25…330). AP1: Bettbefestigung/Plattenbohrungen und Bett im Hauptmodell verschieben. AP6: Druckbereich Y −2…329, tools_calibrate Start X 71,5 / Y 338 / Z ≈ 1,5, keine faulty_region mehr. AP5: Zugang vorn links entfällt. | Schnittstelle freigegeben 06.12. (Tim); sexball Rev B umgesetzt; AP1/AP6 offen |
 | 2026-12-07 | AP3 | AP2 | Schnittstelle werkzeug.magnete_werkzeug.versenkt 0,2 -> 0,4 (Spalt 0,4 unverändert): dockleiste neu bauen, Dock-Magnetfläche rückt 0,2 nach hinten (bündig mit Pad-Front). Stiftbohrung Werkzeug jetzt Ø4,3 (nur Werkzeug). | offen |
 | 2026-12-08 | AP3 | AP2 | Schnittstelle werkzeug.stifte (Z Welt 400,593, ISO 8734 4x10, Überstand 5,0) und magnete Ø10 (Werkzeug Ø10x2, Dock Ø10x3, Spalt 0,4): dockleiste und testdock neu bauen; Pad muss bis über Z ~404 reichen. | offen |
+| 2026-12-08 | AP3 | AP2 | werkzeug.stifte.z_welt 400,593 -> 400,034 (Tim, Optik): Dock-Stifte in dockleiste/testdock um −0,559 in Z. | offen |
