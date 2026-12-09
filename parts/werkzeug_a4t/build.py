@@ -27,7 +27,7 @@ RC = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], float); TC = np.array([177.005
 
 # Dock-Schnittstelle (AP2): Zentrierstifte und Werkzeugmagnete
 _st = S('werkzeug.stifte')
-PIN_Z = _st['z_welt'] - L2W[2]                        # 100,034 lokal = 0,641 über der Zugangsbohrung Ø3,4 (99,393), Ränder treffen sich unten unter 45°
+PIN_Z = _st['z_welt'] - L2W[2]                        # 99,747 lokal: Ø4,4 innen tangential an die Zugangsbohrung Ø3,4 (99,393, X ±15,5) unten außen unter 45° (engste Stelle zur 4010-Tasche)
 PINL = (XM - _st['dx'], PIN_Z); PINR = (XM + _st['dx'], PIN_Z)   # links Bohrung, rechts Langloch
 PR = _st['bohrung_werkzeug'] / 2                      # Ø4,4
 PD = _st['bohrtiefe_werkzeug']                        # 6,0 ab Frontfläche, Grund als 45°-Spitze (grund_45); überlappt die Zugangsbohrung Ø3,4 (Schlüssel für M3x6)
