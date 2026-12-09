@@ -1,8 +1,8 @@
 name: dockleiste
-titel: Dockleiste T0–T4 (Biegeblech AlMg3 3 mm Rev C + Druck-Pads Rev E mit Magneten Ø8x3 SH und Stiften 4x8 + Flow Blocker)
+titel: Dockleiste T0–T4 (Biegeblech AlMg3 3 mm Rev C + Druck-Pads Rev F mit Magneten Ø10x3 SH und Stiften 4x10 + Flow Blocker)
 arbeitspaket: AP2
-rev: E
-status: Rev E (Pad Z 340…405, Stifte ISO 8734 4x8 oben ±15,5 / Z 399,393; Magnete Ø8x3 SH seit Rev D; Biegeteil unverändert Rev C) – Testdruck Pad offen, kein Tag; build.py-Port war deckungsgleich mit dem früheren released/ Rev C (Abweichung nur Gravur-Schrift und vtc.bhcs)
+rev: F
+status: Rev F (zu Werkzeug Rev G, Stifte ISO 8734 4x10 ±15,146 / Z 399,747, Überstand 5; Magnete Ø10x3 SH, Tasche Ø10,1; Pad Z 340…405; Biegeteil unverändert Rev C) – Testdruck Pad offen, kein Tag; build.py-Port war deckungsgleich mit dem früheren released/ Rev C (Abweichung nur Gravur-Schrift und vtc.bhcs)
 quelle: build.py + abwicklung.py (Eingang input/FlowBlocker_*_lokal.brep, Werkzeug-Lokal am Platz X 177)
 schnittstellen: [rahmen, dockleiste, werkzeug]
 koordinaten: Welt (Dockstellung)
@@ -18,7 +18,7 @@ fertigung:
   - out/Dock_Pad_Druckteil.step
 referenz_ersetzt: ["Dock-*", "Dockleiste*", "Flow Blocker*"]
 erlaubte_beruehrung:
-  - ["Dock-Stifte ISO 8734*", "Dock-Pad*"]               # Presssitz Ø3,95 im Pad (Stift 4x8 m6)
+  - ["Dock-Stifte ISO 8734*", "Dock-Pad*"]               # Presssitz Ø3,95 im Pad (Stift 4x10 m6)
   - ["Dock-Pad M3x6 ISO7380*", "Dock-Pad*"]                   # Schraube im Gewindeeinsatz (Einsatz nicht modelliert)
   - ["Flow Blocker Klemmschrauben*", "Dockleiste T0-T4*"]     # Gewinde M3 im Arm (Kernloch)
   - ["Flow Blocker Stellschraube*", "Dockleiste T0-T4*"]      # Gewinde M3 im Arm (Kernloch)

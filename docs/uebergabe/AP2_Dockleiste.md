@@ -29,6 +29,10 @@ Einteilige Dockleiste für 5 Werkzeuge vorn am Top-Hat-Rahmen, fertig zur Bestel
 - Haltekraft rechnerisch 21,4 N je Werkzeug (vorher 35,2 N) – im Prototyp prüfen (Offene Aufgabe 3).
 - released/ und src_legacy/ gelöscht (Freigabe Tim 06.12.; git-Historie bis 1bd7390). Kein Tag bis Testdruck.
 
+## Stand Rev F (08.12.2026, Repo + SC-Hauptmodell)
+- Zu Werkzeug Rev G: Stifte ISO 8734 4x10 bei Platz ±15,146 / Z 399,747 (5 im Pad, 5 Überstand), Magnete Ø10x3 SH bündig (Tasche Ø10,1). Biegeteil Rev C.
+- Testdock (parts/testdock) Rev C: ein Platz, einteilig gedruckt, oben Holm-Frontnut, unten 2020-Querstrebe außen vor den Senkrechtprofilen. Druck liegend auf der Frontplatte (Löcher senkrecht), Stütze nur unter dem Fuß. Im Hauptmodell ausgeblendet, in assembly/ausgeblendet.yaml aus der Referenz genommen.
+
 ## Offene Aufgaben
 1. Angebote für das Biegeteil einholen und Fertigbarkeit klären: Kantfolge S3 → S2 → S1, schmale Matrize, Funktionsmaß 23,95 ±0,2.
 2. Shuttle-Trennung in Z (7 mm angesetzt) mit dem echten LDO-Shuttle prüfen.
