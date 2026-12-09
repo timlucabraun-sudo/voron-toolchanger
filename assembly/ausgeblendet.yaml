@@ -4,3 +4,8 @@
 # 06.12.: alle Einträge (lange Backplate-Beine, alte Werkzeugmagnete, alter Dockstand T0–T4) im Hauptmodell gelöscht (AP3).
 # 09.12.: Testdock T2 (parts/testdock, montage leer) liegt ausgeblendet im Hauptmodell am Platz der Dockleiste T2 – Testaufbau, nicht Teil der Montage (AP2).
 - {name: "Testdock T2 Rev *", volumen: 345660.951, bbox: [-73.0, -58.0, 306.0, 427.0, 29.962, 491.904], tol_volumen: 1.0, tol_bbox: 0.05}
+# 09.12.: Gehäuse/Fronttür Konzept A (ON HOLD) sind im Hauptmodell nur ausgeblendet, werden aber mit exportiert. Durch Konzept B (parts/gehaeuse) ersetzt -> aus der Prüfung (AP5).
+- {name: "Fronttuer Konzept A*", volumen: 2558200.0, bbox: [-57.0, -74.0, -58.096, 411.0, -60.0, 670.904], tol_volumen: 1.0, tol_bbox: 0.05}
+- {name: COMPOUND, volumen: 383321.83, bbox: [-94.0, -75.0, -124.0, 448.0, 492.0, -61.096], tol_volumen: 1.0, tol_bbox: 0.05}
+- {name: SOLID, volumen: 2147385.0, bbox: [-78.0, -60.0, -58.096, 432.0, -38.0, 691.904], tol_volumen: 1.0, tol_bbox: 0.05}
+- {name: COMPOUND, volumen: 15578914.696, bbox: [-94.0, -74.0, -58.096, 448.0, 492.0, 707.904], tol_volumen: 1.0, tol_bbox: 0.05}

@@ -1,0 +1,12 @@
+name: gehaeuse
+titel: "Gehäuse Konzept B – PC 4 mm einschalig, Rundkanten-Kappen R20, Fronttür, neigbares Display"
+arbeitspaket: AP5
+rev: "-"
+status: "Konzept/Rendering, keine Fertigungsdaten (Tim 09.12. – erst Renderings)"
+quelle: build.py
+schnittstellen: [rahmen, rueckwand, dockleiste]
+montage:
+  - out/Gehaeuse_KonzeptB_welt.step
+fertigung: []
+referenz_ersetzt: []
+erlaubte_beruehrung: []

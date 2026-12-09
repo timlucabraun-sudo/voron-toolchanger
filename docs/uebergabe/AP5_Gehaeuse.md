@@ -13,6 +13,12 @@ Kammer bis 90 °C, geringe Wärmeverluste, Optik wie ein Seriengerät: runde Kan
 - Nicht betroffen: Backplate Alu 3 mm (parts/rueckwand), Chassis-Erweiterung / Top Hat, Fanny Pack.
 - Die offenen Aufgaben 1–4 unten ruhen damit ebenfalls.
 
+## Konzept B (09.12.2026, ersetzt Konzept A)
+- Tims Vorgaben: einfache Wand Plexiglas o. ä. 2–5 mm, temperaturfest, dünne Randdichtung; Rundkanten wie H2C, auf Schraubsockel geknackt; Fronttür ohne großen Absatz, kleiner Absatz durch Überlappung der Rundkanten über die Scheiben; Display auf angenehmer Höhe, neigbar. Erst Renderings.
+- Umsetzung parts/gehaeuse (build.py, render.py, schnitt.py), Renderings out/render/. PC statt PMMA (PMMA nur ~80 °C Dauer).
+- Rückwand = Alu-Backplate (parts/rueckwand), Kappe hinten steht 13 mm davor (Rundung muss die Plattenecke umschließen), Leibung schließt den Spalt.
+- Offen: Tims Feedback zu Optik/Displaylage; danach Schnittstelle (Hülle, Rastsockel-Raster), Segmentierung der Kappen für H2C, Scharnier, Dach abnehmbar, Kammerheizung/Filter, Sockel-Elektronik (AP6).
+
 ## Stand (Konzept A, 29.11.)
 - **Im Hauptmodell:** „Gehaeuse Konzept A“ (Occ 2280), „Fronttuer Konzept A“ (Occ 2277, ausgeblendet), Backplate Alu 3 mm (Occ 665), Fanny Pack (Occ 712), Chassis-Erweiterung / Top Hat (Occ 622).
 - **Material:** PC-Paneele, gedämmte Rückwand (Basotect + Alu-Deckblech), Eckprofile R25, Sockel mit Elektronikraum.

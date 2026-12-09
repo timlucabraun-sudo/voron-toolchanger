@@ -147,3 +147,9 @@
 | 2026-12-08 | AP3 | AP2 | Schnittstelle werkzeug.stifte (Z Welt 400,593, ISO 8734 4x10, Überstand 5,0) und magnete Ø10 (Werkzeug Ø10x2, Dock Ø10x3, Spalt 0,4): dockleiste und testdock neu bauen; Pad muss bis über Z ~404 reichen. | erledigt 08.12.: dockleiste Rev F, testdock Rev B, SC-Hauptmodell; Referenz-Export offen |
 | 2026-12-08 | AP3 | AP2 | werkzeug.stifte.z_welt 400,593 -> 400,034 (Tim, Optik): Dock-Stifte in dockleiste/testdock um −0,559 in Z. | erledigt 08.12.: dockleiste Rev F, testdock Rev B neu gebaut (Commit wartet auf Freigabe dockleiste.rev F) |
 | 2026-12-09 | AP3 | AP2 | werkzeug.stifte dx 15,5 -> 15,146, z_welt 400,034 -> 399,747 (Tim): Dock-Stifte in dockleiste/testdock je 0,354 nach innen und um −0,287 in Z. | erledigt 09.12.: dockleiste Rev F, testdock Rev B neu gebaut (SC-Hauptmodell 09.12.; Commit wartet auf Freigabe dockleiste.rev F) |
+
+## 2026-12-09 – gehaeuse Konzept B (AP5, Renderings)
+- Neues Teil parts/gehaeuse (ersetzt Konzept A, das ON HOLD bleibt): PC 4 mm einschalig auf Silikonschaum 1,5 mm, umlaufende Rundkanten-Kappen R20 (2,5 mm, aufgerastet auf verschraubte Rastsockel M5 + Nutenstein), Fronttür bündig in der Scheibenebene (Absatz 2,5 zur Kappe, Spalt 2), Anschlag links, Griffmulde rechts, 5"-Display im oberen Frontband, an der Oberkante neigbar 0–30°.
+- Hülle X −86…440, Y −52,5…488, Z −129…702 (526 × 540,5 × 831, Füße bis −143,1). Engstellen: Rundung vorn oben links 0,5 mm um Rahmen-/Dockleistenecke, Seitenscheibe 1,2 mm zum Z-Lagerblock (X −78,3).
+- Noch keine Fertigungsdaten, keine Schnittstelle in schnittstellen.yaml (erst nach Tims Freigabe). Prüfung `assembly/build.py gehaeuse`: 0 Kollisionen.
+- assembly/ausgeblendet.yaml: Körper von Gehäuse/Fronttür Konzept A (im Hauptmodell ausgeblendet, aber mit exportiert) aus der Prüfung genommen.
