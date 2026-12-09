@@ -2,4 +2,5 @@
 # Erkennung je Volumenkörper (oder ganzem COMPOUND) über Name + Volumen (mm³) + Hüllquader (Welt, mm). Jede Zeile begründen.
 # Format: - {name: COMPOUND, volumen: 924.14, bbox: [xmin, ymin, zmin, xmax, ymax, zmax]}
 # 06.12.: alle Einträge (lange Backplate-Beine, alte Werkzeugmagnete, alter Dockstand T0–T4) im Hauptmodell gelöscht (AP3).
-[]
+# 09.12.: Testdock T2 (parts/testdock, montage leer) liegt ausgeblendet im Hauptmodell am Platz der Dockleiste T2 – Testaufbau, nicht Teil der Montage (AP2).
+- {name: "Testdock T2 Rev *", volumen: 345660.951, bbox: [-73.0, -58.0, 306.0, 427.0, 29.962, 491.904], tol_volumen: 1.0, tol_bbox: 0.05}

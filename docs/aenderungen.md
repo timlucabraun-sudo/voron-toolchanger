@@ -116,12 +116,24 @@
 - magnete_werkzeug Ø8x2 -> Ø10x2 (Tasche Ø10,1 × 2,4, Wand zur 4010-Tasche 0,85, zur Stiftbohrung 2,9), magnete_dock Ø8x3 -> Ø10x3, Spalt 0,4. Haltekraft geschätzt ×1,5 (Fläche).
 - werkzeug_a4t Rev G: out/A4T_Cowling_Remix_Dock_RevG*.stl/.step, Schnittbilder docs/uebergabe/AP3_RevG_Stift_Magnet_Schnitte.png. Montage: einzige Kollision Cowling ∩ Dock-Stifte 4x8 an alter Lage (AP2 muss neu bauen).
 
+## 2026-12-08 – dockleiste Rev F, testdock Rev B (AP2, Anfrage AP3 Rev G)
+- schnittstellen: dockleiste.rev E -> F (nur Teilrevision, keine Maßänderung für andere Teile) – Tim 09.12.: „alles an die Änderungen vom Druckkopf anpassen“.
+- Pad Rev F: Stifte ISO 8734 4x10 bei Platz ±15,146 / Z 399,747, 5 im Pad (Bohrung Ø3,95 durch), 5 Überstand; Magnete Ø10x3 SH bündig, Tasche Ø10,1 × 3,0. Pad Z 340…405 unverändert, Biegeteil Rev C unverändert. Wände: Stiftloch -> Oberkante 3,28, Tasche -> Stiftloch 2,21, Tasche -> Einsatz M3 4,05, Taschengrund 2,0.
+- testdock Rev B: gleiche Werkzeugseite. Frei gegen Werkzeug Rev G (common = 0).
+- SC-Hauptmodell (09.12., Stifte ±15,146 / Z 399,747): Dockleiste Rev F eingesetzt, Testdock T2 Rev B als eigene Komponente eingefügt und ausgeblendet (Backup 90_Backups/…_vor_AP2_DockleisteRevF_Testdock_20261209_0824.sc). Referenz-STEP noch nicht neu exportiert: Prüfbericht zeigt deshalb 4× Dock-Stifte 4x10 ∩ Werkzeugkopien T0/T1/T3/T4 Rev F aus der alten Referenz (17,55 mm³ je Platz); T2 (Werkzeug Rev G aus dem Repo) frei.
+
 ## 2026-12-09 – werkzeug.stifte dx 15,146 / Z 399,747 (AP3, Tim)
 - Stiftbohrung Ø4,4 nicht mehr senkrecht über, sondern diagonal versetzt zur A4T-Zugangsbohrung Ø3,4: innen tangential an der engsten Stelle zur 4010-Tasche (unten außen, 45°). Mitte 0,354 nach innen und 0,354 hoch: dx 15,5 -> 15,146, z_welt 400,034 -> 399,747. Wand dort wie beim Original: min. 0,56 (links) / 0,46 mm (rechts, Langloch ±0,15). Übrige Stiftmaße unverändert. werkzeug_a4t Rev G angepasst (noch nicht gedruckt). Betroffen: dockleiste, testdock (Stift-X und -Z).
 
 ## 2026-12-08 – werkzeug.stifte Z 400,034, Langloch ±0,15 (AP3, Tim: Optik)
 - stifte.z_welt 400,593 -> 400,034 (0,641 über der Zugangsbohrung Ø3,4): Rand der Ø4,4 trifft die Ø3,4 unten links und rechts unter 45°, keine Stufe sichtbar. Wand zur 4010-Tasche min. 0,56 (links) / 0,48 mm (rechts, Langloch auf ±0,15 verkleinert). Übrige Stiftmaße unverändert (Ø4,4 × 6, 4x10, Überstand 5,0). werkzeug_a4t Rev G angepasst (noch nicht gedruckt). Betroffen: dockleiste, testdock (Stift-Z).
 
+
+## 2026-12-09 – testdock Rev C, Referenz neu (AP2, Tim)
+- Tim: Testdock auf der Seite mit den Bohrungen drucken (gegen Verzug). Drucklage jetzt liegend auf der Frontplatte (M5-Seite): Stift-, Magnet- und M5-Löcher senkrecht, Bettfläche ~99 cm². Dafür zwei Rippen Frontplatte -> Steg (Z 347…351, 386…390; Brücke unter dem Pad max. 35 statt 61,5, Fenster frei, Kammer seitlich offen) und Frontplatte bis 0,5 über die Querstrebe (Z 326,5). Stütze nur unter dem Fuß (6 mm über dem Bett).
+- Dockleiste Rev F gegen Werkzeug Rev G mit gekürzten Extruderschrauben (0a4a36d) und Langloch −0,5/+0,15 (4bdbbd5) geprüft: frei.
+- SC-Hauptmodell: Testdock T2 Rev C ersetzt Rev B (ausgeblendet), Backup …_vor_AP2_TestdockRevC_20261209_0926.sc. Referenz-STEP 2026-12-09 exportiert, 2026-12-07 entfernt. assembly/ausgeblendet.yaml: Testdock-Compound aus der Referenz ausgeblendet. Prüfung dockleiste: 0 Kollisionen.
+- Hinweis an AP3: parts/werkzeug_a4t/part.yaml Zeile 5 (status) ist kein gültiges YAML („: “ im Text) – assembly/build.py bricht ab; Prüfung hier mit toleranter Kopie des Laders gelaufen.
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
@@ -131,7 +143,7 @@
 | 2026-12-06 | AP2 | AP1 | Hauptmodell: alten gedruckten Dockstand T0–T4 (Teilung 80) und Werkzeugkopien T1–T4 löschen bzw. T1–T4 auf Teilung 78 setzen, Referenz-STEP neu exportieren; danach die Einträge in assembly/ausgeblendet.yaml entfernen. | erledigt 06.12. (AP3, Freigabe Tim): Dockstand gelöscht, Werkzeugkopien T1–T4 nicht neu gesetzt, Referenz 2026-12-06, ausgeblendet.yaml leer |
 | 2026-12-06 | AP3 | AP2 | Dock-Stifte nach Schnittstelle werkzeug.stifte neu (2b79f7e): ISO 8734 4x8 m6, Platzmitte ± 15,5, Z Welt 399,393, Überstand 3,0 ab Pad-Front (Presssitz Ø4 × 5 im Pad). Pad muss dafür bis über Z ~404 reichen (heute Z 340…399); alte Stifte (Z 354,5, ±22,5) entfallen. Montageprüfung zeigt bis dahin Kollision Cowling Rev E ∩ Dock-Stifte 3x10. | erledigt 06.12.: dockleiste Rev E (Pad bis Z 405, Bohrung Ø3,95 durch) |
 | 2026-12-06 | AP4 | AP1, AP6, AP5 | Sexball nach hinten (Tim): Kugel X 71,5 / Y 338, oben Z 1,5, Block hinter/unter der Plattenkante, Halter am linken Bettträger. Dafür Bett 24,5 mm nach vorn (MIC6 Y −25…330). AP1: Bettbefestigung/Plattenbohrungen und Bett im Hauptmodell verschieben. AP6: Druckbereich Y −2…329, tools_calibrate Start X 71,5 / Y 338 / Z ≈ 1,5, keine faulty_region mehr. AP5: Zugang vorn links entfällt. | Schnittstelle freigegeben 06.12. (Tim); sexball Rev B umgesetzt; AP1/AP6 offen |
-| 2026-12-07 | AP3 | AP2 | Schnittstelle werkzeug.magnete_werkzeug.versenkt 0,2 -> 0,4 (Spalt 0,4 unverändert): dockleiste neu bauen, Dock-Magnetfläche rückt 0,2 nach hinten (bündig mit Pad-Front). Stiftbohrung Werkzeug jetzt Ø4,3 (nur Werkzeug). | offen |
-| 2026-12-08 | AP3 | AP2 | Schnittstelle werkzeug.stifte (Z Welt 400,593, ISO 8734 4x10, Überstand 5,0) und magnete Ø10 (Werkzeug Ø10x2, Dock Ø10x3, Spalt 0,4): dockleiste und testdock neu bauen; Pad muss bis über Z ~404 reichen. | offen |
-| 2026-12-08 | AP3 | AP2 | werkzeug.stifte.z_welt 400,593 -> 400,034 (Tim, Optik): Dock-Stifte in dockleiste/testdock um −0,559 in Z. | offen |
-| 2026-12-09 | AP3 | AP2 | werkzeug.stifte dx 15,5 -> 15,146, z_welt 400,034 -> 399,747 (Tim): Dock-Stifte in dockleiste/testdock je 0,354 nach innen und um −0,287 in Z. | offen |
+| 2026-12-07 | AP3 | AP2 | Schnittstelle werkzeug.magnete_werkzeug.versenkt 0,2 -> 0,4 (Spalt 0,4 unverändert): dockleiste neu bauen, Dock-Magnetfläche rückt 0,2 nach hinten (bündig mit Pad-Front). Stiftbohrung Werkzeug jetzt Ø4,3 (nur Werkzeug). | erledigt 07.12.: dockleiste Rev E neu gebaut (ac191b1) |
+| 2026-12-08 | AP3 | AP2 | Schnittstelle werkzeug.stifte (Z Welt 400,593, ISO 8734 4x10, Überstand 5,0) und magnete Ø10 (Werkzeug Ø10x2, Dock Ø10x3, Spalt 0,4): dockleiste und testdock neu bauen; Pad muss bis über Z ~404 reichen. | erledigt 08.12.: dockleiste Rev F, testdock Rev B, SC-Hauptmodell; Referenz-Export offen |
+| 2026-12-08 | AP3 | AP2 | werkzeug.stifte.z_welt 400,593 -> 400,034 (Tim, Optik): Dock-Stifte in dockleiste/testdock um −0,559 in Z. | erledigt 08.12.: dockleiste Rev F, testdock Rev B neu gebaut (Commit wartet auf Freigabe dockleiste.rev F) |
+| 2026-12-09 | AP3 | AP2 | werkzeug.stifte dx 15,5 -> 15,146, z_welt 400,034 -> 399,747 (Tim): Dock-Stifte in dockleiste/testdock je 0,354 nach innen und um −0,287 in Z. | erledigt 09.12.: dockleiste Rev F, testdock Rev B neu gebaut (SC-Hauptmodell 09.12.; Commit wartet auf Freigabe dockleiste.rev F) |

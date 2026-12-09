@@ -1,43 +1,22 @@
-# Prüfbericht Montage (2026-12-08 22:00)
+# Prüfbericht Montage (2026-12-09 09:29)
 
-- Referenz: `Voron_2.4r2_350_Referenz_2026-12-07.step` (931 Körper nach Ausblendung)
-- Geprüfte Bauteilkörper: 22 (werkzeug_a4t), Paare mit Hüllquader-Überlapp: 161
-- Unerlaubte Kollisionen: **1**, gewollte Berührungen: 28
+- Referenz: `Voron_2.4r2_350_Referenz_2026-12-09.step` (931 Körper nach Ausblendung)
+- Geprüfte Bauteilkörper: 17 (dockleiste), Paare mit Hüllquader-Überlapp: 199
+- Unerlaubte Kollisionen: **0**, gewollte Berührungen: 8
 - Automatisch ausgeblendet (gleich oder zu ≥ 90% überdeckt, je Volumenkörper): 34 Referenzkörper
-- Ausgeblendet laut assembly/ausgeblendet.yaml: 0 Volumenkörper
-- Rechenzeit 121 s
+- Ausgeblendet laut assembly/ausgeblendet.yaml: 20 Volumenkörper
+- Rechenzeit 51 s
 
 | Status | Teil A | Körper A | Teil B | Körper B | Schnittvolumen mm³ |
 |---|---|---|---|---|---|
-| KOLLISION | werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | dockleiste | Dock-Stifte ISO 8734 4x8 | 8.16 |
-| ok (erlaubt) | werkzeug_a4t | ISO 7380 M3x10 Shuttle Stift rechts | REF | Pins 4x12 Rounded:2 | 62.15 |
-| ok (erlaubt) | werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | werkzeug_a4t | ISO 4762 M3x35 Extruder links | 37.60 |
-| ok (erlaubt) | werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | werkzeug_a4t | ISO 4762 M3x30 Extruder rechts | 26.20 |
-| ok (erlaubt) | werkzeug_a4t | ISO 7380 M3x8 Revo-Kuehlkoerper 1 | REF | Revo Voron Heatsink:1 | 6.80 |
-| ok (erlaubt) | werkzeug_a4t | ISO 7380 M3x8 Revo-Kuehlkoerper 2 | REF | Revo Voron Heatsink:1 | 6.80 |
-| ok (erlaubt) | werkzeug_a4t | ISO 7380 M3x8 Revo-Kuehlkoerper 3 | REF | Revo Voron Heatsink:1 | 6.80 |
-| ok (erlaubt) | werkzeug_a4t | ISO 7380 M3x8 Revo-Kuehlkoerper 4 | REF | Revo Voron Heatsink:1 | 6.80 |
-| ok (erlaubt) | werkzeug_a4t | Gewindeeinsatz M3 Backplate oben rechts | REF | SOLID | 2.64 |
-| ok (erlaubt) | werkzeug_a4t | Gewindeeinsatz M3 Backplate oben links | REF | SOLID | 2.48 |
-| ok (erlaubt) | werkzeug_a4t | ISO 7380 M3x30 Extruder hinten | REF | M3 5x4 Heatset Insert:2 | 1.32 |
-| ok (erlaubt) | werkzeug_a4t | ISO 7380 M3x6 Cowling oben rechts | werkzeug_a4t | Gewindeeinsatz M3 Backplate oben rechts | 1.25 |
-| ok (erlaubt) | werkzeug_a4t | ISO 7380 M3x6 Cowling oben links | werkzeug_a4t | Gewindeeinsatz M3 Backplate oben links | 1.25 |
-| ok (erlaubt) | werkzeug_a4t | ISO 4762 M3x45 Cowling unten links | werkzeug_a4t | Gewindeeinsatz M3 Backplate unten links | 0.79 |
-| ok (erlaubt) | werkzeug_a4t | ISO 4762 M3x45 Cowling unten rechts | werkzeug_a4t | Gewindeeinsatz M3 Backplate unten rechts | 0.79 |
-| ok (erlaubt) | werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | werkzeug_a4t | 4010 Radialluefter rechts | 0.29 |
-| ok (erlaubt) | werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | werkzeug_a4t | 4010 Radialluefter links | 0.28 |
-| ok (erlaubt) | werkzeug_a4t | Gewindeeinsatz M3 Backplate unten rechts | REF | SOLID | 0.12 |
-| ok (erlaubt) | werkzeug_a4t | Gewindeeinsatz M3 Backplate unten links | REF | SOLID | 0.11 |
-| ok (erlaubt) | werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | werkzeug_a4t | ISO 7380 M3x6 Cowling oben links | 0.08 |
-| ok (erlaubt) | werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | werkzeug_a4t | ISO 7380 M3x6 Cowling oben rechts | 0.08 |
-| ok (erlaubt) | werkzeug_a4t | ISO 7380 M3x30 Extruder hinten | REF | Standoff Standoffs_Spacers (1):1 | 0.08 |
-| ok (erlaubt) | werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | werkzeug_a4t | ISO 7380 M3x8 Revo-Kuehlkoerper 4 | 0.04 |
-| ok (erlaubt) | werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | werkzeug_a4t | ISO 7380 M3x8 Revo-Kuehlkoerper 3 | 0.04 |
-| ok (erlaubt) | werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | werkzeug_a4t | ISO 7380 M3x8 Revo-Kuehlkoerper 1 | 0.04 |
-| ok (erlaubt) | werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | werkzeug_a4t | ISO 7380 M3x8 Revo-Kuehlkoerper 2 | 0.04 |
-| ok (erlaubt) | werkzeug_a4t | ISO 7380 M3x10 Shuttle Stift rechts | REF | SOLID | 0.03 |
-| ok (erlaubt) | werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | werkzeug_a4t | ISO 4762 M3x45 Cowling unten links | 0.02 |
-| ok (erlaubt) | werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | werkzeug_a4t | ISO 4762 M3x45 Cowling unten rechts | 0.02 |
+| ok (erlaubt) | dockleiste | Dockleiste T0-T4 (AlMg3 3mm) | dockleiste | Flow Blocker Klemmschrauben M3x6 ISO7380 | 64.80 |
+| ok (erlaubt) | dockleiste | Dockleiste T0-T4 (AlMg3 3mm) | dockleiste | Flow Blocker Stellschraube M3x6 ISO7380 | 32.40 |
+| ok (erlaubt) | dockleiste | Dock-Pad T2 (PC-CF) | dockleiste | Dock-Stifte ISO 8734 4x10 | 3.12 |
+| ok (erlaubt) | dockleiste | Dock-Pad T0 (PC-CF) | dockleiste | Dock-Stifte ISO 8734 4x10 | 3.12 |
+| ok (erlaubt) | dockleiste | Dock-Pad T1 (PC-CF) | dockleiste | Dock-Stifte ISO 8734 4x10 | 3.12 |
+| ok (erlaubt) | dockleiste | Dock-Pad T3 (PC-CF) | dockleiste | Dock-Stifte ISO 8734 4x10 | 3.12 |
+| ok (erlaubt) | dockleiste | Dock-Pad T4 (PC-CF) | dockleiste | Dock-Stifte ISO 8734 4x10 | 3.12 |
+| ok (erlaubt) | dockleiste | Flow Blocker Federstahl 0.2x10 | dockleiste | Flow Blocker Stellschraube M3x6 ISO7380 | 0.53 |
 
 ## Ersetzte Referenzkörper (deckungsgleich)
 
@@ -53,8 +32,8 @@
 | werkzeug_a4t | ISO 7380 M3x8 Revo-Kuehlkoerper 3 | COMPOUND | 94.6 |
 | werkzeug_a4t | ISO 7380 M3x8 Revo-Kuehlkoerper 4 | COMPOUND | 94.6 |
 | werkzeug_a4t | ISO 7380 M3x10 Shuttle Stift rechts | COMPOUND | 108.7 |
-| werkzeug_a4t | ISO 4762 M3x35 Extruder links | COMPOUND | 307.0 |
-| werkzeug_a4t | ISO 4762 M3x30 Extruder rechts | COMPOUND | 271.6 |
+| werkzeug_a4t | ISO 4762 M3x30 Extruder links | COMPOUND | 271.6 |
+| werkzeug_a4t | ISO 4762 M3x25 Extruder rechts | COMPOUND | 236.3 |
 | werkzeug_a4t | ISO 7380 M3x30 Extruder hinten | COMPOUND | 250.1 |
 | werkzeug_a4t | Gewindeeinsatz M3 Backplate unten links | COMPOUND | 41.9 |
 | werkzeug_a4t | Gewindeeinsatz M3 Backplate unten rechts | COMPOUND | 41.9 |
@@ -62,9 +41,9 @@
 | werkzeug_a4t | Gewindeeinsatz M3 Backplate oben rechts | COMPOUND | 44.1 |
 | werkzeug_a4t | 4010 Radialluefter rechts | SOLID | 15051.4 |
 | werkzeug_a4t | 4010 Radialluefter links | SOLID | 15051.4 |
-| werkzeug_a4t | Magnet Werkzeug D10x2 SH | COMPOUND | 100.5 |
-| werkzeug_a4t | Magnet Werkzeug D10x2 SH (2) | COMPOUND | 100.5 |
-| werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | SOLID | 49452.0 |
+| werkzeug_a4t | Magnet Werkzeug D10x2 SH | COMPOUND | 157.1 |
+| werkzeug_a4t | Magnet Werkzeug D10x2 SH (2) | COMPOUND | 157.1 |
+| werkzeug_a4t | A4T Cowling Remix (Dock) Rev G | SOLID | 49271.7 |
 | sexball | Sexball Buchse 5x8x10 | COMPOUND | 306.3 |
 | sexball | Sexball Stift M5x30 | COMPOUND | 602.0 |
 | sexball | Sexball Kugel 12mm | COMPOUND | 735.3 |
