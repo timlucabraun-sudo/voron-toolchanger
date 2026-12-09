@@ -2,7 +2,7 @@ name: werkzeug_a4t
 titel: Werkzeug A4T – Cowling Remix (Dock) Rev G mit Werkzeugmagneten Ø10x2, Stiften Ø4 oben (versetzt), Lüfter 2× 4010 + 1× 2510
 arbeitspaket: AP3
 rev: G
-status: Rev G (Tim 08.12. – Magnete Ø10x2, Stiftbohrung Ø4,4 × 6 tief, Tim 09.12.: innen tangential an die Zugangsbohrung Ø3,4 unten außen 45°, Mitte 0,354 seitlich nach innen und hoch, Langloch ±0,15) – Testdruck PETG offen
+status: Rev G (Tim 08.12. – Magnete Ø10x2, Stiftbohrung Ø4,4 × 6 tief, Tim 09.12.: innen tangential an die Zugangsbohrung Ø3,4 unten außen 45°, Mitte 0,354 seitlich nach innen und hoch, Langloch rechts −0,5/+0,15 (innen/außen)) – Testdruck PETG offen
 quelle: build.py (Eingang input/A4T_Cowling_Revo-Voron_orig_lokal.brep)
 schnittstellen: [werkzeug]
 koordinaten: "Welt, Dockstellung T0 (build.py konstruiert lokal und verschiebt um werkzeug.lokal_nach_welt_dock_T0)"

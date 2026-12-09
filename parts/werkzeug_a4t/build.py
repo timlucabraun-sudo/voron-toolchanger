@@ -32,7 +32,8 @@ PINL = (XM - _st['dx'], PIN_Z); PINR = (XM + _st['dx'], PIN_Z)   # links Bohrung
 PR = _st['bohrung_werkzeug'] / 2                      # Ø4,4
 PD = _st['bohrtiefe_werkzeug']                        # 6,0 ab Frontfläche, Grund als 45°-Spitze (grund_45); überlappt die Zugangsbohrung Ø3,4 (Schlüssel für M3x6)
 PIN_FASE = 0.5                                        # Fase 0,5 × 45° an beiden Stiftbohrungen (Druckbarkeit, Front liegt auf dem Bett; links Ø5,1 an der Front)
-SLOT_HALB = 0.15                                      # Langloch rechts 4,4 × 4,7 (±0,15 in X: Teilungs-/Druckfehler; mehr kostet Wand zur 4010-Tasche, 0,48)
+SLOT_INNEN, SLOT_AUSSEN = 0.5, 0.15                   # Langloch rechts 4,4 × 5,05 in X (Tim 09.12.: länger): nach innen 0,5 (Wand dort 1,28), nach außen 0,15 (Wand zur 4010-Tasche 0,46; 0,3 gäbe 0,38)
+SLOT_HALB = (SLOT_INNEN + SLOT_AUSSEN) / 2; SLOT_X = PINR[0] - (SLOT_INNEN - SLOT_AUSSEN) / 2   # Langloch als symmetrisches Langloch um SLOT_X
 _mg = S('werkzeug.magnete_werkzeug')
 MAG_X = list(_mg['x_lokal']); MAG_Z = _mg['z_lokal']   # Mitten (Scheibenmagnete, axial in Y)
 MAG_D, MAG_T = _mg['d'], _mg['h']                     # Ø8 × 2
@@ -118,9 +119,9 @@ def cowling(c0):
     cuts.append(cyl((PINL[0], YC - 1, PINL[1]), (0, 1, 0), PR, 1 + PD))
     fase = lambda x: BRepPrimAPI_MakeCone(gp_Ax2(gp_Pnt(x, YC - 0.01, PIN_Z), gp_Dir(0, 1, 0)), PR + PIN_FASE + 0.01, PR, PIN_FASE + 0.01).Shape()
     cuts.append(fase(PINL[0]))
-    cuts += [fase(PINR[0] - SLOT_HALB), fase(PINR[0] + SLOT_HALB), fase_gerade(PINR[0], PINR[1], SLOT_HALB)]   # Langloch: Kegel an den Enden + Keil dazwischen
-    cuts.append(slot_y(PINR[0], PINR[1], YC - 1, 1 + PD, PR, SLOT_HALB))
-    cuts += [grund_45(PINL[0], PINL[1], 0.0), grund_45(PINR[0], PINR[1], SLOT_HALB)]   # Bohrungsgrund 45° statt Absatz zur Ø3,4 (Druckbarkeit)
+    cuts += [fase(SLOT_X - SLOT_HALB), fase(SLOT_X + SLOT_HALB), fase_gerade(SLOT_X, PINR[1], SLOT_HALB)]   # Langloch: Kegel an den Enden + Keil dazwischen
+    cuts.append(slot_y(SLOT_X, PINR[1], YC - 1, 1 + PD, PR, SLOT_HALB))
+    cuts += [grund_45(PINL[0], PINL[1], 0.0), grund_45(SLOT_X, PINR[1], SLOT_HALB)]   # Bohrungsgrund 45° statt Absatz zur Ø3,4 (Druckbarkeit)
     cw = fix(cut(c0, *cuts))
     mags = [cyl((x, YC + MAG_VERSENK, MAG_Z), (0, 1, 0), MAG_D / 2, MAG_T) for x in MAG_X]
     return cw, mags
