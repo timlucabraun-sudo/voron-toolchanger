@@ -34,7 +34,7 @@ werkzeug:
   lokal_nach_welt_dock_T0: [0.0, -150.0, 300.0]   # Werkzeug-Lokalkoordinaten -> Welt am mittleren Platz (X 177)
   trennweg_z: 7.0
   cowling_front_lokal_y: 140.947
-  stifte: {norm: "ISO 8734 4x10 m6", dx: 15.5, z_welt: 400.034, bohrung_werkzeug: 4.4, bohrtiefe_werkzeug: 6.0, ueberstand: 5.0}   # X = Platzmitte ± dx; 0,641 über der A4T-Zugangsbohrung Ø3,4 (Z 399,393): Rand Ø4,4 schneidet Ø3,4 unten links/rechts unter 45° (Tim 08.12., Optik); Wand zur 4010-Tasche min. 0,56 links / 0,48 rechts; Überstand = Stift ab Pad-/Cowling-Front, Luft am Grund 1,0
+  stifte: {norm: "ISO 8734 4x10 m6", dx: 15.146, z_welt: 399.747, bohrung_werkzeug: 4.4, bohrtiefe_werkzeug: 6.0, ueberstand: 5.0}   # X = Platzmitte ± dx; Ø4,4 innen tangential an die A4T-Zugangsbohrung Ø3,4 (X Platz ±15,5, Z 399,393) an der engsten Stelle zur 4010-Tasche (unten außen, 45°): Mitte 0,354 nach innen und 0,354 hoch (Tim 09.12.); Wand dort wie Original min. 0,56 links / 0,46 rechts (Langloch ±0,15); Überstand = Stift ab Pad-/Cowling-Front, Luft am Grund 1,0
   magnete_werkzeug: {typ: "Ø10x2 SH axial", d: 10.0, h: 2.0, x_lokal: [166.0, 188.0], z_lokal: 91.5, tasche_d: 10.1, versenkt: 0.4}   # Mitten; Welt Z 391,5; Tasche 2,4 tief; Wand zur 4010-Tasche 0,85 (Tim 08.12.: Ø10)
   magnete_dock: {typ: "Ø10x3 SH axial", spalt: 0.4}   # gleiche Mitten wie magnete_werkzeug; Spalt = Magnetfläche Werkzeug bis Magnetfläche Dock
 
