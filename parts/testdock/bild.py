@@ -36,8 +36,8 @@ ax.add_patch(Rectangle((-38, D.RAIL_Z0), 20, 20, fc='0.7', ec='k', lw=0.5)); ax.
 sy, sz = td.STREBE['y'], td.STREBE['z']
 ax.add_patch(Rectangle((sy[0], sz[0]), 20, 20, fc='0.7', ec='k', lw=0.5)); ax.text(sy[0] + 10, sz[0] + 10, 'Quer-\nstrebe\n2020', ha='center', va='center', fontsize=7)
 ax.axvline(D.YB, color='0.4', ls=':', lw=0.8); ax.text(D.YB + 0.5, 470, 'Cowling-Front Y −9,053', fontsize=7, rotation=90, va='top')
-ax.add_patch(Rectangle((D.YB - D.PIN_IN, D.PIN_Z - 2), D.PIN_L, 4, fc='0.6', ec='k', lw=0.4)); ax.text(D.YB + 4, D.PIN_Z + 3, 'Stift 4x8', fontsize=7)
-ax.add_patch(Rectangle((D.MAG_FLAECHE - D.MAG_T, D.MAG_ZM - 4), 3, 8, fc='0.4', ec='k', lw=0.4)); ax.text(D.YB + 1, D.MAG_ZM - 2, 'Magnet Ø8x3', fontsize=7)
+ax.add_patch(Rectangle((D.YB - D.PIN_IN, D.PIN_Z - 2), D.PIN_L, 4, fc='0.6', ec='k', lw=0.4)); ax.text(D.YB + 4, D.PIN_Z + 3, f'Stift {D.PIN_D:g}x{D.PIN_L:g}', fontsize=7)
+ax.add_patch(Rectangle((D.MAG_FLAECHE - D.MAG_T, D.MAG_ZM - D.MAG_D / 2), D.MAG_T, D.MAG_D, fc='0.4', ec='k', lw=0.4)); ax.text(D.YB + 1, D.MAG_ZM - 2, f'Magnet Ø{D.MAG_D:g}x{D.MAG_T:g}', fontsize=7)
 ax.add_patch(Circle((S('werkzeug.dock_duese.y'), S('werkzeug.dock_duese.z')), 1.5, fc='r')); ax.text(24, 341, 'Düse', fontsize=7)
 for (y, z), t in (((-41, D.Z_M5_HOLM), 'M5 in Holm-Frontnut'), ((-35, td.Z_M5_UNTEN), 'M5 von innen in Strebe'), ): ax.annotate(t, (y, z), (y - 35, z + 10), fontsize=7, arrowprops=dict(arrowstyle='->', lw=0.5))
 ax.set_xlim(-80, 40); ax.set_ylim(295, 500); ax.set_aspect('equal'); ax.grid(lw=0.3); ax.set_xlabel('Y (Welt)'); ax.set_ylabel('Z (Welt)')

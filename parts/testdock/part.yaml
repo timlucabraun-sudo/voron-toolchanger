@@ -1,8 +1,8 @@
 name: testdock
-titel: Testdock T2 – ein Platz der Dockleiste Rev E als Druckteil, oben Holm-Frontnut, unten 2020-Querstrebe (StealthChanger-Art)
+titel: Testdock T2 – ein Platz der Dockleiste Rev F als Druckteil, oben Holm-Frontnut, unten 2020-Querstrebe (StealthChanger-Art)
 arbeitspaket: AP2
-rev: A
-status: Rev A zum Testdruck (PETG), Maßprüfung Pad/Stifte/Magnete/Flow Blocker mit einem Werkzeug
+rev: C
+status: Rev C (Dockleiste Rev F / Werkzeug Rev G, Stifte 4x10 ±15,146 / Z 399,747, Magnete Ø10x3; Druck liegend auf der Frontplatte, Rippen, Stütze nur unter dem Fuß) zum Testdruck (PETG), Maßprüfung Pad/Stifte/Magnete/Flow Blocker mit einem Werkzeug
 quelle: build.py (Werkzeugseite aus parts/dockleiste/build.py), bild.py
 schnittstellen: [rahmen, dockleiste, werkzeug]
 koordinaten: Welt, Platz X 177 (T2)
