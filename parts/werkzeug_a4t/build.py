@@ -139,9 +139,11 @@ SCHRAUBEN = [
       for i, (x, y) in enumerate(((172, 18.55), (172, 27.05), (182, 18.55), (182, 27.05)))],
     # Shuttle, Stift 4x12 rechts: wie "M3x10 BHCS v1:1"/"v1:4" im Referenzmodell (Tim 06.12.: Lage passt), Spiegelbild von v1:4 um X 177
     ('ISO 7380 M3x10 Shuttle Stift rechts', 'bhcs', (194.5, 49.2, 396.12), (0, 0, -1), 10),
-    # WW-G2 Front_Body -> Cowling (Gewinde in der Cowling-Nabe, z 396…400,9): Senkung Ø6,25
-    ('ISO 4762 M3x35 Extruder links', 'shcs', (157.3, 23.0, 430.46), (0, 0, -1), 35),    # Spitze z 395,46
-    ('ISO 4762 M3x30 Extruder rechts', 'shcs', (194.3, 23.0, 426.18), (0, 0, -1), 30),   # Spitze z 396,18
+    # WW-G2 Front_Body -> Cowling: Bohrung Ø3,3 in der Cowling-Nabe (z 403,5…405,1, Mitte x 157,55 / 194,55, y 22,8) in die
+    # Mutterntasche M3 (z 400,9…403,5). Unter z 400,9 ist die Cowling massiv, darunter liegt rechts die Zugangsbohrung Ø3,4.
+    # Daher Spitze ≥ ~400,5 (Tim 09.12.: vorher M3x35/M3x30 bis z 395,5/396,2, rechts durch die Zugangsbohrung). Senkung Ø6,25
+    ('ISO 4762 M3x30 Extruder links', 'shcs', (157.55, 22.8, 430.46), (0, 0, -1), 30),   # Spitze z 400,46 (0,44 unter dem Taschengrund)
+    ('ISO 4762 M3x25 Extruder rechts', 'shcs', (194.55, 22.8, 426.18), (0, 0, -1), 25),  # Spitze z 401,18 (in der Mutter)
     # (Motorschrauben WW-G2 sind im Referenzmodell vorhanden: "M3x35 SCHS (1)", "M3x25 SCHS")
     # Abstandshülse (1) -> Einsatz im Rear_Plate (y 33,71…36,96), von hinten
     ('ISO 7380 M3x30 Extruder hinten', 'bhcs', (187.66, 64.13, 427.4), (0, -1, 0), 30),       # Spitze y 34,13
