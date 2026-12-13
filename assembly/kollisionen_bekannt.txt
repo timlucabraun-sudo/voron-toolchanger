@@ -1,0 +1,11 @@
+# Bekannte, noch offene Kollisionen (Stand Gesamtprüfung 13.12.2026). Der pre-push-Hook stoppt nur bei Kollisionen, die hier fehlen.
+# Format: Teil A | Körper A | Teil B | Körper B   (wie in assembly/out/pruefbericht.md). Behobene Zeilen löschen.
+# AP5: Rückwand-Fenster ohne Spiel am Fanny-Pack-Block, Vorschlag +0,5 mm wartet auf Tim / Klavierdraht-Umbau
+rueckwand | Rueckwand Alu 3mm | REF | SOLID:48
+# AP3: WW-G2-Stapel im Referenzmodell ~0,2 mm neben der Cowling-Nabe (docs/pruefung/2026-12-13_Gesamtpruefung.md)
+werkzeug_a4t | ISO 4762 M3x30 Extruder links | REF | Front_Body_HS:1
+werkzeug_a4t | ISO 4762 M3x25 Extruder rechts | REF | A4T - WWG2 - Extruder Adapter [cw2-tap]:1
+werkzeug_a4t | ISO 4762 M3x30 Extruder links | REF | A4T - WWG2 - Extruder Adapter [cw2-tap]:1
+werkzeug_a4t | ISO 4762 M3x25 Extruder rechts | REF | Front_Body_HS:1
+werkzeug_a4t | ISO 4762 M3x30 Extruder links | REF | Crossbow cutter holder - WW-G2 (Orbiter2 Spacing):1
+werkzeug_a4t | ISO 4762 M3x25 Extruder rechts | REF | Crossbow cutter holder - WW-G2 (Orbiter2 Spacing):1

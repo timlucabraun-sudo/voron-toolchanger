@@ -35,6 +35,8 @@ Alter Mac-Ordner `~/Documents/3D Print/Voron 2.4/` = Archiv und SolidCraft-Haupt
 4. Bauen: `python parts/<teil>/build.py`. Prüfen: `python assembly/build.py <teil>` → keine Zeile „KOLLISION“.
    Neue gewollte Pressung/Gewinde in `part.yaml: erlaubte_beruehrung` eintragen (mit Kommentar).
 5. Commit klein und beschreibend: `<teil>: <was> (Rev X)`. Push nach `origin main`. Bei Konflikt: `git pull --rebase`.
+   Vor jedem Push läuft automatisch die Gesamtprüfung (`tools/githooks/pre-push`, einmalig je Klon: `git config core.hooksPath tools/githooks`).
+   Sie stoppt den Push bei Kollisionen, die nicht in `assembly/kollisionen_bekannt.txt` stehen; Bericht in `.git/pruefbericht_vor_push.md`.
 6. Freigabe einer neuen Revision: `rev` in part.yaml erhöhen, git-Tag `<teil>-rev<X>`, Eintrag in docs/aenderungen.md.
 
 ## Konstruktionsregeln

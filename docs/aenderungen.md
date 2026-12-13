@@ -153,3 +153,7 @@
 - Hülle X −86…440, Y −52,5…488, Z −129…702 (526 × 540,5 × 831, Füße bis −143,1). Engstellen: Rundung vorn oben links 0,5 mm um Rahmen-/Dockleistenecke, Seitenscheibe 1,2 mm zum Z-Lagerblock (X −78,3).
 - Noch keine Fertigungsdaten, keine Schnittstelle in schnittstellen.yaml (erst nach Tims Freigabe). Prüfung `assembly/build.py gehaeuse`: 0 Kollisionen.
 - assembly/ausgeblendet.yaml: Körper von Gehäuse/Fronttür Konzept A (im Hauptmodell ausgeblendet, aber mit exportiert) aus der Prüfung genommen.
+
+## 2026-12-13 – Gesamtprüfung automatisch vor jedem Push (Prüf-Agent, Tim)
+- tools/githooks/pre-push (Git LFS + tools/pruefung_vor_push.py), aktiv über `git config core.hooksPath tools/githooks` (je Klon einmal).
+- Läuft nur, wenn der Push Dateien unter parts/, interfaces/, assembly/, vendor/ oder vtc/ ändert (~2 min). Stoppt bei Kollisionen, die nicht in assembly/kollisionen_bekannt.txt stehen (Start: die 7 aus docs/pruefung/2026-12-13_Gesamtpruefung.md). Bericht .git/pruefbericht_vor_push.md, assembly/out/pruefbericht.md bleibt unverändert. Umgehen nur bewusst mit `git push --no-verify`.

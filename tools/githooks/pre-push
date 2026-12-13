@@ -1,0 +1,8 @@
+#!/bin/sh
+# Git LFS + Gesamtprüfung (tools/pruefung_vor_push.py). Aktivieren: git config core.hooksPath tools/githooks
+ROOT="$(git rev-parse --show-toplevel)"
+INPUT="$(cat)"
+command -v git-lfs >/dev/null 2>&1 || { printf >&2 "\n%s\n\n" "Repo nutzt Git LFS, 'git-lfs' fehlt im PATH."; exit 2; }
+printf '%s\n' "$INPUT" | git lfs pre-push "$@" || exit $?
+PY="$ROOT/.venv/bin/python"; [ -x "$PY" ] || PY=python3
+printf '%s\n' "$INPUT" | "$PY" "$ROOT/tools/pruefung_vor_push.py"
