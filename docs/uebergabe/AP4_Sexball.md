@@ -17,11 +17,17 @@ Vollautomatische Kalibrierung der Tool-Offsets (X/Y/Z) ohne manuelles Eingreifen
 - **Hauptmodell:** „Sexball Probe hinten Rev B (AP4)“, Bett verschoben (Backup 90_Backups/…_2026-12-06_1600_vor_AP4_Bettversatz.sc). Gesamtprüfung: sexball ohne Kollision.
 - **Rev A (vorn links, Sockel an der MIC6-Stirnseite, Träger mit Magneten)** in der git-Historie bis e9578bb.
 
+## Düsenreinigung (parts/duesenreinigung, Rev A, 13.12.)
+- Silikon-Abstreifklinge 1,5 × 12 × 8 bei X 168 und Silikonbürste 50 × 10 × 10 bei X 180…230, beide quer bzw. längs zur Wischrichtung X, Mitte Y 338, Oberkante Z 1,5 (wie die Kugel, keine Sperrzone).
+- Halter (PC-CF): Leiste X 161…262, Y 331,5…344,5 (1,5 hinter der Plattenkante), Oberkante Z −1 unter der Wischhöhe; Fuß auf dem rechten Bettträger mit 2× M5x10 ISO 7380 in Nutensteine.
+- Ablauf je Werkzeugwechsel: Düse auf Y 338, Z ≈ 0,5, von X 160 nach X 235 über Klinge und Bürste, zurück. Zukauf: Silikonbürste und Silikonstreifen (hitzefest, 90 °C Kammer + Düse).
+
 ## Offene Aufgaben
 1. Halter testdrucken (PETG), Sitz am Bettträger und Abstand Kugel–Plattenkante prüfen.
 2. LDO-Bausatz prüfen: Schaltertyp, Öffner/Schließer, tatsächliche Stift-/Kugelhöhe. Danach Modell korrigieren (Kugel oben muss ≤ ca. 1,6 bleiben).
 3. Klipper-Werte an AP6: tools_calibrate Start X 71,5 / Y 338 / Z ≈ 1,5 + Sicherheitsabstand, spread 7, lower_z ≤ 1,0 (Düse bleibt ≥ 0,5 über Bettniveau); Druckbereich Y −2…329,5; keine faulty_region.
 4. AP1: Plattenbohrungen/Bettbefestigung für den Versatz −24,5.
+5. Düsenreinigung: Bürste/Klinge beschaffen (Maße ggf. in schnittstellen duesenreinigung.* anpassen), Halter testdrucken, Klipper-Makro an AP6.
 
 ## Dateien
 parts/sexball/out: Sexball_Montage_welt.step, Sexball_Halter.stl, Sexball_Halter_drucklage.step. Alter Stand (vorn) im Archiv 04_Sexball_Probe/.

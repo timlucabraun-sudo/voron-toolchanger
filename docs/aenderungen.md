@@ -134,6 +134,10 @@
 - Dockleiste Rev F gegen Werkzeug Rev G mit gekürzten Extruderschrauben (0a4a36d) und Langloch −0,5/+0,15 (4bdbbd5) geprüft: frei.
 - SC-Hauptmodell: Testdock T2 Rev C ersetzt Rev B (ausgeblendet), Backup …_vor_AP2_TestdockRevC_20261209_0926.sc. Referenz-STEP 2026-12-09 exportiert, 2026-12-07 entfernt. assembly/ausgeblendet.yaml: Testdock-Compound aus der Referenz ausgeblendet. Prüfung dockleiste: 0 Kollisionen.
 - Hinweis an AP3: parts/werkzeug_a4t/part.yaml Zeile 5 (status) ist kein gültiges YAML („: “ im Text) – assembly/build.py bricht ab; Prüfung hier mit toleranter Kopie des Laders gelaufen.
+## 2026-12-13 – duesenreinigung Rev A, sexball part.yaml (AP4, Tim)
+- Neu parts/duesenreinigung (Idee aus der Gesamtprüfung 13.12., Tim): Silikonklinge + Bürste hinter dem Bett rechts neben der Sexball, Oberkante Z 1,5, Halter am rechten Bettträger (2× M5). Schnittstelle duesenreinigung.* (f4aa2d5). Montageprüfung ohne Kollision (Klinge im Schlitz als Presssitz erlaubt).
+- sexball/part.yaml war beim Umzug (ccaa20d) nicht mitgekommen: jetzt Rev B, Fertigung Sexball_Halter.stl, erlaubte Berührung M5 ↔ Bettträger (a251cb3).
+
 ## Anfragen zwischen Arbeitspaketen
 | Datum | von | an | Anfrage | Status |
 |---|---|---|---|---|
