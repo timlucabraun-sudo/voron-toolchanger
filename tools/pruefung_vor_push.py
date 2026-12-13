@@ -58,7 +58,11 @@ def main():
     py = ROOT / '.venv' / 'bin' / 'python'
     r = subprocess.run([str(py if py.exists() else sys.executable), 'assembly/build.py'], cwd=ROOT,
                        capture_output=True, text=True)
-    if r.returncode != 0 or not BERICHT.exists():
+    # build.py: 0 = keine Kollision, 1 = Kollisionen (Bericht neu geschrieben); alles andere / Traceback = Absturz
+    neu_geschrieben = BERICHT.exists() and BERICHT.read_bytes() != sicher
+    if r.returncode not in (0, 1) or 'Traceback' in r.stderr or not neu_geschrieben:
+        if sicher is not None:
+            BERICHT.write_bytes(sicher)
         print(r.stdout[-2000:], r.stderr[-2000:], sep='\n')
         print('Gesamtprüfung: assembly/build.py ist abgebrochen -> Push gestoppt (Umgehen: git push --no-verify).')
         return 1
