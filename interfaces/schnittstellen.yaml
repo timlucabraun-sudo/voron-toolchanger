@@ -62,6 +62,15 @@ sexball:                          # hinten links hinter dem Bett (Rev B), Halter
   kugel_oben_z: 1.5               # unter dem tiefsten Kopfteil hinter der Düse (Düse + 2,4) bei erster Schicht -> keine Sperrzone
   spread: 7.0
 
+duesenreinigung:                  # hinter dem Bett rechts neben der Sexball (AP4, Tim 13.12.); Wischen in X bei y_mitte
+  oben_z: 1.5                     # Oberkante Klinge/Borsten = sexball.kugel_oben_z (unter Kopf hinter der Düse, keine Sperrzone)
+  y_mitte: 338.0
+  buerste_x: [180.0, 230.0]       # Silikonbürste (Zukauf) 50 x buerste_breite x buerste_hoehe
+  buerste_breite: 10.0
+  buerste_hoehe: 10.0
+  klinge_x: 168.0                 # Mitte Silikon-Abstreifklinge, quer zur Wischrichtung
+  klinge: [1.5, 12.0, 8.0]        # Dicke X, Länge Y, Höhe Z
+
 drucker_fertigung:
   h2c_bett: {x_links: 325, x_rechts: 305, y: 320, z: 325}
   material_tragend: "PC-CF / PA-CF"
