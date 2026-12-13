@@ -1,0 +1,15 @@
+name: duesenreinigung
+titel: Düsenreinigung hinter dem Bett (Silikon-Abstreifer + Bürste), Halter am rechten Bettträger
+arbeitspaket: AP4
+rev: A
+status: Konstruktion 13.12. (Idee Gesamtprüfung, Tim), Testdruck offen; Bürste/Klinge Zukauf
+quelle: build.py
+schnittstellen: [duesenreinigung, bett]
+montage:
+  - out/Duesenreinigung_Montage_welt.step
+fertigung:
+  - out/Duesenreinigung_Halter.stl
+referenz_ersetzt: ["Duesenreinigung *"]
+erlaubte_beruehrung:
+  - ["Duesenreinigung M5x10 ISO7380*", "HFSB5-2020-470-TPW:*"]   # M5 in Nutenstein im rechten Bettträger
+  - ["Duesenreinigung Halter*", "Duesenreinigung Silikonklinge*"]   # Klinge im Schlitz 0,05 je Seite gepresst
