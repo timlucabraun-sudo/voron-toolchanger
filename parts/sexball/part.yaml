@@ -1,18 +1,16 @@
 name: sexball
-titel: Sexball-Probe vorn links (Tool-Offset-Kalibrierung)
+titel: Sexball-Probe hinten links hinter dem Bett (Tool-Offset-Kalibrierung)
 arbeitspaket: AP4
-rev: A
-status: Im Hauptmodell (Komp 2350); Lage vorn links ist Zwischenstand, Entscheidung vorn/hinten offen (AP1/AP4)
+rev: B
+status: Rev B hinten (Tim 06.12.), Bett 24,5 mm nach vorn (bett.versatz_y), im Hauptmodell; Testdruck Halter offen
 quelle: build.py
 schnittstellen: [sexball, bett, bewegung]
 montage:
   - out/Sexball_Montage_welt.step
 fertigung:
-  - out/Sexball_Traeger.stl
-  - out/Sexball_Sockel.stl
+  - out/Sexball_Halter.stl
   - input/LDO_SexBall_Probe_Block.step
 referenz_ersetzt: ["LDO SexBall Probe Block", "Sexball *"]
 erlaubte_beruehrung:   # gewollte Pressungen/Gewinde, für die Kollisionsprüfung
-  - ["Sexball Traeger (abnehmbar)", "Sexball Stift ISO 8734 4x10*"]
   - ["Sexball Gewindeeinsatz M3x4*", "Sexball M3x25 ISO7380*"]
-  - ["Sexball Sockel M3x16 ISO7380*", "350 MIC6 Plate"]
+  - ["Sexball Halter M5x10 ISO7380*", "HFSB5-2020-470-TPW (9)*"]   # M5 in Nutenstein im Bettträger
